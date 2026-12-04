@@ -18,7 +18,7 @@ export default function SiteFooter() {
             ['Our apps', 'https://safaritechlab.com/apps'],
             ['Safari Tech Lab', 'https://safaritechlab.com'],
             ['Privacy', 'https://safaritechlab.com/privacy'],
-            ['Open source', '/licenses.html']
+            ['Open source', '/licenses']
           ].map(([label, href]) => (
             <Link key={href} href={href} sx={{ color: C.ink, fontSize: 16, fontWeight: 500 }}>
               {label}
