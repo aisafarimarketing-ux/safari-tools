@@ -52,7 +52,7 @@ export default function LeadPanel() {
   if (!open) return null;
   if (state === 'done')
     return (
-      <Box sx={{ mt: 3, p: 3, borderRadius: 2, bgcolor: C.paper }}>
+      <Box className="press anim-pop lead-done" sx={{ p: 3, bgcolor: 'var(--yellow)', cursor: 'default' }}>
         <Typography fontWeight={600}>Thank you, {f.name.split(' ')[0]}. We will be in touch.</Typography>
       </Box>
     );
@@ -79,16 +79,16 @@ export default function LeadPanel() {
   }
 
   return (
-    <Box component="section" aria-label="Stay in touch" sx={{ mt: 3, p: { xs: 2, md: 3 }, borderRadius: 2, bgcolor: C.paper }}>
+    <Box component="section" aria-label="Stay in touch" className="press stripes anim-pop lead" sx={{ p: { xs: 2, md: 3 }, bgcolor: 'var(--yellow)', cursor: 'default', '&:hover': { transform: 'none', boxShadow: 'var(--sh)' } }}>
       <Stack direction="row" justifyContent="space-between" alignItems="baseline" gap={2}>
-        <Typography variant="h5" component="h2" sx={{ fontSize: 28 }}>
+        <Typography component="h2" sx={{ font: '900 30px/1 var(--f-display)', textTransform: 'uppercase' }}>
           Done. Want more tools like this?
         </Typography>
-        <Button onClick={() => setOpen(false)} sx={{ color: C.inkSoft, minWidth: 0 }}>
+        <Button onClick={() => setOpen(false)} sx={{ color: C.ink, minWidth: 0, textDecoration: 'underline' }}>
           No thanks
         </Button>
       </Stack>
-      <Typography sx={{ color: C.inkSoft, mb: 2, fontSize: 16 }}>
+      <Typography sx={{ color: C.ink, mb: 2, mt: 1, fontSize: 16 }}>
         Optional. Safari Tech Lab makes apps for safari businesses. Leave a contact and we will tell you when the next one is ready.
       </Typography>
       <Box sx={{ display: 'grid', gap: 1.5, gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' } }}>

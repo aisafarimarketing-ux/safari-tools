@@ -1,5 +1,104 @@
-a { color: #b53700; }
-a:hover { color: #8f2b00; }
-body { font-family: "Albert Sans", system-ui, sans-serif; background: #fcf4e6; color: #191001; }
-/* No green: notistack success uses brand gold fill with ink text (ink on #cc8800 = 6.35:1). */
-.notistack-MuiContent-success { background-color: #cc8800 !important; color: #191001 !important; }
+/* Safari Tools look (2026-12-05): tactile cards, hard offset shadows, mono labels.
+   Motion measured from the founder's reference: 90/150/220ms, cubic-bezier(.2,.8,.2,1),
+   hover lifts -2px with a longer shadow, press sinks +3px. Light only, no green.
+   Contrast (scripts/contrast.mjs): ink on ground 12.1:1 · ink-2 on ground 7.9:1 · ink-3 on ground 5.4:1 ·
+   ink on yellow 10.7:1 · ink on surface 14.1:1 · ink on blue tile 5.2:1. */
+:root {
+  --ground: #efebe2;
+  --side: #f8f5ee;
+  --surface: #fffdf8;
+  --ink: #2b2a27;
+  --ink-2: #4a463f;
+  --ink-3: #635e55;
+  --line-soft: #2b2a2733;
+  --yellow: #fadd7c;
+  --yellow-deep: #f1c94a;
+  --coral: #fa9387;
+  --orange: #fab775;
+  --tan: #dcb996;
+  --rose: #fa89ba;
+  --pink: #faaccf;
+  --lavender: #c9bcf5;
+  --blue: #8196f5;
+  --magenta: #e788f5;
+  --brand: #b53700;
+  --bw: 2px;
+  --r: 6px;
+  --r-sm: 3px;
+  --r-lg: 10px;
+  --sh-sm: 2px 2px 0 var(--ink);
+  --sh: 4px 4px 0 var(--ink);
+  --sh-lg: 6px 6px 0 var(--ink);
+  --sh-xl: 8px 8px 0 var(--ink);
+  --dur-fast: 90ms;
+  --dur: 150ms;
+  --dur-slow: 220ms;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --f-display: 'Archivo', 'Albert Sans', system-ui, sans-serif;
+  --f-body: 'Albert Sans', system-ui, sans-serif;
+  --f-mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+html, body { background: var(--ground); color: var(--ink); overflow-x: clip; }
+body { font-family: var(--f-body); }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+
+.mono { font-family: var(--f-mono); font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }
+.display { font-family: var(--f-display); font-weight: 900; text-transform: uppercase; line-height: 0.92; letter-spacing: -0.02em; }
+.h2 { font-family: var(--f-display); font-weight: 800; font-size: 34px; line-height: 1.05; margin: 0; }
+
+.kbd { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; padding: 0 5px;
+  border: 1.5px solid var(--ink); border-radius: var(--r-sm); background: var(--surface); box-shadow: 1px 1px 0 var(--ink);
+  font: 500 12px/1 var(--f-mono); color: var(--ink); }
+
+/* Hover lifts, press sinks (reference: .press / .tactile / .chip). */
+.press, .tactile, .chip {
+  border: var(--bw) solid var(--ink); border-radius: var(--r); background: var(--surface); color: var(--ink);
+  transition: transform var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease);
+  text-decoration: none; cursor: pointer;
+}
+.press { box-shadow: var(--sh); }
+.press:hover { box-shadow: var(--sh-lg); transform: translate(-2px, -2px); }
+.press:active { box-shadow: 1px 1px 0 var(--ink); transform: translate(3px, 3px); }
+.tactile { box-shadow: var(--sh-sm); }
+.tactile:hover { box-shadow: 3px 3px 0 var(--ink); transform: translate(-1px, -1px); }
+.tactile:active { box-shadow: none; transform: translate(2px, 2px); }
+.chip { border-width: 1.5px; border-radius: var(--r-sm); box-shadow: none; font: 700 12px/1 var(--f-mono); padding: 6px 8px; text-transform: uppercase; }
+.chip:hover { box-shadow: var(--sh-sm); transform: translate(-1px, -1px); }
+.chip:active { box-shadow: none; transform: translate(1px, 1px); }
+.press:disabled, .tactile:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
+
+.btn { display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 20px; font: 800 17px/1 var(--f-display); }
+.btn-yellow { background: var(--yellow); }
+.btn-yellow:hover { background: var(--yellow-deep); }
+.btn-ink { background: var(--ink); color: var(--surface); }
+
+.tile { width: 26px; height: 26px; flex: none; display: inline-flex; align-items: center; justify-content: center;
+  border: 1.5px solid var(--ink); border-radius: var(--r-sm); background: var(--cat, var(--yellow)); color: var(--ink); }
+
+.mark { background: var(--yellow); border: var(--bw) solid var(--ink); box-shadow: var(--sh); padding: 0 0.12em; display: inline-block; }
+
+.stripes { background-image: repeating-linear-gradient(135deg, transparent 0 14px, #2b2a270d 14px 16px); }
+
+@keyframes rise-in { 0% { opacity: 0; transform: translateY(10px); } }
+@keyframes pop-in { 0% { opacity: 0; transform: translate(4px, 4px); } }
+@keyframes wiggle { 25% { transform: rotate(-7deg); } 75% { transform: rotate(3deg); } }
+.anim-rise { animation: rise-in var(--dur-slow) var(--ease) both; }
+.anim-pop { animation: pop-in var(--dur) var(--ease) both; }
+.wiggle:hover { animation: wiggle 300ms var(--ease); }
+@media (prefers-reduced-motion: reduce) {
+  .anim-rise, .anim-pop, .wiggle:hover { animation: none; }
+  .press, .tactile, .chip { transition: none; }
+}
+
+/* No green: notistack success = yellow fill, ink text. */
+.notistack-MuiContent-success { background-color: var(--yellow) !important; color: var(--ink) !important; border: 2px solid var(--ink); }
+
+/* App cards (home + tool pages) */
+.app-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; margin-top: 6px; }
+.app-card { display: grid; grid-template-columns: 26px 1fr 18px; gap: 12px; align-items: start; padding: 14px; }
+.app-text { display: grid; gap: 4px; }
+.app-name { font: 800 17px var(--f-display); }
+.app-line { font-size: 15px; line-height: 1.4; color: var(--ink-2); }
+.app-go { margin-top: 2px; }

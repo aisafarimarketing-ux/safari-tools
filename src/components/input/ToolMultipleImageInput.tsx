@@ -121,13 +121,13 @@ export default function ToolMultiImageInput({
         sx={{
           width: '100%',
           height: '300px',
-          border: value?.length ? 0 : 1,
+          border: value?.length ? 0 : 2,
           borderRadius: 2,
-          boxShadow: '5',
+          boxShadow: '4px 4px 0 #2b2a27',
           bgcolor: 'background.paper',
           position: 'relative',
-          borderColor: isDragging ? theme.palette.primary.main : undefined,
-          borderWidth: isDragging ? 2 : 1,
+          borderColor: '#2b2a27',
+          borderWidth: 2,
           borderStyle: isDragging ? 'dashed' : 'solid'
         }}
         {...dropHandlers}

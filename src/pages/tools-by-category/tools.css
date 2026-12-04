@@ -1,0 +1,38 @@
+.dir { display: grid; gap: 44px; }
+.dir-head { display: grid; gap: 14px; }
+.dir-head .mono { color: var(--ink-2); }
+.dir-head .mono a { color: var(--ink); }
+.dir-title { font-size: clamp(44px, 6vw, 80px); margin: 0; }
+.dir-sub { font-size: 18px; color: var(--ink-2); margin: 0; max-width: 680px; line-height: 1.5; }
+.dir-filter { display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 14px; max-width: 520px; cursor: text; }
+.dir-filter:hover { transform: none; }
+.dir-filter input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: 600 17px var(--f-body); color: var(--ink); }
+.dir-cat { display: grid; gap: 14px; }
+.dir-cat-head { display: flex; align-items: center; gap: 12px; padding-bottom: 10px; border-bottom: var(--bw) solid var(--ink); }
+.dir-cat-title { font: 800 24px var(--f-display); margin: 0; flex: 1; }
+.dir-count { color: var(--ink-2); }
+.dir-all { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.dir-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+.tool-card { display: grid; grid-template-columns: 26px 1fr 18px; gap: 12px; align-items: start; padding: 14px; }
+.tool-text { display: grid; gap: 4px; }
+.tool-name { font: 800 16px var(--f-display); }
+.tool-desc { font-size: 15px; line-height: 1.4; color: var(--ink-2); }
+
+/* Tool pages */
+.tool-page { display: grid; gap: 36px; }
+.tool-head { display: grid; gap: 14px; }
+.tool-crumbs { color: var(--ink-2); }
+.tool-crumbs a { color: var(--ink); }
+.tool-head-row { display: flex; align-items: flex-start; gap: 20px; }
+.tool-head-icon { width: 72px; height: 72px; flex: none; display: inline-flex; align-items: center; justify-content: center; cursor: default; }
+.tool-head-text { flex: 1; min-width: 0; }
+.tool-head-title { font: 900 clamp(34px, 4.4vw, 56px)/0.95 var(--f-display); text-transform: uppercase; letter-spacing: -0.02em; margin: 0; }
+.tool-head-desc { font-size: 18px; line-height: 1.5; color: var(--ink-2); margin: 10px 0 0; max-width: 720px; }
+.tool-save { width: 44px; height: 44px; flex: none; display: inline-flex; align-items: center; justify-content: center; }
+.tool-save.on { background: var(--yellow); }
+.tool-local { display: inline-flex; align-items: center; gap: 8px; color: var(--ink-2); }
+.tool-more { margin-top: 12px; }
+@media (max-width: 599px) {
+  .tool-head-icon { width: 56px; height: 56px; }
+  .tool-head-row { gap: 14px; }
+}

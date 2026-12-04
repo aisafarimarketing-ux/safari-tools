@@ -10,6 +10,10 @@ const routes: RouteObject[] = [
     element: <Home />
   },
   {
+    path: '/tools',
+    element: <ToolsByCategory />
+  },
+  {
     path: '/categories/:categoryName',
     element: <ToolsByCategory />
   },

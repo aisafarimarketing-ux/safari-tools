@@ -81,7 +81,7 @@ export default function ToolMultiFileResult({
           gap: 2,
           border: 1,
           borderRadius: 2,
-          boxShadow: '5',
+          boxShadow: '4px 4px 0 #2b2a27',
           bgcolor: 'background.paper',
           alignItems: 'center',
           p: 2

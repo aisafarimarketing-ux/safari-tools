@@ -23,6 +23,7 @@ export default function ResultFooter({
   return (
     <Stack mt={1} direction={'row'} spacing={2}>
       <Button
+        variant="contained"
         disabled={disabled}
         onClick={() => {
           handleDownload();
@@ -34,6 +35,7 @@ export default function ResultFooter({
       </Button>
       {!hideCopy && (
         <Button
+          variant="outlined"
           disabled={disabled}
           onClick={() => {
             handleCopy?.();

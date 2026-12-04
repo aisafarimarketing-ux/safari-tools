@@ -41,7 +41,8 @@ export default function ToolOptions<T extends FormikValues>({
         borderRadius: 2,
         padding: 2,
         backgroundColor: 'background.lightSecondary',
-        boxShadow: '2'
+        border: '2px solid #2b2a27',
+        boxShadow: '4px 4px 0 #2b2a27'
       }}
       mt={2}
     >

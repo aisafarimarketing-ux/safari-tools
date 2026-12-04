@@ -1,10 +1,5 @@
-import Typography from '@mui/material/Typography';
-import React from 'react';
-
 export default function InputHeader({ title }: { title: string }) {
   return (
-    <Typography mb={1} fontSize={30} color={'primary'}>
-      {title}
-    </Typography>
+    <h2 style={{ font: '800 24px/1.1 var(--f-display)', margin: '0 0 10px', color: 'var(--ink)' }}>{title}</h2>
   );
 }

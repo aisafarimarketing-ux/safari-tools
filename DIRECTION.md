@@ -10,13 +10,18 @@ Target domain is tools.safaritechlab.com. Today it runs only on staging at pages
 ## Ground rules
 - Files never leave the browser. The only server code is `functions/api/*`: a page and use counter (path plus event,
   no cookies, no IPs), an optional lead form, and an aggregate summary.
-- Light theme only, no green, brand tokens from safari-hq `src/lib/public/tokens.ts`. Fonts are Alumni Sans
-  (display) and Albert Sans (body), self-hosted.
+- Look (founder, 2026-12-05): copy jellykit.site's look, feel and motion: sidebar of categories, ink outlines, hard
+  offset shadows, yellow drop card, mono labels, hover lifts -2px and press sinks +3px (90/150/220 ms, cubic-bezier(.2,.8,.2,1)).
+  Archivo + Albert Sans + IBM Plex Mono, self-hosted (their Inter is banned). Light only, no green. Tokens: src/components/index.css.
 - No paid AI, no sign-up, no Docker or Railway. Free Cloudflare tier only.
 - Keep the MIT notice (LICENSE, NOTICE, /licenses.html, footer line).
 - Production DNS, the D1 database, the Turnstile key and lead forwarding all need the founder's go.
 
 ## Where we stand
+- The home page shows our apps. The "Free tools" button opens /tools, the full directory. The old landing page
+  (Hero + Categories) is gone, and category pages and tool pages use the same look. Ctrl+K searches tools. On
+  phones there is a bottom tab bar. "Drop anything" sniffs the file type and opens the chosen tool with the file
+  already loaded.
 - 126 tools live on staging. remove-background is excluded because it uses AGPL img.ly code and an
   ~80 MB model from staticimgly.com.
 - Every tool page is prerendered with its own title, description, canonical URL and crawlable text, and links to

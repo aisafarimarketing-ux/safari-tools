@@ -90,14 +90,21 @@ for (const c of cats) {
   }));
 }
 
-const homeTitle = 'Safari Tools - free PDF, image and file tools that stay on your device';
-const homeDesc = `${tools.length} free tools for PDFs, images, video and data. No sign-up. Files never leave your browser. Made by Safari Tech Lab.`;
+const homeTitle = 'Safari Tools - apps for safari businesses and free tools that keep files on your device';
+const homeDesc = `Safari Tech Lab apps for operators, camps and agents, plus ${tools.length} free tools for PDFs, photos, video and data. No sign-up. Files never leave your browser.`;
 fs.writeFileSync(path.join(dist, 'index.html'), page({
   url: '/', title: homeTitle, description: homeDesc,
-  body: `<main><h1>Free tools that stay on your device</h1><p>${esc(homeDesc)}</p><ul>${tools.map((t) => `<li><a href="${t.url}">${esc(t.title)}</a></li>`).join('')}</ul></main>`
+  body: `<main><h1>Everything your safari desk needs. Right in your browser.</h1><p>${esc(homeDesc)}</p><p><a href="/tools">Free tools</a></p><h2>Our apps</h2><ul>${Object.values(apps.apps).map((a) => `<li><a href="${a.url}">${esc(a.name)}</a> - ${esc(a.line)}</li>`).join('')}</ul></main>`
 }));
 
-const urls = ['/', ...cats.map((c) => `/categories/${c}`), ...tools.map((t) => t.url)];
+write('tools.html', page({
+  url: '/tools',
+  title: `Free tools: ${tools.length} PDF, image, video and data tools | Safari Tools`,
+  description: `${tools.length} free tools that run in your browser. No sign-up, no uploads. PDFs, photos, video, CSV, JSON and text.`,
+  body: `<main><h1>Free tools</h1>${cats.map((c) => `<h2><a href="/categories/${c}">${esc(c.replace(/-/g, ' '))}</a></h2><ul>${tools.filter((t) => t.cat === c).map((t) => `<li><a href="${t.url}">${esc(t.title)}</a> - ${esc(t.description)}</li>`).join('')}</ul>`).join('')}</main>`
+}));
+
+const urls = ['/', '/tools', ...cats.map((c) => `/categories/${c}`), ...tools.map((t) => t.url)];
 const today = new Date().toISOString().slice(0, 10);
 fs.writeFileSync(path.join(dist, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +

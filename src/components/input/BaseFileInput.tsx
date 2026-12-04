@@ -1,3 +1,4 @@
+import { takePendingFile } from '../../lib/safari';
 import React, { ReactNode, useContext, useEffect, useState } from 'react';
 import { Box, useTheme } from '@mui/material';
 import Typography from '@mui/material/Typography';
@@ -33,6 +34,13 @@ export default function BaseFileInput({
   const theme = useTheme();
   const fileInputRef = React.useRef<HTMLInputElement>(null);
   const { showSnackBar } = useContext(CustomSnackBarContext);
+
+  // File handed over from the home page drop card.
+  useEffect(() => {
+    const f = takePendingFile(accept);
+    if (f) onChange(f);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
     if (value) {
@@ -151,13 +159,13 @@ export default function BaseFileInput({
         sx={{
           width: '100%',
           height: globalInputHeight,
-          border: preview ? 0 : 1,
+          border: 2,
           borderRadius: 2,
-          boxShadow: '5',
+          boxShadow: '4px 4px 0 #2b2a27',
           bgcolor: 'background.paper',
           position: 'relative',
-          borderColor: isDragging ? theme.palette.primary.main : undefined,
-          borderWidth: isDragging ? 2 : 1,
+          borderColor: '#2b2a27',
+          borderWidth: 2,
           borderStyle: isDragging ? 'dashed' : 'solid'
         }}
         onDrop={handleDrop}

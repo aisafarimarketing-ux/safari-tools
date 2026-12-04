@@ -98,9 +98,10 @@ export default function ToolFileResult({
         sx={{
           width: '100%',
           height: globalInputHeight,
-          border: preview ? 0 : 1,
+          border: 2,
+          borderColor: '#2b2a27',
           borderRadius: 2,
-          boxShadow: '5',
+          boxShadow: '4px 4px 0 #2b2a27',
           bgcolor: 'background.paper'
         }}
       >

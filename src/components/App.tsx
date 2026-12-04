@@ -1,6 +1,6 @@
 import { BrowserRouter, useRoutes } from 'react-router-dom';
 import routesConfig from '../config/routesConfig';
-import Navbar from './Navbar';
+import Shell from './Shell';
 import { Suspense } from 'react';
 import Loading from './Loading';
 import { CssBaseline, ThemeProvider } from '@mui/material';
@@ -9,11 +9,9 @@ import { SnackbarProvider } from 'notistack';
 import { tools } from '../tools';
 import './index.css';
 import { lightTheme } from '../config/muiConfig';
-import ScrollToTopButton from './ScrollToTopButton';
 import { I18nextProvider } from 'react-i18next';
 import i18n from '../i18n';
 import { UserTypeFilterProvider } from 'providers/UserTypeFilterProvider';
-import SiteFooter from './SiteFooter';
 import { useHitCounter } from '../lib/safari';
 
 const AppRoutes = () => {
@@ -43,16 +41,15 @@ function App() {
             <UserTypeFilterProvider>
               <BrowserRouter>
                 <PageHits />
-                <Navbar />
-                <Suspense fallback={<Loading />}>
-                  <AppRoutes />
-                </Suspense>
-                <SiteFooter />
+                <Shell>
+                  <Suspense fallback={<Loading />}>
+                    <AppRoutes />
+                  </Suspense>
+                </Shell>
               </BrowserRouter>
             </UserTypeFilterProvider>
           </CustomSnackBarProvider>
         </SnackbarProvider>
-        <ScrollToTopButton />
       </ThemeProvider>
     </I18nextProvider>
   );

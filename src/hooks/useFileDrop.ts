@@ -1,4 +1,5 @@
-import { useContext, useRef, useState } from 'react';
+import { takePendingFile } from '../lib/safari';
+import { useContext, useRef, useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { CustomSnackBarContext } from '../contexts/CustomSnackBarContext';
 
@@ -52,6 +53,13 @@ export default function useFileDrop({ accept, onFiles }: UseFileDropOptions) {
     }
     if (accepted.length > 0) await onFiles(accepted);
   };
+
+  // File handed over from the home page drop card.
+  useEffect(() => {
+    const f = takePendingFile(accept);
+    if (f) addFiles([f]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const dropHandlers = {
     onDragEnter: (event: React.DragEvent<HTMLElement>) => {
