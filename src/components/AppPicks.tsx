@@ -33,7 +33,7 @@ export default function AppPicks({ category }: { category: string }) {
             }}
           >
             <Typography className="n" fontWeight={600} fontSize={17}>
-              {a.name} →
+              {a.name}
             </Typography>
             <Typography fontSize={16} sx={{ color: C.inkSoft }}>
               {a.line}
