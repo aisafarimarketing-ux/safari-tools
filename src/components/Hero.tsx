@@ -60,40 +60,28 @@ export default function Hero() {
 
   const exampleTools: ToolInfo[] = [
     {
-      label: 'translation:hero.examples.createTransparentImage',
-      url: '/image-generic/create-transparent'
+      label: 'translation:hero.examples.compressPdf' as FullI18nKey,
+      url: '/pdf/compress-pdf'
     },
     {
-      label: 'translation:hero.examples.prettifyJson',
-      url: '/json/prettify'
+      label: 'translation:hero.examples.mergePdf' as FullI18nKey,
+      url: '/pdf/merge-pdf'
     },
     {
-      label: 'translation:hero.examples.changeGifSpeed',
-      url: '/gif/change-speed'
+      label: 'translation:hero.examples.compressImage' as FullI18nKey,
+      url: '/image-generic/compress'
     },
     {
-      label: 'translation:hero.examples.sortList',
-      url: '/list/sort'
+      label: 'translation:hero.examples.resizeImage' as FullI18nKey,
+      url: '/image-generic/resize'
     },
     {
-      label: 'translation:hero.examples.compressPng',
-      url: '/png/compress-png'
+      label: 'translation:hero.examples.convertJpg' as FullI18nKey,
+      url: '/converters/convert-to-jpg'
     },
     {
-      label: 'translation:hero.examples.splitText',
-      url: '/string/split'
-    },
-    {
-      label: 'translation:hero.examples.splitPdf',
-      url: '/pdf/split-pdf'
-    },
-    {
-      label: 'translation:hero.examples.trimVideo',
-      url: '/video/trim'
-    },
-    {
-      label: 'translation:hero.examples.calculateNumberSum',
-      url: '/number/sum'
+      label: 'translation:hero.examples.compressVideo' as FullI18nKey,
+      url: '/video/compress'
     }
   ];
 
@@ -127,10 +115,14 @@ export default function Hero() {
   return (
     <Box width={{ xs: '90%', md: '80%', lg: '60%' }}>
       <Stack mb={1} direction={'row'} spacing={1} justifyContent={'center'}>
-        <Typography sx={{ textAlign: 'center' }} fontSize={{ xs: 25, md: 30 }}>
+        <Typography component="h1" variant="h1" sx={{ textAlign: 'center', lineHeight: 0.95 }} fontSize={{ xs: 44, md: 64 }}>
           {t('translation:hero.title')}{' '}
           <Typography
-            fontSize={{ xs: 25, md: 30 }}
+            component="span"
+            lineHeight="inherit"
+            fontFamily="inherit"
+            fontWeight="inherit"
+            fontSize="inherit"
             display={'inline'}
             color={'primary'}
           >
@@ -140,7 +132,8 @@ export default function Hero() {
       </Stack>
       <Typography
         sx={{ textAlign: 'center' }}
-        fontSize={{ xs: 15, md: 20 }}
+        fontSize={{ xs: 17, md: 20 }}
+        color="text.secondary"
         mb={2}
       >
         {t('translation:hero.description')}
@@ -238,7 +231,7 @@ export default function Hero() {
               navigate(tool.url.startsWith('/') ? tool.url : `/${tool.url}`)
             }
             item
-            xs={12}
+            xs={6}
             md={6}
             lg={4}
             key={tool.label}
@@ -251,7 +244,7 @@ export default function Hero() {
                 borderWidth: 1,
                 padding: 1,
                 borderRadius: 3,
-                borderColor: theme.palette.mode === 'dark' ? '#363b41' : 'grey',
+                borderColor: '#bca481',
                 borderStyle: 'solid',
                 backgroundColor: 'background.paper',
                 cursor: 'pointer',

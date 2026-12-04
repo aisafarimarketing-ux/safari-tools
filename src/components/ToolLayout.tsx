@@ -13,6 +13,11 @@ import { IconifyIcon } from '@iconify/react';
 import { useTranslation } from 'react-i18next';
 import { ToolCategory } from '@tools/defineTool';
 import { FullI18nKey } from '../i18n';
+import LeadPanel from './LeadPanel';
+import AppPicks from './AppPicks';
+import { C } from '../config/muiConfig';
+
+const SITE = import.meta.env.VITE_SITE_URL || 'https://tools.safaritechlab.com';
 
 export default function ToolLayout({
   children,
@@ -62,7 +67,9 @@ export default function ToolLayout({
       sx={{ backgroundColor: 'background.default' }}
     >
       <Helmet>
-        <title>{`${toolTitle} - OmniTools`}</title>
+        <title>{`${toolTitle} - free, in your browser | Safari Tools`}</title>
+        <meta name="description" content={`${toolDescription} Free, no sign-up. Your files stay on your device.`.slice(0, 300)} />
+        <link rel="canonical" href={`${SITE}/${fullPath}`} />
       </Helmet>
       <Box width={'85%'}>
         <ToolHeader
@@ -73,7 +80,9 @@ export default function ToolLayout({
           path={fullPath}
         />
         {children}
-        <Separator backgroundColor="#5581b5" margin="50px" />
+        <LeadPanel />
+        <AppPicks category={type} />
+        <Separator backgroundColor={C.line} margin="50px" />
         <AllTools
           title={t('translation:toolLayout.allToolsTitle', '', {
             type: capitalizeFirstLetter(

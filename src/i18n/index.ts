@@ -29,19 +29,9 @@ i18n
   .use(LanguageDetector)
   .use(initReactI18next)
   .init({
-    supportedLngs: [
-      'en',
-      'de',
-      'es',
-      'fr',
-      'pt',
-      'ja',
-      'hi',
-      'nl',
-      'ru',
-      'uk',
-      'zh'
-    ],
+    // Safari Tools: English only for now.
+    lng: 'en',
+    supportedLngs: ['en'],
     fallbackLng: 'en',
     interpolation: {
       escapeValue: false // react already safes from xss => https://www.i18next.com/translation-function/interpolation#unescape

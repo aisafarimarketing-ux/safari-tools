@@ -1,0 +1,30 @@
+{
+  "_source": "project-billion/docs/stl-apps-page.src.html (APPS). Coming apps link to the apps page sign-up.",
+  "apps": {
+    "STL-01": { "name": "Safari Studio", "line": "Close more safaris, faster.", "url": "https://app.safaristudio.co" },
+    "STL-02": { "name": "Safari Property Hub", "line": "The property registry for African safari.", "url": "https://safaripropertyhub.com" },
+    "STL-04": { "name": "Safari Video Studio", "line": "Turn an itinerary into a cinematic film.", "url": "https://safarivideostudio.com" },
+    "STL-05": { "name": "KaribuLink", "line": "Interactive digital profiles for safari camps.", "url": "https://www.karibulink.com" },
+    "STL-07": { "name": "Safari Availability", "line": "Holds and a live room calendar, with no double booking.", "url": "https://safari-availability.aisafarimarketing.workers.dev" },
+    "STL-08": { "name": "Safari Memories", "line": "The trip, kept as a journal and a printed book.", "url": "https://safarimemories.com" },
+    "STL-09": { "name": "SafariRate", "line": "Rate sheets that look like a finance document.", "url": "https://safarirate.pages.dev" },
+    "STL-10": { "name": "The Safari Daily", "line": "Safari stories that bring travellers.", "url": "https://thesafaridaily.com" },
+    "STL-12": { "name": "Safari Park Fees", "line": "Park fees for any trip, in seconds. Coming first.", "url": "https://safaritechlab.com/apps" },
+    "STL-13": { "name": "Safari PDF", "line": "Merge, split, compress and sign PDFs. Coming first.", "url": "https://safaritechlab.com/apps" },
+    "STL-14": { "name": "Safari Convert", "line": "Photos and documents, any format. Coming first.", "url": "https://safaritechlab.com/apps" }
+  },
+  "byCategory": {
+    "pdf": ["STL-01", "STL-09", "STL-13"],
+    "image-generic": ["STL-02", "STL-05", "STL-08"],
+    "png": ["STL-02", "STL-05", "STL-14"],
+    "gif": ["STL-04", "STL-10", "STL-14"],
+    "video": ["STL-04", "STL-10", "STL-08"],
+    "audio": ["STL-04", "STL-10"],
+    "converters": ["STL-14", "STL-01", "STL-02"],
+    "time": ["STL-07", "STL-12", "STL-01"],
+    "number": ["STL-12", "STL-09", "STL-01"],
+    "csv": ["STL-09", "STL-01"],
+    "default": ["STL-01", "STL-02", "STL-10"]
+  },
+  "leadApp": { "pdf": "STL-13", "default": "STL-14" }
+}

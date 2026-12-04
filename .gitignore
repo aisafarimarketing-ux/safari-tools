@@ -46,3 +46,7 @@ dist.zip
 error.txt
 
 .idea/
+test-fixtures/
+public/vendor/gs-worker.wasm
+.wrangler/
+dist/

@@ -824,7 +824,7 @@ function createExportWrapper(name) {
 // include: runtime_exceptions.js
 // end include: runtime_exceptions.js
 var wasmBinaryFile;
-wasmBinaryFile = 'https://cdn-wasm.b-cdn.net/gs-worker.wasm';
+wasmBinaryFile = '/vendor/gs-worker.wasm'; // Safari Tools: self-hosted (scripts/vendor.mjs)
 // if (!isDataURI(wasmBinaryFile)) {
 //   wasmBinaryFile = locateFile(wasmBinaryFile);
 // }

@@ -1,3 +1,4 @@
+import { markToolUsed } from '../../lib/safari';
 import {
   Box,
   CircularProgress,
@@ -143,7 +144,10 @@ export default function ToolMultiFileResult({
                   <Typography>File ready. Click below to download.</Typography>
                 )}
                 <Button
-                  onClick={() => handleDownload(file)}
+                  onClick={() => {
+                    handleDownload(file);
+                    markToolUsed();
+                  }}
                   size="small"
                   sx={{ mt: 1 }}
                   variant="contained"

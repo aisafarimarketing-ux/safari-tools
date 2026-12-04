@@ -1,6 +1,6 @@
 {
-  "name": "OmniTools",
-  "short_name": "OmniTools",
+  "name": "Safari Tools",
+  "short_name": "Safari Tools",
   "icons": [
     {
       "src": "/web-app-manifest-192x192.png",
@@ -15,7 +15,7 @@
       "purpose": "maskable"
     }
   ],
-  "theme_color": "#ffffff",
-  "background_color": "#ffffff",
+  "theme_color": "#fcf4e6",
+  "background_color": "#fcf4e6",
   "display": "standalone"
 }

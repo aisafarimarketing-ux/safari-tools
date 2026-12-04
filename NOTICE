@@ -1,0 +1,4 @@
+Safari Tools - Safari Tech Lab
+Fork of OmniTools (https://github.com/iib0011/omni-tools), Copyright (c) 2024 Ibrahima Gaye Coulibaly, MIT licence (see LICENSE).
+Changes by Safari Tech Lab: branding, light theme, SEO pages, optional lead capture, usage counter.
+Third-party engines loaded at run time are listed in public/licenses.html.

@@ -35,7 +35,7 @@
       "title": "GIF Tools"
     },
     "image-generic": {
-      "description": "Tools for working with pictures – compress, resize, crop, convert to JPG, rotate, remove background and much more.",
+      "description": "Tools for working with pictures – compress, resize, crop, convert to JPG, rotate and much more.",
       "title": "Image Tools"
     },
     "json": {
@@ -93,8 +93,8 @@
     }
   },
   "hero": {
-    "brand": "OmniTools",
-    "description": "Boost your productivity with OmniTools, the ultimate toolkit for getting things done quickly! Access thousands of user-friendly utilities for editing images, text, lists, and data, all directly from your browser.",
+    "brand": "your device",
+    "description": "PDFs, photos, video and data, done in your browser. No sign-up, no uploads. Made by Safari Tech Lab for safari teams and everyone else.",
     "examples": {
       "calculateNumberSum": "Calculate number sum",
       "changeGifSpeed": "Change GIF speed",
@@ -104,13 +104,19 @@
       "sortList": "Sort a list",
       "splitPdf": "Split PDF",
       "splitText": "Split a text",
-      "trimVideo": "Trim video"
+      "trimVideo": "Trim video",
+      "compressPdf": "Compress a PDF",
+      "mergePdf": "Merge PDFs",
+      "compressImage": "Compress a photo",
+      "resizeImage": "Resize a photo",
+      "convertJpg": "Convert to JPG",
+      "compressVideo": "Compress a video"
     },
     "search": {
       "noResult": "No results found, Try adjusting your search or filter criteria",
       "placeholder": "Search all tools"
     },
-    "title": "Get Things Done Quickly with"
+    "title": "Free tools that keep your files on"
   },
   "inputFooter": {
     "clear": "Clear",

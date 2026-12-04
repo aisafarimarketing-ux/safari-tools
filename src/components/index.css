@@ -1,11 +1,5 @@
-a {
-  color: #1c76ce;
-}
-
-a:hover {
-  color: #030362;
-}
-
-* {
-  font-family: Quicksand,sans-serif!important;
-}
+a { color: #b53700; }
+a:hover { color: #8f2b00; }
+body { font-family: "Albert Sans", system-ui, sans-serif; background: #fcf4e6; color: #191001; }
+/* No green: notistack success uses brand gold fill with ink text (ink on #cc8800 = 6.35:1). */
+.notistack-MuiContent-success { background-color: #cc8800 !important; color: #191001 !important; }

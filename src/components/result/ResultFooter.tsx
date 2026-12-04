@@ -4,6 +4,7 @@ import DownloadIcon from '@mui/icons-material/Download';
 import ContentPasteIcon from '@mui/icons-material/ContentPaste';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
+import { markToolUsed } from '../../lib/safari';
 
 export default function ResultFooter({
   handleDownload,
@@ -23,7 +24,10 @@ export default function ResultFooter({
     <Stack mt={1} direction={'row'} spacing={2}>
       <Button
         disabled={disabled}
-        onClick={handleDownload}
+        onClick={() => {
+          handleDownload();
+          markToolUsed();
+        }}
         startIcon={<DownloadIcon />}
       >
         {downloadLabel || t('resultFooter.download')}
@@ -31,7 +35,10 @@ export default function ResultFooter({
       {!hideCopy && (
         <Button
           disabled={disabled}
-          onClick={handleCopy}
+          onClick={() => {
+            handleCopy?.();
+            markToolUsed();
+          }}
           startIcon={<ContentPasteIcon />}
         >
           {t('resultFooter.copy')}

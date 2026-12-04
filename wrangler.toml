@@ -1,0 +1,13 @@
+# Cloudflare Pages project. SPA fallback = Pages default (no 404.html). Functions in /functions.
+name = "safari-tools"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-11-01"
+
+[vars]
+LEAD_FORWARD = "off"
+
+# Uncomment after the founder approves creating the D1 database:
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "safari-tools"
+# database_id = "<filled by: npx wrangler d1 create safari-tools>"

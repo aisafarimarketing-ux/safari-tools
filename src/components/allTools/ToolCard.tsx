@@ -26,17 +26,16 @@ export default function ToolCard({
       raised
       sx={{
         borderRadius: 2,
-        bgcolor: 'background.darkSecondary',
-        borderColor: 'background.darkSecondary',
-        color: '#fff',
+        bgcolor: '#ffffff',
+        color: '#191001', // ink on white 19:1
         boxShadow:
           theme.palette.mode === 'dark'
             ? null
-            : '6px 6px 12px #b8b9be, -6px -6px 12px #fff',
+            : '6px 6px 14px #e3c5a0, -6px -6px 12px #ffffff',
         cursor: 'pointer',
         height: '100%',
         '&:hover': {
-          transform: 'scale(1.05)'
+          transform: 'translateY(-2px)'
         }
       }}
     >
@@ -47,20 +46,20 @@ export default function ToolCard({
           sx={{
             paddingBottom: 1,
             borderBottomWidth: 1,
-            borderColor: '#ffffff70'
+            borderColor: '#bca481'
           }}
         >
           <Stack direction={'row'} spacing={2} alignItems={'center'}>
-            <Icon icon={icon} fontSize={25} />
-            <Typography variant="h5" component="h2">
+            <Icon icon={icon} fontSize={25} color="#b53700" />
+            <Typography variant="h5" component="h2" sx={{ fontSize: 26 }}>
               {title}
             </Typography>
           </Stack>
-          <Link href={link} underline="none" sx={{ color: '#fff' }}>
+          <Link href={link} underline="none" sx={{ color: '#b53700' }}>
             <ChevronRightIcon />
           </Link>
         </Box>
-        <Typography variant="body2" mt={2} color="#fff">
+        <Typography mt={2} fontSize={16} color="#3f3017">
           {description}
         </Typography>
       </CardContent>
