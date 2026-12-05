@@ -1,6 +1,6 @@
 # Safari Tools - DIRECTION
 
-Last updated: 2026-12-05
+Last updated: 2026-12-06
 
 ## What this is
 Free browser tools (PDF, image, video, data) under the Safari Tech Lab brand, used to win visitors and
@@ -43,6 +43,9 @@ Target domain is tools.safaritechlab.com. Today it runs only on staging at pages
   `node scripts/pull-summary.mjs <url> <project-billion>/data/safari-tools.json` saves it as a file.
 
 ## Next steps
+0. safaritechlab.com + /apps restyled to this look: safari-hq PR #12 (branch site/jelly-landing-2026-12-05, 3b52293),
+   source project-billion/docs/stl-landing.src.html (a1df9a5), rebuild with `python tools/build-landing.py --site ../safari-hq-jelly`.
+   NOT live. Needs founder go, then merge #12 and `railway up --service safari-hq` from a clean main worktree (HQ DIRECTION.md).
 1. Founder go to create D1 `safari-tools`. Then run `npx wrangler d1 create safari-tools`, run
    `npx wrangler d1 execute safari-tools --remote --file schema.sql`, bind it as `DB` in the Pages project, and redeploy.
 2. Founder go to create a Turnstile widget for `safari-tools.pages.dev` and `tools.safaritechlab.com`. The site
