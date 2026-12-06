@@ -4,7 +4,20 @@ import { PDFDocument, StandardFonts, rgb } from 'pdf-lib';
 import { Field, FileDrop, num, save } from '../ui';
 import { Line, totals } from '../service';
 
-const KINDS = ['Invoice', 'Proforma invoice', 'Receipt'];
+const KINDS = [
+  'Invoice',
+  'Proforma invoice',
+  'Quotation',
+  'Receipt',
+  'Purchase order',
+  'Credit note'
+];
+// Who the second address block is: a receipt names the payer, a purchase order names the supplier.
+const TO: Record<string, string> = {
+  Receipt: 'RECEIVED FROM',
+  'Purchase order': 'SUPPLIER',
+  Quotation: 'PREPARED FOR'
+};
 const today = () => new Date().toISOString().slice(0, 10);
 // The PDF's built-in font covers Western European letters only; anything else is drawn as "?".
 // ponytail: embed a full font (fontkit + a .ttf) if operators need Swahili diacritics, Cyrillic or CJK.
@@ -85,7 +98,7 @@ export default function Invoice() {
       text(date, R, y - 34, { right: true });
       y -= 96;
       text('FROM', L, y, { b: true, size: 9, colour: soft });
-      text(kind === 'Receipt' ? 'RECEIVED FROM' : 'BILL TO', 310, y, {
+      text(TO[kind] ?? 'BILL TO', 310, y, {
         b: true,
         size: 9,
         colour: soft

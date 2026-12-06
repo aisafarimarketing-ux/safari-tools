@@ -5,59 +5,66 @@ Last updated: 2026-12-06
 ## What this is
 The public front of safaritechlab.com: one box to type, speak or add a file, our apps, and free tools sorted by
 what an operator is doing at the desk. It is a fork of iib0011/omni-tools (MIT) plus our own "Safari desk" tools.
-Founder decision 2026-12-06: this site becomes safaritechlab.com itself (not tools.safaritechlab.com).
-Today it runs only on staging: https://safari-tools.pages.dev.
+Founder decision 2026-12-06: this site becomes safaritechlab.com itself. Staging: https://safari-tools.pages.dev.
 
 ## Ground rules
 - Files never leave the browser. Server code is only `functions/api/*`: page and use counter (no cookies, no IPs),
   optional lead form, summary, `today` (rates + weather, cached 1 h) and `ideas` (votes and tool requests).
 - Look (founder, 2026-12-05, "the jelly look stays"): sidebar, ink outlines, hard offset shadows, yellow card, mono
   labels, hover -2px / press +3px. Archivo + Albert Sans + IBM Plex Mono. Light only, no green. Smallest text 13px.
-  Tokens: src/components/index.css.
-- Sorted by job, not file type: `src/lib/jobs.ts` (six jobs, the words operators say, recent tools). Old categories
-  stay under /tools for search engines.
-- No sign-up, no billing, no paid AI. Paid/hosted services (inbox, blog, bulk email, social scheduler, rate sheet
-  manager) are only items people can vote for until the founder lifts NO BILLING YET.
+- Sorted by job, not file type: `src/lib/jobs.ts` (six jobs, the words operators say, recent tools). New tools go
+  in `src/pages/tools/desk/<slug>/` (meta.ts + index.tsx), a name in `public/locales/en/desk.json`, a job in
+  jobs.ts, a case in `scripts/desk-proof.mjs`, then `node scripts/icons.mjs`.
+- No sign-up, no billing, no paid AI. Hosted services are only vote items until the founder lifts NO BILLING YET.
 - A visitor's tool request is stored hidden (`requests.shown = 0`) and shown to others only after we approve it.
-- Keep the MIT notice (LICENSE, NOTICE, /licenses.html, footer line).
-- Data sources and their terms: Frankfurter v2 (rates, free for commercial use) and MET Norway (weather, CC BY 4.0,
-  credit shown, called from our server with an identifying User-Agent). Open-Meteo's free tier is non-commercial: not used.
+- Document templates (`src/config/templates.json`): each written in our own words from at least 3 published
+  documents, sources shown on the page, legal ones carry a "have a lawyer check" line. Never copy a source's text.
+- Keep licence notices: LICENSE, NOTICE, /licenses.html (OmniTools MIT, StPageFlip MIT, Excalidraw MIT, data credits).
 
 ## Where we stand
-- Branch `site/desk-home-2026-12-06`: new home (ask box: type / say / add a file; Today rail with rates, weather,
-  clocks; "What should we build next?" votes and requests; our apps; free tools by job), /jobs/:id pages, and 12 new
-  desk tools under /desk/*: zip, unzip, circle-or-square photo, contact QR (vCard), WhatsApp link, quote and margin,
-  nights and child ages, guest time, photo for every social, invoice/proforma/receipt PDF, PDF page numbers, currency.
-- 138 tools in the build (145 counting tools listed in two categories). remove-background stays excluded (AGPL + 80 MB).
-- D1 `safari-tools` created 2026-12-06 and bound as `DB` (counts, leads without contacts, votes, requests).
-- Turnstile is not set and `LEAD_FORWARD=off`: the lead form is still a dry run.
-- Proof: `node scripts/desk-proof.mjs <url> <out>` (15 cases x desktop + Pixel 7, downloads checked),
-  `python ~/.claude/skills/clean-sheet/fit_shots.py <url> <out> --root .home --scroll-ok`, `node scripts/contrast.mjs`,
-  `npx vitest run` (706 tests). Set CHROME to an installed headless shell.
+- Branch `site/desk-home-2026-12-06` (PR to main): home with ask box, Today rail, vote board, /jobs/:id pages and
+  26 desk tools under /desk/*. 152 tools in the build.
+  - Quote: quote and margin, currency, invoice/quotation/proforma/receipt/purchase order/credit note, rate sheet PDF
+    to Excel, raise or lower rates, nights and child ages.
+  - Document: PDF page numbers, PDF stamp, zip, unzip. Photo: circle or square, remove location, social sizes.
+  - People: contact QR, WhatsApp link, notes and stickies, sketch board (Excalidraw), voice note recorder.
+  - Market: email and newsletter designer, brochure as a flip book (StPageFlip).
+  - Guest: guest time, rooming list, guest voucher, forms and checklists (8 templates as Word/PDF/text),
+    miles-pounds-Fahrenheit, guest Wi-Fi QR.
+- Front door for the real domain: `edge/front.js` (Worker `safaritechlab-front`, route `safaritechlab.com/*`
+  already attached). It serves this site and passes Safari HQ's public paths to Railway unchanged. Proven on its
+  test address with `node edge/front.proof.mjs https://safaritechlab-front.aisafarimarketing.workers.dev`.
+- D1 `safari-tools` bound as `DB`. Turnstile not set, `LEAD_FORWARD=off`: the lead form is still a dry run.
+- Proof: `node scripts/desk-proof.mjs <url> <out>` (29 cases x desktop + Pixel 7), `fit_shots.py`,
+  `node scripts/contrast.mjs`, `npx vitest run`, `node edge/front.check.mjs`. Set CHROME to a headless shell.
 - Deploy staging: `npm run build` then `npx wrangler pages deploy dist --project-name safari-tools --branch main`.
+  Deploy the front door: `npx wrangler deploy -c edge/wrangler.toml`.
 
 ## Next steps
-1. Founder looks at staging and says go or lists changes.
-2. Move safaritechlab.com to this site (needs founder go; it is live DNS). The apex is served by safari-hq on Railway
-   today. Plan: Cloudflare route keeps these paths on Railway with the host kept: `/api/apps-signup`, `/api/enquiry`,
-   `/api/book`, `/api/book/calendar`, `/api/claim/*`, `/api/site-health`, `/claim/*`, `/enquiry`, `/book`, `/apps`,
-   `/products/*`, `/about`, `/solutions`, `/privacy`, `/_next/*`, `/apps-photos/*`, `/media/*`, `/papers/*`,
-   `/vendor/gsap*`, `/og.png`. Everything else goes to Pages. hq.safaritechlab.com is untouched. Railway's
-   `*.up.railway.app` host cannot be used as the origin (it is the private HQ host). safari-hq PR #12 is then only
-   needed for /apps. Update `src/lib/incidents.ts:21` in safari-hq after the move.
-3. Next tools by votes. Already asked for by the founder: email and newsletter designer (GrapesJS BSD-3 + MJML MIT),
-   rate sheet PDF to Excel (door to SafariRate), park fees, brochure/magazine, sign a PDF, availability calendar.
-4. Turnstile key, then `LEAD_FORWARD=on` (founder go), then Search Console sitemap.
+1. THE SWITCH (one click, founder, Cloudflare dashboard, zone safaritechlab.com):
+   a. SSL/TLS > Overview must say Full or Full (strict). If it says Flexible or Off, stop and tell Claude.
+   b. DNS > Records > the `safaritechlab.com` (@) record > Edit > Proxy status ON (orange cloud) > Save.
+   Then run `node edge/front.proof.mjs https://safaritechlab.com`. Roll back = switch the cloud back to grey.
+   After the switch update safari-hq `src/lib/incidents.ts:21` (it monitors the apex) and merge PR #12 for /apps.
+2. Voice to text (Whisper) and translation in the browser: both need a 40 to 150 MB model download per visitor
+   (transformers.js, Apache-2.0; Whisper MIT). Build and prove on a fast line, or run them as a hosted service.
+3. Park fee calculator: only from the authority's own tariff (see memory safari-authority-tariff-capture), never
+   from a reprint. It is the planned Safari Park Fees app, not a quick tool.
+4. Word and PowerPoint to PDF, business card scanner, packing list sender, review QR: by votes.
+5. Turnstile key, then `LEAD_FORWARD=on` (founder go), then Search Console sitemap.
 
 ## Open decisions
+- Hosted stack the founder named, licences checked 2026-12-06: Twenty CRM (AGPL-3.0, some files commercial),
+  open-design (Apache-2.0), Chatwoot (MIT outside enterprise/), Ghost (MIT), listmonk (AGPL-3.0), Postiz (AGPL-3.0),
+  LibreTranslate (AGPL-3.0), whisper.cpp (MIT). AGPL ones may be hosted and sold; changes to their code must be
+  published. All need a server, so they live in a separate hosted project and wait on the billing decision.
 - Video and audio tools pull ffmpeg (32 MB) from unpkg on first use: keep, label "desktop", or drop.
 - Compress PDF and Protect PDF use Ghostscript (AGPL): fine while this repo is public.
-- Hosted services need a server; they will live in a separate project, not here. Licences checked 2026-12-06:
-  Chatwoot MIT (outside enterprise/), Ghost MIT, listmonk AGPL-3.0, Postiz AGPL-3.0.
-- The say-it button uses the browser's speech service (in Chrome the audio goes to Google). The page says so while
-  listening. Drop the button if that is not acceptable.
+- The say-it button uses the browser's speech service (in Chrome the audio goes to Google). The page says so.
 
 ## Recent work
-- 2026-12-06: studied jellykit.org (559 tools) against ours; home re-sorted by desk job; 12 desk tools; Today rail;
-  vote board; D1 created; brand on the site changed from "Safari Tools" to "Safari Tech Lab".
+- 2026-12-06 (later): front-door Worker built and proven; 14 more desk tools; templates researched from real
+  documents; Excalidraw and StPageFlip added; rooming list fixed for phones.
+- 2026-12-06: studied jellykit.org (559 tools) against ours; home re-sorted by desk job; first 12 desk tools;
+  Today rail; vote board; D1 created; brand on the site changed to "Safari Tech Lab".
 - 2026-12-05: jellykit look across the site; apps-first home; drop-anything hand-off; safari-hq PR #12 opened.

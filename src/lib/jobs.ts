@@ -21,6 +21,8 @@ export const JOBS: Job[] = [
       'desk/quote-margin',
       'desk/currency',
       'desk/invoice',
+      'desk/pdf-to-excel',
+      'desk/rates-change',
       'desk/nights-and-ages',
       'time/time-between-dates',
       'number/number-to-words'
@@ -38,6 +40,7 @@ export const JOBS: Job[] = [
       'pdf/merge-pdf',
       'pdf/split-pdf',
       'desk/pdf-page-numbers',
+      'desk/pdf-watermark',
       'desk/zip-files',
       'desk/unzip-file',
       'pdf/convert-to-pdf',
@@ -61,6 +64,7 @@ export const JOBS: Job[] = [
       'image-generic/compress',
       'image-generic/resize',
       'desk/photo-circle-square',
+      'desk/photo-location',
       'image-generic/crop',
       'image-generic/watermark',
       'converters/convert-to-jpg',
@@ -81,6 +85,9 @@ export const JOBS: Job[] = [
     tools: [
       'desk/contact-qr',
       'desk/whatsapp-link',
+      'desk/notes',
+      'desk/whiteboard',
+      'desk/voice-note',
       'image-generic/qr-code',
       'string/email-extractor',
       'string/remove-duplicate-lines',
@@ -97,6 +104,8 @@ export const JOBS: Job[] = [
     colour: 'var(--rose)',
     tools: [
       'desk/social-sizes',
+      'desk/email-designer',
+      'desk/flip-book',
       'video/compress',
       'video/trim',
       'video/crop-video',
@@ -115,6 +124,11 @@ export const JOBS: Job[] = [
     colour: 'var(--orange)',
     tools: [
       'desk/world-clock',
+      'desk/rooming-list',
+      'desk/guest-voucher',
+      'desk/templates',
+      'desk/guest-units',
+      'desk/wifi-qr',
       'desk/nights-and-ages',
       'desk/currency',
       'time/time-between-dates',
@@ -136,7 +150,7 @@ const SAY: Record<string, string> = {
   'pdf/convert-to-pdf': 'picture photo scan jpg png into pdf',
   'pdf/protect-pdf': 'password lock secure confidential rates',
   'pdf/form-pdf': 'fill form sign booking form',
-  'pdf/editor': 'edit write sign annotate change',
+  'pdf/editor': 'edit write sign signature annotate change',
   'pdf/pdf-to-png': 'pdf to picture image jpg whatsapp page',
   'image-generic/compress':
     'smaller shrink photo picture whatsapp email website too big',
@@ -155,7 +169,21 @@ const SAY: Record<string, string> = {
   'desk/world-clock': 'what time is it abroad overseas america europe',
   'desk/contact-qr': 'my details share number trade fair stand',
   'desk/zip-files': 'send many files together one attachment',
-  'desk/invoice': 'charge client deposit balance document'
+  'desk/invoice': 'charge client deposit balance document',
+  'desk/pdf-to-excel': 'camp rates prices table spreadsheet copy numbers',
+  'desk/rooming-list': 'who sleeps where rooms send camp reservation',
+  'desk/guest-voucher': 'confirm booking camp supplier hand over',
+  'desk/flip-book': 'company profile catalogue pages turn share',
+  'desk/wifi-qr': 'internet connect camp lodge room',
+  'desk/guest-units': 'american british luggage weight distance temperature',
+  'desk/photo-location': 'hide where taken poachers safe post',
+  'desk/pdf-watermark': 'do not share trade only draft',
+  'desk/rates-change': 'new season next year increase all prices',
+  'desk/notes': 'remember write down call back to do',
+  'desk/voice-note': 'dictate speak memo call',
+  'desk/templates': 'guest sign risk release rules list download edit office paper',
+  'desk/whiteboard': 'explain show arrows boxes handwriting',
+  'desk/email-designer': 'send news clients agents mailing announcement offer'
 };
 const SKIP = new Set([
   'the',

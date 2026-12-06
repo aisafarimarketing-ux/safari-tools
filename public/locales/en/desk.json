@@ -45,9 +45,9 @@
     "shortDescription": "One photo, every social size"
   },
   "invoice": {
-    "title": "Invoice and proforma",
-    "description": "Fill in the lines and download an invoice, proforma or receipt as a PDF with your logo.",
-    "shortDescription": "Invoice, proforma or receipt as PDF"
+    "title": "Invoice, quote and purchase order",
+    "description": "Fill in the lines and download an invoice, proforma, quotation, receipt, purchase order or credit note as a PDF with your logo.",
+    "shortDescription": "Invoice, quote, receipt or LPO as PDF"
   },
   "pdfPageNumbers": {
     "title": "Number PDF pages",
@@ -58,5 +58,75 @@
     "title": "Dollars to shillings",
     "description": "Convert between US dollars, euros, pounds and East African shillings at today's reference rate, with your own margin.",
     "shortDescription": "USD, EUR, GBP, KES, TZS today"
+  },
+  "pdfToExcel": {
+    "title": "Rate sheet PDF to Excel",
+    "description": "Pull the tables out of a PDF rate sheet into an Excel file you can edit. Check every number against the PDF before you use it.",
+    "shortDescription": "PDF tables into an Excel file"
+  },
+  "roomingList": {
+    "title": "Rooming list",
+    "description": "List the rooms and guests for a booking and download a rooming list PDF to send to the camp.",
+    "shortDescription": "Rooms and guests as a PDF for the camp"
+  },
+  "guestVoucher": {
+    "title": "Guest voucher",
+    "description": "Make a service voucher for a camp or supplier: guests, dates, what is booked, and who issued it.",
+    "shortDescription": "Service voucher as a PDF"
+  },
+  "flipBook": {
+    "title": "Brochure as a flip book",
+    "description": "Turn a PDF brochure or a set of page pictures into a book with pages that turn. You get one file to share or put on your site.",
+    "shortDescription": "PDF or pictures into a page-turning book"
+  },
+  "emailDesigner": {
+    "title": "Email and newsletter designer",
+    "description": "Fill in a headline, stories and a button, and get an email that looks right in Gmail and Outlook. Copy the HTML into your email tool.",
+    "shortDescription": "A designed email, ready to paste"
+  },
+  "wifiQr": {
+    "title": "Guest Wi-Fi QR",
+    "description": "Guests point a phone at the code and they are on your Wi-Fi. No password to spell out. Print it for the rooms or the dining tent.",
+    "shortDescription": "A QR that joins your Wi-Fi"
+  },
+  "guestUnits": {
+    "title": "Miles, pounds and Fahrenheit",
+    "description": "Turn kilometres, kilos, Celsius, metres and litres into what American and British guests use, and back.",
+    "shortDescription": "km, kg and Celsius for overseas guests"
+  },
+  "photoLocation": {
+    "title": "Remove location from photos",
+    "description": "Phones save where a photo was taken inside the file. This takes that out before you post, so a rhino or a den cannot be found from your picture.",
+    "shortDescription": "Take the GPS spot out of photos"
+  },
+  "pdfWatermark": {
+    "title": "Stamp a PDF",
+    "description": "Write a word such as CONFIDENTIAL or DRAFT across every page of a PDF.",
+    "shortDescription": "A word across every PDF page"
+  },
+  "ratesChange": {
+    "title": "Raise or lower rates",
+    "description": "Paste your rates from Excel, raise or lower every price by a percentage, round them, and take them back.",
+    "shortDescription": "Every price up or down by a percent"
+  },
+  "notes": {
+    "title": "Notes and stickies",
+    "description": "A notepad and sticky notes that stay on this computer. Nothing is sent anywhere. Download them as a text file any time.",
+    "shortDescription": "Sticky notes that stay on your device"
+  },
+  "voiceNote": {
+    "title": "Voice note recorder",
+    "description": "Record a voice note in the browser and download the sound file. The recording stays on your device.",
+    "shortDescription": "Record a voice note and keep the file"
+  },
+  "templates": {
+    "title": "Forms and checklists",
+    "description": "Eight safari office documents to edit and download as Word, PDF or text: guest waiver, guest information form, booking terms, packing list, safety briefing, vehicle check, pre-arrival checklist and incident report.",
+    "shortDescription": "Waiver, checklists and terms to edit"
+  },
+  "whiteboard": {
+    "title": "Sketch board",
+    "description": "Draw a route, a camp layout or a plan by hand, add notes and arrows, and save it as a picture. The drawing stays on this device.",
+    "shortDescription": "Draw a route or a plan by hand"
   }
 }

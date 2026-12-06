@@ -27,21 +27,38 @@ const CASES = [
   { name: 'photo-shape', url: '/desk/photo-circle-square', act: async (p) => p.locator('.desk-drop input[type=file]').setInputFiles(fx('sample.jpg')), see: /fills a circle/, wait: 3000, download: /Download PNG/ },
   { name: 'social-sizes', url: '/desk/social-sizes', act: async (p) => p.locator('.desk-drop input[type=file]').setInputFiles(fx('sample.jpg')), see: /YouTube thumbnail/, download: /Download all six/ },
   { name: 'pdf-page-numbers', url: '/desk/pdf-page-numbers', act: async (p) => p.locator('.desk-drop input[type=file]').setInputFiles(fx('sample.pdf')), see: /sample\.pdf/, download: /Download numbered PDF/ },
+  { name: 'pdf-to-excel', url: '/desk/pdf-to-excel', act: async (p) => p.locator('.desk-drop input[type=file]').setInputFiles(fx('sample-rates.pdf')), see: /Shoulder\s+980\s+490\s+250/, wait: 4000, download: /Download Excel file/ },
+  { name: 'rooming-list', url: '/desk/rooming-list', act: async (p) => { await label(p, 'Camp or lodge').fill('Sample Camp'); await p.getByLabel('Room 1 guests').fill('Anna Mueller, Jonas Mueller'); }, see: /1 room, 2 guests/, download: /Download rooming list/ },
+  { name: 'guest-voucher', url: '/desk/guest-voucher', act: async (p) => { await label(p, 'To: camp').fill('Sample Camp'); await label(p, 'Guest names').fill('Anna Mueller'); await label(p, 'Arrival').fill('2027-07-08'); await label(p, 'Departure').fill('2027-07-11'); await label(p, 'Please provide').fill('1 double tent, full board'); }, see: /3 nights/, download: /Download voucher/ },
+  { name: 'flip-book', url: '/desk/flip-book', act: async (p) => p.locator('.desk-drop input[type=file]').setInputFiles(fx('sample-brochure.pdf')), see: /4 pages/, wait: 6000, download: /Download flip book/ },
+  { name: 'email-designer', url: '/desk/email-designer', act: async (p) => { await p.getByRole('button', { name: 'New rates' }).click(); await label(p, 'Company name').fill('Sample Safaris'); await label(p, 'Button link').fill('https://example.com/rates'); }, see: /Your email/, download: /Download \.html/ },
+  { name: 'wifi-qr', url: '/desk/wifi-qr', act: async (p) => { await label(p, 'Wi-Fi name').fill('Sample Camp Guests'); await label(p, 'Wi-Fi password').fill('simba;2027'); }, see: /Print it for the rooms/, download: /Download QR/ },
+  { name: 'guest-units', url: '/desk/guest-units', see: /62\.1 miles[\s\S]*220\.5 lb[\s\S]*212\.0 °F/ },
+  { name: 'photo-location', url: '/desk/photo-location', act: async (p) => p.locator('.desk-drop input[type=file]').setInputFiles(fx('sample.jpg')), see: /1 photo with no location inside/, wait: 3000, download: /Download photo/ },
+  { name: 'pdf-watermark', url: '/desk/pdf-watermark', act: async (p) => p.locator('.desk-drop input[type=file]').setInputFiles(fx('sample.pdf')), see: /sample\.pdf/, download: /Download stamped PDF/ },
+  { name: 'rates-change', url: '/desk/rates-change', act: async (p) => p.getByRole('button', { name: 'Try a sample' }).click(), see: /6 prices changed by \+8%[\s\S]*1,350/, download: /Download Excel file/ },
+  { name: 'notes', url: '/desk/notes', act: async (p) => { await p.getByRole('button', { name: 'New note' }).click(); await p.getByLabel('Note 1', { exact: true }).fill('Call Sample Camp about July'); }, see: /saved in this browser/, download: /Download all as text/, min: 20 },
+  { name: 'voice-note', url: '/desk/voice-note', act: async (p) => { await p.getByRole('button', { name: 'Record' }).click(); await p.waitForTimeout(2500); await p.getByRole('button', { name: 'Stop' }).click(); }, see: /Your recording/, wait: 1500, download: /Download \(/ },
+  { name: 'templates', url: '/desk/templates', act: async (p) => { await label(p, 'Your company name').fill('Sample Safaris'); await p.getByRole('button', { name: /Guest waiver/ }).click(); }, see: /lawyer in the operator/, download: /Download Word file/ },
+  { name: 'whiteboard', url: '/desk/whiteboard', act: async (p) => p.locator('.excalidraw canvas').first().waitFor({ state: 'visible', timeout: 30e3 }), see: /stays on this device/, wait: 3000 },
   { name: 'invoice', url: '/desk/invoice', act: async (p) => { await p.getByLabel('Line 1 description').fill('6 nights, 2 adults, full board'); await p.getByLabel('Line 1 quantity').fill('2'); await p.getByLabel('Line 1 price').fill('2400'); await label(p, 'Tax %').fill('18'); }, see: /USD 5,664\.00/, download: /Download PDF/ }
 ];
 
 const ONLY = process.env.ONLY ? process.env.ONLY.split(',') : null;
 const PROFILES = { desktop: { viewport: { width: 1440, height: 900 } }, pixel7: devices['Pixel 7'] };
-const browser = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {});
+// A pretend microphone, so the voice recorder can be proven without a person.
+const ARGS = ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'];
+const browser = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME, args: ARGS } : { args: ARGS });
 const outside = new Set();
 let failed = 0;
 
 for (const [pname, profile] of Object.entries(PROFILES)) {
   for (const c of CASES.filter((x) => !ONLY || ONLY.includes(x.name))) {
-    const ctx = await browser.newContext({ ...profile, acceptDownloads: true });
+    const ctx = await browser.newContext({ ...profile, acceptDownloads: true, permissions: ['microphone'] });
     const page = await ctx.newPage();
     const errors = [];
-    page.on('console', (m) => m.type() === 'error' && errors.push(m.text().slice(0, 160)));
+    // Chrome logs its own notice that the drawing library still uses the old "unload" event; that is not a fault of the page.
+    page.on('console', (m) => m.type() === 'error' && !/unload is not allowed/.test(m.text()) && errors.push(m.text().slice(0, 160)));
     page.on('pageerror', (e) => errors.push(String(e).slice(0, 160)));
     page.on('request', (r) => !r.url().startsWith(BASE) && !/^(data|blob):/.test(r.url()) && outside.add(new URL(r.url()).host));
     const notes = [];
@@ -56,7 +73,7 @@ for (const [pname, profile] of Object.entries(PROFILES)) {
         const file = path.join(OUT, `${pname}-${c.name}-${dl.suggestedFilename()}`);
         await dl.saveAs(file);
         const bytes = fs.statSync(file).size;
-        if (bytes < 200) notes.push(`download only ${bytes} bytes`);
+        if (bytes < (c.min ?? 200)) notes.push(`download only ${bytes} bytes`);
         else notes.push(`file ${dl.suggestedFilename()} ${bytes} bytes`);
       }
       const sideways = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);

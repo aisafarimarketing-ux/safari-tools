@@ -1,0 +1,903 @@
+[
+ {
+  "id": "guest-waiver",
+  "title": "Guest waiver and risk form",
+  "line": "A form where the guest accepts the risks of wild animals, vehicles and walking, and signs.",
+  "kind": "form",
+  "caution": "A lawyer in the operator's country must check this form before use. Whether a waiver is valid, and what it can cover, depends on the country and is not stated here.",
+  "sections": [
+   {
+    "heading": "Company and guest",
+    "intro": "",
+    "items": [
+     "Company name: [company name]",
+     "Guest full name as in passport: ________",
+     "Passport number: ________",
+     "Dates of stay or tour: from ________ to ________",
+     "Tour or camp name: [tour or camp name]",
+     "Names of other people in the group covered by this form: ________"
+    ]
+   },
+   {
+    "heading": "Wild animals and nature",
+    "intro": "",
+    "items": [
+     "I know that wild animals can be dangerous and can act in ways no one expects.",
+     "I know that many camps and lodges are not fenced and animals can walk through them.",
+     "I know that snakes, insects, thorny plants and harmful plants are found in the bush.",
+     "I know that no one can promise that I will see any animal.",
+     "I will follow the instructions of my guide and the staff at all times."
+    ]
+   },
+   {
+    "heading": "Vehicles and travel",
+    "intro": "",
+    "items": [
+     "I know that roads and tracks can be rough, and that vehicle accidents can happen.",
+     "I know that I may travel in an open or pop-up roof vehicle, by boat or by light aircraft.",
+     "I will wear my seat belt where there is one and keep my arms and legs inside the vehicle.",
+     "I will not stand, climb or leave the vehicle unless my guide says it is safe.",
+     "I know that weather, floods or road damage can change or delay the plan."
+    ]
+   },
+   {
+    "heading": "Walking and other activities",
+    "intro": "",
+    "items": [
+     "I know that a walk in the bush has risks that a vehicle does not have.",
+     "On a walk I will stay in line behind the guide, stay quiet and never run.",
+     "I will take part in each activity ([list of activities]) by my own choice.",
+     "I will ask my guide if I do not understand a rule or a risk.",
+     "I know the guide may stop or change an activity for safety."
+    ]
+   },
+   {
+    "heading": "Health and fitness",
+    "intro": "",
+    "items": [
+     "I am in good health and fit enough for the activities I have chosen.",
+     "I have told the company about any condition, allergy or medicine that may matter: ________",
+     "I know that hospitals and doctors may be far away and help may take time.",
+     "I have travel insurance with medical cover and evacuation cover.",
+     "Insurance company and policy number: ________",
+     "I will pay costs for emergency care if [terms for costs of emergency care]."
+    ]
+   },
+   {
+    "heading": "Acceptance of risk",
+    "intro": "",
+    "items": [
+     "I accept these risks and I take part at my own risk.",
+     "[Wording on release of claims, as written by your lawyer]",
+     "[Wording on who is covered, for example family and heirs, as written by your lawyer]",
+     "I have read this form, understood it, and had the chance to ask questions."
+    ]
+   },
+   {
+    "heading": "Signatures",
+    "intro": "",
+    "items": [
+     "Guest signature: ________",
+     "Printed name: ________",
+     "Date and place: ________",
+     "For a guest under 18: parent or guardian full name: ________",
+     "Parent or guardian signature: ________",
+     "Witness name and signature: ________",
+     "Company staff name and signature: ________"
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "name": "Time and Tide (Kapani) - check-in indemnity and waiver",
+    "url": "https://www.timeandtideafrica.com/wp-content/uploads/2025/10/Time-Tide-Safaris_Indemnity-Form.pdf"
+   },
+   {
+    "name": "Great Explorations (Xigera Safari Lodge, Red Carnation Hotels) - indemnity form",
+    "url": "https://prod-media.redcarnationhotels.com/media/ux0hgnca/xigera-indemnity-form.pdf"
+   },
+   {
+    "name": "Africa Dream Safaris - booking terms and travel release",
+    "url": "https://africadreamsafaris.com/?p=2071"
+   },
+   {
+    "name": "Governors' Safaris - terms and conditions",
+    "url": "https://www.governorscamp.com/wp-content/uploads/2023/12/Governors-Safaris-Terms-and-Conditions-updated.pdf"
+   }
+  ],
+  "note": "Four documents read in full or in large part. Two are from Zambia and Botswana lodges and one is a US-based booking release, so check local fit."
+ },
+ {
+  "id": "guest-information",
+  "title": "Guest information form",
+  "line": "A form to collect each guest's details, needs and emergency contact before the trip.",
+  "kind": "form",
+  "caution": "",
+  "sections": [
+   {
+    "heading": "Booking",
+    "intro": "Please fill in one form for each traveller, including children.",
+    "items": [
+     "Booking or group name: ________",
+     "Booking reference: ________",
+     "Arrival date: ________",
+     "Departure date: ________",
+     "Name of the person who pays: ________",
+     "Contact phone while travelling: ________",
+     "Email: ________"
+    ]
+   },
+   {
+    "heading": "Traveller and passport",
+    "intro": "Names must be the same as in the passport.",
+    "items": [
+     "Title: ________",
+     "First names as in passport: ________",
+     "Surname as in passport: ________",
+     "Date of birth: ________",
+     "Nationality: ________",
+     "Passport number: ________",
+     "Country of issue: ________",
+     "Passport expiry date: ________",
+     "Visa or e-visa number, if any: ________"
+    ]
+   },
+   {
+    "heading": "Food and health",
+    "intro": "",
+    "items": [
+     "Food I cannot eat or do not eat: ________",
+     "Food allergies: ________",
+     "Medical conditions we should know about: ________",
+     "Medicine I carry or need to keep cold: ________",
+     "Do you need help with walking, stairs or getting into a vehicle? ________",
+     "Weight, if you will travel on a light aircraft: ________",
+     "Other special needs: ________"
+    ]
+   },
+   {
+    "heading": "Emergency contact",
+    "intro": "Choose a person who is not on the trip.",
+    "items": [
+     "Contact name: ________",
+     "Relationship: ________",
+     "Phone number: ________",
+     "Second phone number: ________",
+     "Email: ________",
+     "Country and time zone: ________"
+    ]
+   },
+   {
+    "heading": "Insurance",
+    "intro": "",
+    "items": [
+     "Insurance company: ________",
+     "Policy number: ________",
+     "24-hour emergency phone number of insurer: ________",
+     "Policy start date: ________",
+     "Policy end date: ________",
+     "Does it cover medical care and evacuation? Yes / No"
+    ]
+   },
+   {
+    "heading": "Flights and arrival",
+    "intro": "",
+    "items": [
+     "Flight number arriving: ________",
+     "Arrival airport, date and time: ________",
+     "Flight number leaving: ________",
+     "Departure airport, date and time: ________",
+     "Where will you sleep the first night? ________",
+     "Do you need a transfer from the airport? Yes / No"
+    ]
+   },
+   {
+    "heading": "Requests and signature",
+    "intro": "",
+    "items": [
+     "Bed type: twin / double",
+     "Celebration or special request: ________",
+     "Languages spoken: ________",
+     "I confirm the details above are correct.",
+     "Signature: ________",
+     "Date: ________"
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "name": "Wilderness Safaris - guest information form",
+    "url": "https://stwetuproduction.blob.core.windows.net/azure-blob-resources-wetu-production/Resources/Itineraries%2F18A7A949-5319-4894-A1F0-4A9F8AB279A4%2Fguest_information_form_cas.pdf"
+   },
+   {
+    "name": "Trans Africa Safaris - client form and terms (groups)",
+    "url": "https://stwetuproduction.blob.core.windows.net/azure-blob-resources-wetu-production/Resources/Itineraries%2Fca609602-9812-4059-a347-5259f4216bac%2Fclient_form_-_tscs_groups.pdf"
+   },
+   {
+    "name": "Expert Africa - booking form",
+    "url": "https://www.expertafrica.com/pdfs/1%20-%20Expert%20Africa%20Booking%20Form%202020.pdf"
+   }
+  ],
+  "note": "Organisation names were taken from the text inside each PDF. These are southern and East Africa operators."
+ },
+ {
+  "id": "pre-arrival-checklist",
+  "title": "Pre-arrival checklist for operators",
+  "line": "A checklist to tick off before a guest group arrives: bookings, fees, vehicle, guide and requests.",
+  "kind": "checklist",
+  "caution": "",
+  "sections": [
+   {
+    "heading": "Bookings and payments",
+    "intro": "",
+    "items": [
+     "Guest names and number of people match the booking",
+     "Deposit received on [date]",
+     "Balance received or arranged for [date]",
+     "Camp, lodge and hotel nights confirmed in writing",
+     "Flights or transfers confirmed in writing",
+     "Suppliers told the final guest numbers",
+     "Supplier deposits paid"
+    ]
+   },
+   {
+    "heading": "Guest documents",
+    "intro": "",
+    "items": [
+     "Guest information form received for every guest",
+     "Passport names checked against the booking",
+     "Signed waiver or risk form received",
+     "Insurance details received",
+     "Flight arrival times received",
+     "Visa and health document questions answered"
+    ]
+   },
+   {
+    "heading": "Park and activity fees",
+    "intro": "",
+    "items": [
+     "Park entry fees for each day worked out: [amount]",
+     "Park fees paid or cash ready for the guide",
+     "Special activity fees confirmed, for example walks or boat trips",
+     "Permits and booking slips collected",
+     "Receipts folder ready"
+    ]
+   },
+   {
+    "heading": "Vehicle and driver",
+    "intro": "",
+    "items": [
+     "Vehicle booked for every day and every guest has a seat",
+     "Service and daily check done on [date]",
+     "Fuel plan and fuel money ready",
+     "Driver's licence and vehicle papers in order",
+     "Back-up vehicle or garage contact noted: [phone]"
+    ]
+   },
+   {
+    "heading": "Guide and staff",
+    "intro": "",
+    "items": [
+     "Guide named for each day",
+     "Guide has the final list of guests and their needs",
+     "Guide has the daily plan and camp contacts",
+     "Guide's first aid kit checked",
+     "Guide and staff phone numbers shared with the office"
+    ]
+   },
+   {
+    "heading": "Special requests",
+    "intro": "",
+    "items": [
+     "Food needs and allergies sent to every camp and lodge",
+     "Medical or mobility needs passed to the guide",
+     "Birthdays, honeymoons and other special days noted",
+     "Bed type and room needs confirmed",
+     "Children's needs noted, such as seats or age rules"
+    ]
+   },
+   {
+    "heading": "Final steps",
+    "intro": "",
+    "items": [
+     "Packing list and arrival information sent to guests",
+     "Meeting point and pick-up time confirmed with guests",
+     "Emergency contacts and insurance numbers kept in the office",
+     "Plan shared with the office manager",
+     "Check done [number] days before arrival, by: ________"
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "name": "African Overland Tours - tour preparation dossier",
+    "url": "https://africanoverlandtours.com/wp-content/uploads/2026/06/Combined-Tour-Preparation-Dossier-African-Overland-Tours.pdf"
+   },
+   {
+    "name": "Intrepid Travel - pre-departure checklist",
+    "url": "https://intrepidtravel.com/v3/assets/blt0de87ff52d9c34a8/blte9f429f98a8459fa/6625e34cb8b5ce1cd5dc0127/Intrepid_Pre-Departure_checklist_0.pdf"
+   },
+   {
+    "name": "WeTravel Academy - pre-tour checklist for tour organizers",
+    "url": "https://academy.wetravel.com/sports-tour-organizers-pre-tour-checklist"
+   }
+  ],
+  "note": "No East African operator published a back-office checklist of this kind. The sources are an African overland operator, an adventure travel company and a tour-software guide. Park fee points were not copied from any park authority."
+ },
+ {
+  "id": "vehicle-check",
+  "title": "Daily safari vehicle check",
+  "line": "A checklist the driver completes each morning before the vehicle leaves.",
+  "kind": "checklist",
+  "caution": "",
+  "sections": [
+   {
+    "heading": "Vehicle details",
+    "intro": "",
+    "items": [
+     "Date and time of check: ________",
+     "Driver name: ________",
+     "Registration number: ________",
+     "Kilometre reading: ________",
+     "Any fault reported yesterday has been fixed",
+     "Signature of driver: ________"
+    ]
+   },
+   {
+    "heading": "Tyres and wheels",
+    "intro": "",
+    "items": [
+     "Pressure checked on all four tyres",
+     "No cuts, bulges or deep wear on tyres",
+     "Wheel nuts tight",
+     "Spare wheel is in good condition and has air",
+     "Second spare wheel is on board, if the route is remote",
+     "Jack, wheel spanner and a flat board for the jack are on board"
+    ]
+   },
+   {
+    "heading": "Engine and fluids",
+    "intro": "",
+    "items": [
+     "Engine oil level",
+     "Coolant level",
+     "Brake fluid level",
+     "Power steering fluid level",
+     "Battery fixed and terminals clean",
+     "Belts and hoses look good",
+     "No leaks under the vehicle",
+     "Fuel tank full or fuel plan ready"
+    ]
+   },
+   {
+    "heading": "Body, lights and seats",
+    "intro": "",
+    "items": [
+     "Headlights, brake lights and indicators work",
+     "Windscreen and mirrors clean and not cracked",
+     "Wipers work",
+     "Roof hatch or pop-up roof opens and locks",
+     "A working seat belt for each guest where fitted",
+     "Seats and windows safe and clean",
+     "Brakes and steering feel normal on a short test"
+    ]
+   },
+   {
+    "heading": "Recovery kit",
+    "intro": "",
+    "items": [
+     "Tow rope or strap",
+     "Shovel",
+     "Jump leads",
+     "Tyre pump",
+     "Tyre repair kit",
+     "Basic tool kit",
+     "Traction boards, if the route is sandy or muddy"
+    ]
+   },
+   {
+    "heading": "Safety kit",
+    "intro": "",
+    "items": [
+     "First aid kit complete and in date",
+     "Fire extinguisher full and in date",
+     "Warning triangle",
+     "Torch with working batteries",
+     "Drinking water for guests and for the driver",
+     "Radio or phone tested; contact numbers: [office and camp phone numbers]"
+    ]
+   },
+   {
+    "heading": "Papers",
+    "intro": "",
+    "items": [
+     "Driver's licence",
+     "Vehicle registration and insurance papers",
+     "Park permits and fee receipts",
+     "Guest list and emergency contacts",
+     "Route plan left with the office"
+    ]
+   },
+   {
+    "heading": "Result",
+    "intro": "",
+    "items": [
+     "Vehicle is safe to leave: Yes / No",
+     "Faults found: ________",
+     "Action taken or who was told: ________",
+     "Checked by: ________"
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "name": "University of British Columbia - pre-trip and daily vehicle inspection checklist for field use",
+    "url": "https://travelfieldsafety.ubc.ca/wp-content/uploads/sites/44/2017/07/vehicleinspectionchecklist31567.pdf"
+   },
+   {
+    "name": "Road Trip Africa - Land Cruiser Troopy specification sheet (Tanzania)",
+    "url": "https://www.roadtripafrica.com/tanzania/practical-info/spec-sheet-land-cruiser-troopy"
+   },
+   {
+    "name": "Dometic - 6 must-do vehicle checks before a trip",
+    "url": "https://www.dometic.com/en/article/6-must-do-vehicle-checks-before-a-trip"
+   }
+  ],
+  "note": "I did not find a published daily check sheet from an East African safari operator. These three sources are a university field checklist, a Tanzania vehicle hire equipment list and a general trip guide. The Western Cape government checklist could not be opened. Add your own vehicle maker's checks."
+ },
+ {
+  "id": "safety-briefing",
+  "title": "Guest safety briefing points",
+  "line": "Points for the guide to say to guests: in the vehicle, in camp, on foot and near water.",
+  "kind": "checklist",
+  "caution": "",
+  "sections": [
+   {
+    "heading": "Before you start",
+    "intro": "",
+    "items": [
+     "Welcome guests and give your name and the name of the driver or ranger",
+     "Say that the guide's word is final in any danger",
+     "Ask about health problems, fear or anything the guide should know",
+     "Say who to call in an emergency: [phone numbers]",
+     "Show where the first aid kit and the water are"
+    ]
+   },
+   {
+    "heading": "In the vehicle",
+    "intro": "",
+    "items": [
+     "Stay seated while the vehicle moves",
+     "Keep arms, hands and legs inside",
+     "Do not stand up or climb on the roof unless the guide says so",
+     "Do not get out of the vehicle unless the guide says it is safe",
+     "Talk in low voices and do not shout or call to animals",
+     "Do not throw litter or smoke",
+     "Use seat belts where they are fitted"
+    ]
+   },
+   {
+    "heading": "Around animals",
+    "intro": "",
+    "items": [
+     "Stay still and quiet if an animal comes close to the vehicle",
+     "Do not feed any animal",
+     "Do not ask the guide to go closer than park rules allow",
+     "Tell the guide if you see something, then wait for the guide to act",
+     "Never approach an animal on foot for a picture"
+    ]
+   },
+   {
+    "heading": "In camp or lodge",
+    "intro": "",
+    "items": [
+     "Do not walk alone in camp after dark; ask staff to walk with you",
+     "Use a torch and keep to the paths",
+     "Do not leave food in the tent or room",
+     "Zip the tent door closed every time",
+     "Say who to call if you hear or see an animal near your room: [method]",
+     "Keep children close to an adult all the time",
+     "Where the fire or the camp whistle is used: [camp rule]"
+    ]
+   },
+   {
+    "heading": "On a walking safari",
+    "intro": "",
+    "items": [
+     "Walk in a single line behind the guide",
+     "Keep to the pace of the slowest person",
+     "Stay quiet and use the hand signals the guide shows you",
+     "Never run, even if an animal appears",
+     "If told to stop or to kneel, do it at once",
+     "Wear dull colours and closed shoes; no strong perfume",
+     "Say if you are tired or unwell, then rest"
+    ]
+   },
+   {
+    "heading": "Near water",
+    "intro": "",
+    "items": [
+     "Keep away from the edge of rivers and lakes unless the guide says it is safe",
+     "Never walk between a hippo and the water",
+     "Do not swim unless the camp tells you that the pool or place is safe",
+     "On a boat, stay seated and wear the life jacket if given",
+     "Say who is allowed to go near water with children: [rule]"
+    ]
+   },
+   {
+    "heading": "Health and sun",
+    "intro": "",
+    "items": [
+     "Drink water often and use sun cream and a hat",
+     "Use insect repellent in the evening",
+     "Wash hands before eating",
+     "Tell staff at once about any injury, bite or illness",
+     "Take medicine as your doctor told you"
+    ]
+   },
+   {
+    "heading": "Close of briefing",
+    "intro": "",
+    "items": [
+     "Ask if guests have questions",
+     "Check that everyone understood the rules",
+     "Guest names and signatures if you keep a record: ________",
+     "Guide name and date: ________"
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "name": "Game drive guidelines (PDF hosted on wetu.com; operator not named in the file)",
+    "url": "https://stwetuproduction.blob.core.windows.net/azure-blob-resources-wetu-production/Resources/Itineraries%2F4a8cfa02-43f6-42e7-b2a5-288815a6d98b%2Fgame_drive_guidelines.pdf"
+   },
+   {
+    "name": "SafariBookings - wildlife safety precautions",
+    "url": "https://safaribookings.com/wildlife-safety-precautions"
+   },
+   {
+    "name": "Discover Africa - how to stay safe on safari",
+    "url": "https://www.discoverafrica.com/blog/how-to-stay-safe-while-on-safari-in-africa/"
+   },
+   {
+    "name": "Discover Africa - safety tips for walking safaris",
+    "url": "https://www.discoverafrica.com/blog/stay-safe-on-foot-essential-safety-tips-for-walking-safaris"
+   }
+  ],
+  "note": "Camp rules and water rules differ a lot by place; the blanks are for your own rules. Sources are guides and travel sites, not a park authority. Check your park's own rules."
+ },
+ {
+  "id": "packing-list",
+  "title": "Safari packing list for guests",
+  "line": "A list to send to guests: clothes, documents, health items, gadgets and bag limits.",
+  "kind": "checklist",
+  "caution": "",
+  "sections": [
+   {
+    "heading": "Bags and weight",
+    "intro": "",
+    "items": [
+     "Soft bag or duffel bag, not a hard suitcase",
+     "Weight limit on light aircraft: [kg] including hand luggage",
+     "Size limit for bags: [size]",
+     "A small day bag for the vehicle",
+     "Extra bags can be stored at: [place]",
+     "Laundry at camps: [yes or no, price]"
+    ]
+   },
+   {
+    "heading": "Clothing",
+    "intro": "",
+    "items": [
+     "Light shirts and T-shirts in neutral colours",
+     "Long trousers and one pair of shorts",
+     "Warm fleece or jacket for cold mornings and evenings",
+     "Light rain jacket",
+     "Hat with a wide brim",
+     "Sunglasses",
+     "Underwear and socks for [number of days]",
+     "Sleepwear and swimwear"
+    ]
+   },
+   {
+    "heading": "Shoes",
+    "intro": "",
+    "items": [
+     "Closed walking shoes that are already worn in",
+     "Light sandals for camp",
+     "Boots for walks, if you have them",
+     "Do not bring bright, camouflage or army-style clothes: [your rule]"
+    ]
+   },
+   {
+    "heading": "Documents and money",
+    "intro": "",
+    "items": [
+     "Passport valid for at least [number] months after your trip",
+     "Visa or e-visa printout, if needed",
+     "Vaccination certificate, if needed: [which]",
+     "Insurance paper and the 24-hour phone number",
+     "Booking confirmation and our phone number: [phone]",
+     "Cash in [currency] for tips and small buys: [amount guide]",
+     "Bank card"
+    ]
+   },
+   {
+    "heading": "Health and care",
+    "intro": "",
+    "items": [
+     "Your own medicine, with a doctor's letter if needed",
+     "Malaria tablets, as your doctor advises",
+     "Sun cream and lip balm",
+     "Insect repellent",
+     "Small first aid items and pain tablets",
+     "Hand wash gel",
+     "Glasses or contact lenses and spare pair"
+    ]
+   },
+   {
+    "heading": "Gadgets",
+    "intro": "",
+    "items": [
+     "Camera with spare battery and memory cards",
+     "Binoculars",
+     "Phone and charger",
+     "Power bank",
+     "Plug adapter for [plug type]",
+     "Head torch or small torch",
+     "Dust bag or cover for the camera"
+    ]
+   },
+   {
+    "heading": "Small extras",
+    "intro": "",
+    "items": [
+     "Reusable water bottle",
+     "Notebook and pen",
+     "Animal and bird guide book",
+     "Small gifts or school items, only if the company says yes: [rule]",
+     "Plastic bags for wet or dusty things"
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "name": "Wetu-hosted PDF - African safari luggage guidelines, country by country",
+    "url": "https://wetu.com/Resources//Operators/2473/african_safari_luggage_guidelines_a_country-by-country_guide4.pdf"
+   },
+   {
+    "name": "In Your Pocket - what to pack for a safari",
+    "url": "https://www.inyourpocket.com/africa/what-to-pack-for-a-safari_81510f"
+   },
+   {
+    "name": "Adventure Life - packing for a flying safari",
+    "url": "https://www.adventure-life.com/travel/articles/packing-for-a-flying-safari"
+   },
+   {
+    "name": "Finding the Universe - what to pack for safari",
+    "url": "https://www.findingtheuniverse.com/what-to-pack-for-safari-packing-list/"
+   }
+  ],
+  "note": "Weight limits are blanks on purpose: they differ by airline and route. Document and vaccine rules change, so check current official sources."
+ },
+ {
+  "id": "booking-terms",
+  "title": "Safari booking terms outline",
+  "line": "An outline of booking terms with blanks for every number: payment, cancellation, changes and more.",
+  "kind": "terms",
+  "caution": "A lawyer in the operator's country must check these terms before use. This outline does not say what the law requires, and some clauses may not be allowed or may not hold up.",
+  "sections": [
+   {
+    "heading": "Booking and deposit",
+    "intro": "",
+    "items": [
+     "A booking is confirmed when we have the guest's written request and a deposit of [percent] of the price.",
+     "The deposit is [refundable / not refundable] after confirmation.",
+     "A quote is valid for [number] days.",
+     "A held booking is released after [number] days without a deposit.",
+     "Prices are in [currency].",
+     "Payment methods: [bank transfer, card, other]. Fees are paid by [guest / company]."
+    ]
+   },
+   {
+    "heading": "Balance",
+    "intro": "",
+    "items": [
+     "The balance is due [number] days before the tour starts.",
+     "For bookings made less than [number] days before the start, full payment is due at booking.",
+     "If the balance is not paid on time, we may cancel the booking and keep [percent] of the price.",
+     "Cash payment on arrival is allowed only if we agree in writing: [rule]."
+    ]
+   },
+   {
+    "heading": "What the price includes",
+    "intro": "",
+    "items": [
+     "The price includes: [list, for example park fees, vehicle, guide, meals].",
+     "The price does not include: [list, for example flights, visas, tips, drinks].",
+     "Prices may change if [reasons, for example park fees or fuel] change before the balance is paid.",
+     "Any change to the price will be sent in writing at least [number] days before the start."
+    ]
+   },
+   {
+    "heading": "Changes by the guest",
+    "intro": "",
+    "items": [
+     "A change of dates or plan depends on space and needs written notice.",
+     "We may charge [amount or percent] for a change.",
+     "No changes can be made less than [number] days before the start.",
+     "A name change after tickets or permits are bought may cost [amount]."
+    ]
+   },
+   {
+    "heading": "Cancellation by the guest",
+    "intro": "",
+    "items": [
+     "Cancellation must be made in writing.",
+     "More than [number] days before the start: fee of [percent] of the price.",
+     "From [number] to [number] days before the start: fee of [percent] of the price.",
+     "Less than [number] days before the start: fee of [percent] of the price.",
+     "Money already paid to others, such as park or flight fees, may not come back: [rule]."
+    ]
+   },
+   {
+    "heading": "Changes or cancellation by us",
+    "intro": "",
+    "items": [
+     "We may change hotels, camps, guides or vehicles to a similar standard if needed.",
+     "We may change the plan for safety, weather, road or park reasons.",
+     "If we cancel before the start, we will [refund / offer another date] within [number] days.",
+     "We cannot promise any animal sighting."
+    ]
+   },
+   {
+    "heading": "Insurance and guest duties",
+    "intro": "",
+    "items": [
+     "Guests must have travel insurance with medical and evacuation cover: [rule].",
+     "Guests must tell us about health problems, food needs and special needs before the trip.",
+     "Guests must carry valid passports and visas: [rule].",
+     "Guests must follow the guide's safety instructions and park rules.",
+     "We may end a guest's tour without refund if the guest puts others in danger: [rule]."
+    ]
+   },
+   {
+    "heading": "Liability and complaints",
+    "intro": "",
+    "items": [
+     "Our liability is limited to: [wording from your lawyer].",
+     "We are not responsible for delays by airlines, weather or others outside our control: [wording].",
+     "Guests must sign our risk form before the tour starts.",
+     "Complaints must be sent to [email] during the tour or within [number] days after it.",
+     "We will reply within [number] days.",
+     "Laws of [country] apply. Disputes go to [court or method]."
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "name": "Bayango Tours & Safaris - terms and conditions (via SafariBookings)",
+    "url": "https://safaribookings.com/p3000/terms"
+   },
+   {
+    "name": "Wild Rhythms Safaris - terms and conditions (via SafariBookings)",
+    "url": "https://www.safaribookings.com/p6457/terms"
+   },
+   {
+    "name": "Africa Mulimi Safari Company - terms and conditions (via SafariBookings)",
+    "url": "https://safaribookings.com/p7006/terms"
+   },
+   {
+    "name": "Governors' Safaris - terms and conditions",
+    "url": "https://www.governorscamp.com/wp-content/uploads/2023/12/Governors-Safaris-Terms-and-Conditions-updated.pdf"
+   }
+  ],
+  "note": "All numbers are blanks on purpose. Two of the three Tanzanian sources have no complaints process, so that clause is added from good practice, not from them."
+ },
+ {
+  "id": "incident-report",
+  "title": "Incident report form",
+  "line": "A form to write down what happened in an accident or serious event, and what was done.",
+  "kind": "form",
+  "caution": "",
+  "sections": [
+   {
+    "heading": "The event",
+    "intro": "",
+    "items": [
+     "Date of incident: ________",
+     "Time: ________",
+     "Place or GPS point: ________",
+     "Type: injury / illness / vehicle accident / animal event / lost item / near miss / other",
+     "Tour or activity at the time: ________",
+     "Weather and road conditions: ________",
+     "Report written by (name and job): ________"
+    ]
+   },
+   {
+    "heading": "People involved",
+    "intro": "",
+    "items": [
+     "Name of guest or staff member: ________",
+     "Age: ________",
+     "Phone number: ________",
+     "Home country: ________",
+     "Insurance company and policy number: ________",
+     "Emergency contact: ________",
+     "Guide or driver on duty: ________"
+    ]
+   },
+   {
+    "heading": "What happened",
+    "intro": "",
+    "items": [
+     "What happened, in order, from the start: ________",
+     "What the person was doing: ________",
+     "Animal or vehicle involved, with registration if any: ________",
+     "What was the cause, as far as you know: ________",
+     "Injuries or damage: ________",
+     "Photos or video taken: Yes / No"
+    ]
+   },
+   {
+    "heading": "Action taken",
+    "intro": "",
+    "items": [
+     "First aid given, by whom and when: ________",
+     "Was a doctor or hospital called: Yes / No. Name of place: ________",
+     "How the person was moved: ________",
+     "Who in the company was told, and when: ________",
+     "Police, park office or authority told: Yes / No. Reference number: ________",
+     "Insurer told: Yes / No, on ________",
+     "Family told: Yes / No, by ________"
+    ]
+   },
+   {
+    "heading": "Witnesses",
+    "intro": "",
+    "items": [
+     "Witness 1 name and phone: ________",
+     "Witness 2 name and phone: ________",
+     "What each witness saw: ________",
+     "Statements written: Yes / No"
+    ]
+   },
+   {
+    "heading": "Follow-up",
+    "intro": "",
+    "items": [
+     "What must be done next, who will do it and by when: ________",
+     "Vehicle or equipment to check or repair: ________",
+     "Contact with the guest or family after the event: ________",
+     "What will we change so this does not happen again: ________",
+     "Claim or complaint received: Yes / No"
+    ]
+   },
+   {
+    "heading": "Sign-off",
+    "intro": "",
+    "items": [
+     "Signature of person who wrote the report: ________",
+     "Date: ________",
+     "Manager's name and signature: ________",
+     "Date report was filed: ________"
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "name": "Western Australia Department of Biodiversity, Conservation and Attractions - commercial operator incident report form",
+    "url": "https://dbca.wa.gov.au/media/575/download"
+   },
+   {
+    "name": "Docsie - guest incident report template",
+    "url": "https://www.docsie.io/solutions/templates/travel-tourism/guest-incident-report/"
+   },
+   {
+    "name": "Seychelles Department of Tourism - incident report form",
+    "url": "https://tourism.gov.sc/wp-content/uploads/2022/08/Incident-report-form.pdf"
+   }
+  ],
+  "note": "No East African safari incident form was found. The sources are an Australian park agency, a template library and a Seychelles tourism form (only partly readable). Check whether your park authority or licence needs a report within a set time."
+ }
+]
