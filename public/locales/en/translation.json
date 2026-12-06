@@ -75,6 +75,10 @@
     "xml": {
       "description": "Tools for working with XML data structures - viewer, beautifier, validator and much more",
       "title": "XML Tools"
+    },
+    "desk": {
+      "description": "Everyday tools for a safari office: quotes, contacts, photos for social, zip files and guest dates.",
+      "title": "Safari desk tools"
     }
   },
   "converters": {

@@ -1,0 +1,18 @@
+{
+  "_note": "Things operators can vote for. 'tool' = free in the browser. 'hosted' = a service Safari Tech Lab would run for them. Shared by functions/api/ideas.ts and the home page.",
+  "ideas": [
+    { "id": "rate-sheet-to-excel", "kind": "tool", "title": "Rate sheet PDF to Excel" },
+    { "id": "park-fees", "kind": "tool", "title": "Park fee calculator" },
+    { "id": "html-email", "kind": "tool", "title": "Email and newsletter designer" },
+    { "id": "brochure", "kind": "tool", "title": "Brochure and magazine maker" },
+    { "id": "rooming-list", "kind": "tool", "title": "Rooming list and guest voucher" },
+    { "id": "sign-pdf", "kind": "tool", "title": "Sign a PDF" },
+    { "id": "card-scanner", "kind": "tool", "title": "Business card scanner" },
+    { "id": "availability", "kind": "tool", "title": "Free availability calendar" },
+    { "id": "rate-sheet-manager", "kind": "hosted", "title": "Rate sheet manager: raise, lower, send" },
+    { "id": "team-inbox", "kind": "hosted", "title": "Team inbox for WhatsApp and email" },
+    { "id": "send-to-all", "kind": "hosted", "title": "Send one email to all your contacts" },
+    { "id": "social-scheduler", "kind": "hosted", "title": "Schedule social media posts" },
+    { "id": "company-blog", "kind": "hosted", "title": "A blog for your company" }
+  ]
+}

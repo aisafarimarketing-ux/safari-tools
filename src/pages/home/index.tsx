@@ -1,32 +1,106 @@
-import { useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Helmet } from 'react-helmet';
 import { Icon } from '@iconify/react';
 import { useTranslation } from 'react-i18next';
-import { getToolsByCategory, tools } from '../../tools';
+import { tools } from '../../tools';
 import { validNamespaces } from '../../i18n';
-import { FILE_KINDS, homeApps, kindOf, setPendingFile, catColour } from '../../lib/safari';
+import { homeApps, kindOf, setPendingFile, catColour } from '../../lib/safari';
+import { JOBS, findTools, recentTools } from '../../lib/jobs';
+import { getBookmarkedToolPaths } from '@utils/bookmark';
+import Rail from './Rail';
 import './home.css';
 
-function DropCard() {
+const SITE = import.meta.env.VITE_SITE_URL || 'https://safaritechlab.com';
+const TRY = [
+  'Make this PDF smaller',
+  'Dollars to shillings',
+  'Nights between two dates',
+  'My card as a QR',
+  'Photo for Instagram',
+  'Zip files to send'
+];
+
+type Speech = {
+  lang: string;
+  interimResults: boolean;
+  onresult: (e: { results: { 0: { transcript: string } }[] }) => void;
+  onend: () => void;
+  onerror: () => void;
+  start: () => void;
+  stop: () => void;
+};
+const speechCtor = (): (new () => Speech) | undefined => {
+  const w = window as unknown as {
+    SpeechRecognition?: new () => Speech;
+    webkitSpeechRecognition?: new () => Speech;
+  };
+  return w.SpeechRecognition || w.webkitSpeechRecognition;
+};
+
+function useToolList() {
   const { t } = useTranslation(validNamespaces);
+  return useMemo(
+    () =>
+      tools.map((x) => ({
+        path: x.path,
+        name: t(x.name),
+        desc: t(x.shortDescription),
+        icon: x.icon,
+        type: x.type,
+        keywords: x.keywords
+      })),
+    [t]
+  );
+}
+type Item = ReturnType<typeof useToolList>[number];
+
+// The one box: type a job, add a file, or say it. Each way ends on the right free tool.
+function Ask({ all }: { all: Item[] }) {
   const navigate = useNavigate();
   const picker = useRef<HTMLInputElement>(null);
+  const speech = useRef<Speech | null>(null);
+  const [q, setQ] = useState('');
   const [file, setFile] = useState<File | null>(null);
   const [over, setOver] = useState(false);
-  const kind = file ? kindOf(file) : undefined;
-  const matches = kind ? kind.tools.map((p) => tools.find((x) => x.path === p)).filter(Boolean) : [];
+  const [listening, setListening] = useState(false);
+  const canSpeak = useMemo(() => !!speechCtor(), []);
 
-  const take = (f?: File) => f && setFile(f);
+  const kind = file ? kindOf(file) : undefined;
+  const hits = useMemo(() => {
+    const typed = findTools(q, all);
+    if (!file) return typed;
+    const forFile = (kind?.tools ?? [])
+      .map((p) => all.find((x) => x.path === p))
+      .filter(Boolean) as Item[];
+    // With a file and words, tools that match both come first.
+    const both = typed.filter((x) => forFile.includes(x));
+    return [...both, ...forFile.filter((x) => !both.includes(x))];
+  }, [q, file, kind, all]);
+
   const open = (path: string) => {
     if (file) setPendingFile(file);
     navigate('/' + path);
   };
+  const speak = () => {
+    if (listening) return speech.current?.stop();
+    const Ctor = speechCtor();
+    if (!Ctor) return;
+    const r = new Ctor();
+    r.lang = 'en-US';
+    r.interimResults = true;
+    r.onresult = (e) =>
+      setQ(Array.from(e.results, (x) => x[0].transcript).join(' '));
+    r.onend = r.onerror = () => setListening(false);
+    speech.current = r;
+    setListening(true);
+    r.start();
+  };
+  useEffect(() => () => speech.current?.stop(), []);
 
   return (
     <div
-      className={`drop press stripes anim-rise${over ? ' over' : ''}`}
-      style={{ animationDelay: '60ms' }}
+      className={`ask press${over ? ' over' : ''}`}
       onDragOver={(e) => {
         e.preventDefault();
         setOver(true);
@@ -35,123 +109,160 @@ function DropCard() {
       onDrop={(e) => {
         e.preventDefault();
         setOver(false);
-        take(e.dataTransfer.files[0]);
+        if (e.dataTransfer.files[0]) setFile(e.dataTransfer.files[0]);
       }}
     >
-      <div className="drop-head">
-        <span className="drop-plus press wiggle" onClick={() => picker.current?.click()}>
-          <Icon icon="tabler:plus" width={30} />
-        </span>
-        <span className="chip">Zero upload</span>
+      <div className="ask-row">
+        <Icon icon="tabler:search" width={24} className="ask-glass" />
+        <input
+          className="ask-input"
+          value={q}
+          aria-label="Type what you need to do"
+          placeholder="Type a job, like: make this PDF smaller"
+          onChange={(e) => setQ(e.target.value)}
+          onKeyDown={(e) => e.key === 'Enter' && hits[0] && open(hits[0].path)}
+        />
+        {canSpeak && (
+          <button
+            className={`tactile ask-btn${listening ? ' on' : ''}`}
+            aria-label={listening ? 'Stop listening' : 'Say it'}
+            aria-pressed={listening}
+            onClick={speak}
+          >
+            <Icon
+              icon={listening ? 'tabler:player-stop' : 'tabler:microphone'}
+              width={22}
+            />
+          </button>
+        )}
+        <button
+          className="tactile ask-btn ask-file"
+          onClick={() => picker.current?.click()}
+        >
+          <Icon icon="tabler:paperclip" width={22} />
+          <span>{file ? 'Change file' : 'Add a file'}</span>
+        </button>
+        <input
+          ref={picker}
+          type="file"
+          hidden
+          onChange={(e) => e.target.files?.[0] && setFile(e.target.files[0])}
+        />
       </div>
-      <span className="mono">Universal drop</span>
-      <h2 className="drop-title">Drop anything</h2>
-      {!file && (
-        <>
-          <p className="drop-sub">We find the right free tool for it.</p>
-          <div className="drop-kinds">
-            {FILE_KINDS.map((k) => (
-              <span key={k.kind} className="chip">
-                {k.kind}
-              </span>
-            ))}
-          </div>
-        </>
-      )}
+
       {file && (
-        <div className="drop-found anim-pop">
-          <p className="drop-sub">
-            {kind ? `${kind.kind}: ` : 'Not sure what this is: '}
-            <span className="drop-name">{file.name}</span>
-          </p>
-          <div className="drop-matches">
-            {matches.map((m) => (
-              <button key={m!.path} className="tactile drop-match" onClick={() => open(m!.path)}>
-                <span className="tile" style={{ ['--cat' as string]: catColour(m!.type) }}>
-                  <Icon icon={m!.icon} width={16} />
+        <p className="ask-file-line">
+          <Icon icon="tabler:file" width={18} />
+          <span className="ask-file-name">{file.name}</span>
+          <button className="ask-clear" onClick={() => setFile(null)}>
+            Remove
+          </button>
+        </p>
+      )}
+
+      {hits.length > 0 ? (
+        <ul className="ask-hits anim-pop">
+          {hits.map((h) => (
+            <li key={h.path}>
+              <button onClick={() => open(h.path)}>
+                <span
+                  className="tile"
+                  style={{ ['--cat' as string]: catColour(h.type) }}
+                >
+                  <Icon icon={h.icon} width={16} />
                 </span>
-                {t(m!.name)}
+                <span className="ask-hit-name">{h.name}</span>
+                <span className="ask-hit-desc">{h.desc}</span>
+                <Icon icon="tabler:arrow-right" width={18} />
               </button>
-            ))}
-            {!kind && (
-              <Link className="tactile drop-match" to="/tools">
-                See all free tools
-              </Link>
-            )}
-          </div>
+            </li>
+          ))}
+        </ul>
+      ) : q.trim() || file ? (
+        <p className="ask-none">
+          Nothing fits yet. <Link to="/tools">See every free tool</Link>, or ask
+          us for it in “What should we build next?”.
+        </p>
+      ) : (
+        <div className="ask-try">
+          {TRY.map((s) => (
+            <button key={s} className="chip" onClick={() => setQ(s)}>
+              {s}
+            </button>
+          ))}
         </div>
       )}
-      <div className="drop-actions">
-        <button className="press btn btn-ink" onClick={() => picker.current?.click()}>
-          <Icon icon="tabler:upload" width={20} /> {file ? 'Choose another' : 'Choose file'}
-        </button>
-        <span className="mono drop-note">
-          <span className="dot" /> Nothing leaves this device
-        </span>
-      </div>
-      <input ref={picker} type="file" hidden onChange={(e) => take(e.target.files?.[0])} />
+
+      <p className="mono ask-note">
+        <span className="dot" />{' '}
+        {listening
+          ? 'Listening. Your browser’s speech service hears this.'
+          : 'Free, no sign-up. Your files stay on this device'}
+      </p>
     </div>
   );
 }
 
 export default function Home() {
-  const { t } = useTranslation(validNamespaces);
-  const cats = getToolsByCategory([], t).length;
+  const all = useToolList();
+  const mine = useMemo(() => {
+    const paths = [
+      ...new Set([...getBookmarkedToolPaths(), ...recentTools()])
+    ].slice(0, 6);
+    return paths
+      .map((p) => all.find((x) => x.path === p))
+      .filter(Boolean) as Item[];
+  }, [all]);
+
   return (
     <div className="home">
-      <Helmet title="Safari Tools - free PDF, image and file tools that stay on your device" />
-      <section className="hero">
-        <div className="hero-copy anim-rise">
-          <div className="hero-eyebrow">
-            <span className="mono">
-              <span className="dot" /> Safari Tech Lab · runs in your browser
-            </span>
-            <span className="chip hero-pill">Free · zero upload</span>
+      <Helmet>
+        <title>
+          Safari Tech Lab - free tools and apps for safari operators
+        </title>
+        <link rel="canonical" href={SITE + '/'} />
+      </Helmet>
+
+      <section className="home-ask">
+        <h1 className="display home-title">
+          What is on your desk <span className="mark">today?</span>
+        </h1>
+        <Ask all={all} />
+        {mine.length > 0 && (
+          <div className="home-mine">
+            <span className="mono">Yours</span>
+            {mine.map((m) => (
+              <Link
+                key={m.path}
+                to={'/' + m.path}
+                className="tactile home-mine-link"
+              >
+                <span
+                  className="tile"
+                  style={{ ['--cat' as string]: catColour(m.type) }}
+                >
+                  <Icon icon={m.icon} width={16} />
+                </span>
+                {m.name}
+              </Link>
+            ))}
           </div>
-          <h1 className="display hero-title">
-            <span className="hero-big">Everything your safari desk needs.</span>
-            <span className="hero-small">
-              Right in your <span className="mark">browser.</span>
-            </span>
-          </h1>
-          <p className="hero-body">
-            Apps for safari operators, camps and agents. Plus {tools.length} free tools for PDFs, photos, video and data.{' '}
-            <strong>Every file stays on your device</strong>, with no sign-up.
-          </p>
-          <div className="hero-ctas">
-            <Link to="/tools" className="press btn btn-yellow">
-              <Icon icon="tabler:tools" width={20} /> Free tools
-            </Link>
-            <a href="#apps" className="press btn">
-              <Icon icon="tabler:apps" width={20} /> Our apps
-            </a>
-          </div>
-        </div>
-        <div className="hero-side">
-          <DropCard />
-          <div className="stats press anim-rise" style={{ animationDelay: '120ms' }}>
-            <div>
-              <span className="mono">Tools</span>
-              <b>{tools.length}</b>
-            </div>
-            <div>
-              <span className="mono">Categories</span>
-              <b>{cats}</b>
-            </div>
-            <div>
-              <span className="mono">Uploads</span>
-              <b>0</b>
-            </div>
-          </div>
-        </div>
+        )}
       </section>
 
-      <section id="apps" className="apps">
-        <span className="mono">Our apps</span>
+      <Rail />
+
+      <section id="apps" className="home-sec">
         <h2 className="h2">Apps for safari businesses</h2>
         <div className="app-grid">
-          {homeApps.live.map((a, n) => (
-            <a key={a.id} href={a.url} target="_blank" rel="noopener" className="tactile app-card anim-rise" style={{ animationDelay: `${n * 30}ms` }}>
+          {homeApps.live.map((a) => (
+            <a
+              key={a.id}
+              href={a.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="tactile app-card"
+            >
               <span className="tile" style={{ ['--cat' as string]: a.colour }}>
                 <Icon icon={a.icon} width={16} />
               </span>
@@ -159,11 +270,15 @@ export default function Home() {
                 <span className="app-name">{a.name}</span>
                 <span className="app-line">{a.line}</span>
               </span>
-              <Icon icon="tabler:arrow-up-right" width={18} className="app-go" />
+              <Icon
+                icon="tabler:arrow-up-right"
+                width={18}
+                className="app-go"
+              />
             </a>
           ))}
         </div>
-        <span className="mono apps-next">Coming first · sign up on the apps page</span>
+        <span className="mono home-next">Coming first: put your name down</span>
         <div className="app-grid">
           {homeApps.first.map((a) => (
             <a key={a.id} href={a.url} className="tactile app-card">
@@ -172,12 +287,53 @@ export default function Home() {
               </span>
               <span className="app-text">
                 <span className="app-name">{a.name}</span>
-                <span className="app-line">{a.line.replace(' Coming first.', '')}</span>
+                <span className="app-line">
+                  {a.line.replace(' Coming first.', '')}
+                </span>
               </span>
-              <Icon icon="tabler:arrow-up-right" width={18} className="app-go" />
+              <Icon
+                icon="tabler:arrow-up-right"
+                width={18}
+                className="app-go"
+              />
             </a>
           ))}
         </div>
+      </section>
+
+      <section id="free" className="home-sec">
+        <h2 className="h2">Free tools, by the job</h2>
+        <div className="job-grid">
+          {JOBS.map((j) => (
+            <div key={j.id} className="job">
+              <Link to={`/jobs/${j.id}`} className="job-head">
+                <span
+                  className="tile"
+                  style={{ ['--cat' as string]: j.colour }}
+                >
+                  <Icon icon={j.icon} width={16} />
+                </span>
+                <span className="job-name">{j.name}</span>
+                <span className="mono job-count">{j.tools.length}</span>
+              </Link>
+              <ul>
+                {j.tools.slice(0, 4).map((p) => {
+                  const x = all.find((y) => y.path === p);
+                  return (
+                    x && (
+                      <li key={p}>
+                        <Link to={'/' + p}>{x.name}</Link>
+                      </li>
+                    )
+                  );
+                })}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <Link to="/tools" className="press btn home-all">
+          <Icon icon="tabler:tools" width={20} /> All {tools.length} free tools
+        </Link>
       </section>
     </div>
   );

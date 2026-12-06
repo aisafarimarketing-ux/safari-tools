@@ -1,0 +1,62 @@
+{
+  "zip": {
+    "title": "Zip files",
+    "description": "Put several files into one zip to send as a single attachment.",
+    "shortDescription": "Several files into one zip"
+  },
+  "unzip": {
+    "title": "Unzip a file",
+    "description": "Open a zip file and save the files inside it.",
+    "shortDescription": "Open a zip and save what is inside"
+  },
+  "photoShape": {
+    "title": "Circle or square photo",
+    "description": "Cut a photo into a circle for a profile picture, or set a round logo on a square for a cover.",
+    "shortDescription": "Round profile photo or square cover"
+  },
+  "contactQr": {
+    "title": "My card as a QR",
+    "description": "Type your contact details once. Get a QR code that saves you to a phone, and a contact file to share.",
+    "shortDescription": "A QR that saves your contact"
+  },
+  "whatsappLink": {
+    "title": "WhatsApp link",
+    "description": "Make a link and QR code that open a WhatsApp chat with you, with the first message written.",
+    "shortDescription": "A link that opens a chat with you"
+  },
+  "quoteMargin": {
+    "title": "Quote and margin",
+    "description": "From your cost to the price you quote: markup or margin, agent commission, and the price per person.",
+    "shortDescription": "Cost to selling price, per person"
+  },
+  "nightsAges": {
+    "title": "Nights and child ages",
+    "description": "Count the nights between two dates and each child's age on the day they arrive.",
+    "shortDescription": "Nights between dates, ages on arrival"
+  },
+  "worldClock": {
+    "title": "Guest time",
+    "description": "Pick a time in East Africa and see what time it is for your guest in London, New York and other cities.",
+    "shortDescription": "East Africa time in your guest's city"
+  },
+  "socialSizes": {
+    "title": "Photo for every social",
+    "description": "One photo cut to the right size for Instagram, Facebook, LinkedIn, YouTube and WhatsApp status.",
+    "shortDescription": "One photo, every social size"
+  },
+  "invoice": {
+    "title": "Invoice and proforma",
+    "description": "Fill in the lines and download an invoice, proforma or receipt as a PDF with your logo.",
+    "shortDescription": "Invoice, proforma or receipt as PDF"
+  },
+  "pdfPageNumbers": {
+    "title": "Number PDF pages",
+    "description": "Add page numbers to every page of a PDF.",
+    "shortDescription": "Page numbers on a PDF"
+  },
+  "currency": {
+    "title": "Dollars to shillings",
+    "description": "Convert between US dollars, euros, pounds and East African shillings at today's reference rate, with your own margin.",
+    "shortDescription": "USD, EUR, GBP, KES, TZS today"
+  }
+}
