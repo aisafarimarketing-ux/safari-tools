@@ -98,7 +98,7 @@ function Sidebar({ onSearch, onNavigate }: { onSearch: () => void; onNavigate?: 
         <a href="/#apps">
           <Icon icon="tabler:apps" width={20} /> Our apps
         </a>
-        <div className="mono side-label">Most useful</div>
+        <div className="col-label">Free</div>
         {ACTIONS.map((a, n) => {
           const inner = (
             <>

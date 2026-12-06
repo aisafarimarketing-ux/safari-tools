@@ -103,3 +103,8 @@ a { color: inherit; }
 .app-name { font: 800 17px var(--f-display); }
 .app-line { font-size: 15px; line-height: 1.4; color: var(--ink-2); }
 .app-go { margin-top: 2px; }
+
+/* Column labels: the left menu is what is free, the right column is what we sell. */
+.col-label { justify-self: start; align-self: start; width: fit-content; margin: 14px 10px 6px; padding: 4px 10px; border: var(--bw) solid var(--ink); border-radius: var(--r-sm);
+  background: var(--yellow); color: var(--ink); font: 900 15px/1 var(--f-display); text-transform: uppercase; letter-spacing: 0.04em; }
+.col-premium { margin: 0; background: var(--ink); color: var(--surface); }

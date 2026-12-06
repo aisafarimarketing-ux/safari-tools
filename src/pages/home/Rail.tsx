@@ -94,6 +94,7 @@ function TodayPanel() {
 export default function Rail() {
   return (
     <aside className="rail">
+      <div className="col-label col-premium">Premium</div>
       <PremiumApps />
       <TodayPanel />
       <StillMissing />
