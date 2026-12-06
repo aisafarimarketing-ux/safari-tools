@@ -13,7 +13,7 @@ const label = (page, text) => page.locator('label.f', { hasText: text }).locator
 
 // Each case: open, act, then `see` must be on screen. `download` = a button whose click must hand over a file.
 const CASES = [
-  { name: 'home', url: '/', see: /What are we creating/i, full: true },
+  { name: 'home', url: '/', see: /^(?=[\s\S]*Most useful)(?=[\s\S]*Premium safari apps)(?=[\s\S]*Safari Studio)[\s\S]*What are we creating/i, full: true },
   { name: 'home-ask-typed', url: '/', act: async (p) => p.locator('.ask-input').fill('make this pdf smaller for email'), see: /Compress PDF/i },
   { name: 'home-ask-file', url: '/', act: async (p) => p.locator('.ask input[type=file]').setInputFiles(fx('sample.jpg')), see: /Compress/i },
   { name: 'job-quote', url: '/jobs/quote', see: /Quote and margin/i, full: true },

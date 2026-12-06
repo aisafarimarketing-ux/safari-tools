@@ -256,33 +256,8 @@ export default function Home() {
       <ReadyNow />
       <RunForYou />
 
-      <section id="apps" className="home-sec">
-        <h2 className="h2">Apps for safari businesses</h2>
-        <div className="app-grid">
-          {homeApps.live.map((a) => (
-            <a
-              key={a.id}
-              href={a.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="tactile app-card"
-            >
-              <span className="tile" style={{ ['--cat' as string]: a.colour }}>
-                <Icon icon={a.icon} width={16} />
-              </span>
-              <span className="app-text">
-                <span className="app-name">{a.name}</span>
-                <span className="app-line">{a.line}</span>
-              </span>
-              <Icon
-                icon="tabler:arrow-up-right"
-                width={18}
-                className="app-go"
-              />
-            </a>
-          ))}
-        </div>
-        <span className="mono home-next">Coming first: put your name down</span>
+      <section className="home-sec">
+        <h2 className="h2">Coming first: put your name down</h2>
         <div className="app-grid">
           {homeApps.first.map((a) => (
             <a key={a.id} href={a.url} className="tactile app-card">

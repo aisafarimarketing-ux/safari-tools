@@ -120,3 +120,12 @@
   .home-ask { order: -2; }
   .home > section[aria-label='Most useful'] { order: -1; }
 }
+
+/* Right rail: our paid apps */
+.premium { list-style: none; margin: 0; padding: 0; display: grid; }
+.premium li + li { border-top: 1px solid var(--line-soft); }
+.premium a { display: grid; grid-template-columns: 26px minmax(0, 1fr) 18px; gap: 12px; align-items: start; padding: 12px 0; color: var(--ink); text-decoration: none; }
+.premium-text { display: grid; gap: 2px; }
+.premium-text b { font: 800 16px/1.25 var(--f-display); }
+.premium-text span { font-size: 14px; line-height: 1.4; color: var(--ink-2); }
+.premium a:hover b { text-decoration: underline; text-underline-offset: 3px; }

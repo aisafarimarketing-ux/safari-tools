@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Icon } from '@iconify/react';
-import { StillMissing } from './Highlights';
+import { PremiumApps, StillMissing } from './Highlights';
 import { useToday } from '../../lib/today';
 import { num } from '../tools/desk/ui';
 import { timeIn } from '../tools/desk/world-clock';
@@ -94,6 +94,7 @@ function TodayPanel() {
 export default function Rail() {
   return (
     <aside className="rail">
+      <PremiumApps />
       <TodayPanel />
       <StillMissing />
     </aside>

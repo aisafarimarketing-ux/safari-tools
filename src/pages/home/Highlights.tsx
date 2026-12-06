@@ -2,6 +2,7 @@ import { FormEvent, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Icon } from '@iconify/react';
 import { IDEAS, useIdeas } from '../../lib/ideas';
+import { homeApps } from '../../lib/safari';
 
 const SIGN_UP = 'https://safaritechlab.com/apps';
 const ICON: Record<string, string> = {
@@ -151,6 +152,34 @@ export function StillMissing() {
         {!open && <p className="rail-note">Voting opens on the live site.</p>}
         <p className="rail-credit">No name needed. Please leave out phone numbers and emails.</p>
       </form>
+    </section>
+  );
+}
+
+// Right rail, top: the products we sell. The title is the founder's own words.
+export function PremiumApps() {
+  return (
+    <section id="apps" className="rail-card press" aria-label="Premium safari apps">
+      <div className="rail-head">
+        <h2>Premium safari apps</h2>
+      </div>
+      <p className="rail-note">By us, to help you beat the competition.</p>
+      <ul className="premium">
+        {homeApps.live.map((a) => (
+          <li key={a.id}>
+            <a href={a.url} target="_blank" rel="noopener noreferrer">
+              <span className="tile" style={{ ['--cat' as string]: a.colour }}>
+                <Icon icon={a.icon} width={16} />
+              </span>
+              <span className="premium-text">
+                <b>{a.name}</b>
+                <span>{a.line}</span>
+              </span>
+              <Icon icon="tabler:arrow-up-right" width={18} />
+            </a>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
