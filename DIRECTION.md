@@ -35,7 +35,7 @@ Founder decision 2026-12-06: this site becomes safaritechlab.com itself. Staging
   already attached). It serves this site and passes Safari HQ's public paths to Railway unchanged. Proven on its
   test address with `node edge/front.proof.mjs https://safaritechlab-front.aisafarimarketing.workers.dev`.
 - D1 `safari-tools` bound as `DB`. Turnstile not set, `LEAD_FORWARD=off`: the lead form is still a dry run.
-- Proof: `node scripts/desk-proof.mjs <url> <out>` (41 cases x desktop + Pixel 7), `fit_shots.py`,
+- Proof: `node scripts/desk-proof.mjs <url> <out>` (40 cases x desktop + Pixel 7), `fit_shots.py`,
   `node scripts/contrast.mjs`, `npx vitest run`, `node edge/front.check.mjs`. Set CHROME to a headless shell.
 - Deploy staging: `npm run build` then `npx wrangler pages deploy dist --project-name safari-tools --branch main`.
   Deploy the front door: `npx wrangler deploy -c edge/wrangler.toml`.
