@@ -41,8 +41,8 @@
   },
   "socialSizes": {
     "title": "Photo for every social",
-    "description": "One photo cut to the right size for Instagram, Facebook, LinkedIn, YouTube and WhatsApp status.",
-    "shortDescription": "One photo, every social size"
+    "description": "One photo framed for Instagram, Facebook, LinkedIn, YouTube and WhatsApp status. Drag and zoom the photo inside each size, then download them all.",
+    "shortDescription": "One photo, framed for every size"
   },
   "invoice": {
     "title": "Invoice, quote and purchase order",
@@ -81,8 +81,8 @@
   },
   "emailDesigner": {
     "title": "Email and newsletter designer",
-    "description": "Fill in a headline, stories and a button, and get an email that looks right in Gmail and Outlook. Copy the HTML into your email tool.",
-    "shortDescription": "A designed email, ready to paste"
+    "description": "Start from one of seven emails operators send every year, fill in your details, and get an email that looks right in Gmail and Outlook. Copy the HTML into your email tool.",
+    "shortDescription": "Seven ready emails to fill and send"
   },
   "wifiQr": {
     "title": "Guest Wi-Fi QR",
@@ -128,5 +128,25 @@
     "title": "Sketch board",
     "description": "Draw a route, a camp layout or a plan by hand, add notes and arrows, and save it as a picture. The drawing stays on this device.",
     "shortDescription": "Draw a route or a plan by hand"
+  },
+  "emailSignature": {
+    "title": "Email signature maker",
+    "description": "Type your details once and get a tidy email signature with your logo, phone and WhatsApp. Copy it straight into Gmail or Outlook.",
+    "shortDescription": "A tidy signature for Gmail and Outlook"
+  },
+  "reviewQr": {
+    "title": "Review request QR",
+    "description": "Paste the link where guests review you. Get a QR code and a small card to print for the vehicle, the bar or the farewell envelope.",
+    "shortDescription": "A QR card that asks for a review"
+  },
+  "cardScanner": {
+    "title": "Business card scanner",
+    "description": "Take a photo of a business card. The text is read on your device, you correct it, and you save the person as a contact.",
+    "shortDescription": "Photo of a card into a contact"
+  },
+  "poster": {
+    "title": "Post and poster maker",
+    "description": "Type your words, choose from over 1,700 Google Fonts, drop in photos, drag and resize everything, and download the picture in the right size for each social network.",
+    "shortDescription": "Words in any Google Font over your photos"
   }
 }

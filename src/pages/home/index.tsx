@@ -9,6 +9,7 @@ import { homeApps, kindOf, setPendingFile, catColour } from '../../lib/safari';
 import { JOBS, findTools, recentTools } from '../../lib/jobs';
 import { getBookmarkedToolPaths } from '@utils/bookmark';
 import Rail from './Rail';
+import { ReadyNow, RunForYou } from './Highlights';
 import './home.css';
 
 const SITE = import.meta.env.VITE_SITE_URL || 'https://safaritechlab.com';
@@ -251,6 +252,9 @@ export default function Home() {
       </section>
 
       <Rail />
+
+      <ReadyNow />
+      <RunForYou />
 
       <section id="apps" className="home-sec">
         <h2 className="h2">Apps for safari businesses</h2>

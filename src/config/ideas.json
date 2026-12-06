@@ -1,65 +1,128 @@
 {
-  "_note": "Things operators can vote for. 'tool' = free in the browser. 'hosted' = a service Safari Tech Lab would run for them. Shared by functions/api/ideas.ts and the home page.",
+  "_note": "The home page's 'New and next' list. status: ready = built, open it (to); test = a service we will run, opening as a free test with limited places; next = not built, vote for it. Shared by functions/api/ideas.ts and the home page.",
   "ideas": [
     {
-      "id": "park-fees",
+      "id": "poster",
       "kind": "tool",
-      "title": "Park fee calculator"
-    },
-    {
-      "id": "card-scanner",
-      "kind": "tool",
-      "title": "Business card scanner"
-    },
-    {
-      "id": "availability",
-      "kind": "tool",
-      "title": "Free availability calendar"
-    },
-    {
-      "id": "rate-sheet-manager",
-      "kind": "hosted",
-      "title": "Rate sheet manager: raise, lower, send"
-    },
-    {
-      "id": "team-inbox",
-      "kind": "hosted",
-      "title": "Team inbox for WhatsApp and email"
-    },
-    {
-      "id": "send-to-all",
-      "kind": "hosted",
-      "title": "Send one email to all your contacts"
-    },
-    {
-      "id": "social-scheduler",
-      "kind": "hosted",
-      "title": "Schedule social media posts"
-    },
-    {
-      "id": "company-blog",
-      "kind": "hosted",
-      "title": "A blog for your company"
+      "status": "ready",
+      "title": "Post and poster maker, 1,700 fonts",
+      "to": "/desk/poster"
     },
     {
       "id": "packing-list",
       "kind": "tool",
-      "title": "Packing list for guests"
+      "status": "ready",
+      "title": "Packing list for guests",
+      "to": "/desk/templates"
     },
     {
       "id": "email-signature",
       "kind": "tool",
-      "title": "Email signature maker"
+      "status": "ready",
+      "title": "Email signature maker",
+      "to": "/desk/email-signature"
     },
     {
       "id": "review-qr",
       "kind": "tool",
-      "title": "Review request QR code"
+      "status": "ready",
+      "title": "Review request QR card",
+      "to": "/desk/review-qr"
+    },
+    {
+      "id": "card-scanner",
+      "kind": "tool",
+      "status": "ready",
+      "title": "Business card scanner",
+      "to": "/desk/card-scanner"
+    },
+    {
+      "id": "rates-change",
+      "kind": "tool",
+      "status": "ready",
+      "title": "Raise or lower all your rates",
+      "to": "/desk/rates-change"
+    },
+    {
+      "id": "availability",
+      "kind": "tool",
+      "status": "ready",
+      "title": "Free availability calendar",
+      "to": "https://safari-availability.aisafarimarketing.workers.dev"
+    },
+    {
+      "id": "rate-sheet-manager",
+      "kind": "hosted",
+      "status": "test",
+      "title": "Rate sheet manager: keep, change, send",
+      "line": "Your rates in one place. Raise them, rename a season, send the new sheet."
+    },
+    {
+      "id": "team-inbox",
+      "kind": "hosted",
+      "status": "test",
+      "title": "Team inbox for WhatsApp and email",
+      "line": "WhatsApp, email and website chat answered by the whole team from one screen."
+    },
+    {
+      "id": "send-to-all",
+      "kind": "hosted",
+      "status": "test",
+      "title": "Send one email to all your contacts",
+      "line": "One news email to every agent and past guest, with who opened it."
+    },
+    {
+      "id": "social-scheduler",
+      "kind": "hosted",
+      "status": "test",
+      "title": "Schedule social media posts",
+      "line": "Write the week's posts once. They go out on the days you pick."
     },
     {
       "id": "photo-hosting",
       "kind": "hosted",
-      "title": "Host my photos and brochures online"
+      "status": "test",
+      "title": "Your photos and brochures online",
+      "line": "Your photo library and brochures on a link you can send to agents."
+    },
+    {
+      "id": "company-blog",
+      "kind": "hosted",
+      "status": "test",
+      "title": "A blog for your company",
+      "line": "A blog on your own name for trip stories and news."
+    },
+    {
+      "id": "crm",
+      "kind": "hosted",
+      "status": "test",
+      "title": "Sales pipeline for enquiries",
+      "line": "Every enquiry in a list: who asked, what you quoted, who to call back today."
+    },
+    {
+      "id": "password-vault",
+      "kind": "hosted",
+      "status": "test",
+      "title": "Shared password vault for the team",
+      "line": "The team's logins in one locked place, shared without sending passwords around."
+    },
+    {
+      "id": "park-fees",
+      "kind": "tool",
+      "status": "next",
+      "title": "Park fee calculator"
+    },
+    {
+      "id": "voice-to-text",
+      "kind": "tool",
+      "status": "next",
+      "title": "Voice note to written text"
+    },
+    {
+      "id": "translate",
+      "kind": "tool",
+      "status": "next",
+      "title": "Translate a message or itinerary"
     }
   ]
 }

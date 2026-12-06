@@ -85,6 +85,8 @@ export const JOBS: Job[] = [
     tools: [
       'desk/contact-qr',
       'desk/whatsapp-link',
+      'desk/card-scanner',
+      'desk/email-signature',
       'desk/notes',
       'desk/whiteboard',
       'desk/voice-note',
@@ -104,7 +106,9 @@ export const JOBS: Job[] = [
     colour: 'var(--rose)',
     tools: [
       'desk/social-sizes',
+      'desk/poster',
       'desk/email-designer',
+      'desk/review-qr',
       'desk/flip-book',
       'video/compress',
       'video/trim',
@@ -183,6 +187,7 @@ const SAY: Record<string, string> = {
   'desk/voice-note': 'dictate speak memo call',
   'desk/templates': 'guest sign risk release rules list download edit office paper',
   'desk/whiteboard': 'explain show arrows boxes handwriting',
+  'desk/poster': 'make advert announcement write on photo choose typeface',
   'desk/email-designer': 'send news clients agents mailing announcement offer'
 };
 const SKIP = new Set([

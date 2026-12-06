@@ -1,0 +1,146 @@
+import { FormEvent, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { Icon } from '@iconify/react';
+import { IDEAS, useIdeas } from '../../lib/ideas';
+
+const SIGN_UP = 'https://safaritechlab.com/apps';
+const ICON: Record<string, string> = {
+  'packing-list': 'tabler:clipboard-check',
+  'email-signature': 'tabler:signature',
+  'review-qr': 'tabler:star',
+  'card-scanner': 'tabler:scan',
+  'rates-change': 'tabler:trending-up',
+  availability: 'tabler:calendar',
+  'rate-sheet-manager': 'tabler:table',
+  'team-inbox': 'tabler:messages',
+  'send-to-all': 'tabler:mail-forward',
+  'social-scheduler': 'tabler:calendar-time',
+  'photo-hosting': 'tabler:photo-up',
+  'company-blog': 'tabler:news',
+  crm: 'tabler:users-group',
+  'password-vault': 'tabler:lock'
+};
+const COLOURS = ['var(--yellow)', 'var(--coral)', 'var(--blue)', 'var(--lavender)', 'var(--rose)', 'var(--orange)'];
+
+// Built and free: the tools operators asked for, one press away.
+export function ReadyNow() {
+  const ready = IDEAS.filter((i) => i.status === 'ready' && i.to);
+  return (
+    <section className="home-sec" aria-label="New and ready">
+      <h2 className="h2">New, free and ready to use</h2>
+      <div className="app-grid">
+        {ready.map((i, n) => {
+          const inner = (
+            <>
+              <span className="tile" style={{ ['--cat' as string]: COLOURS[n % COLOURS.length] }}>
+                <Icon icon={ICON[i.id] ?? 'tabler:tool'} width={16} />
+              </span>
+              <span className="app-text">
+                <span className="app-name">{i.title}</span>
+              </span>
+              <Icon icon={i.to!.startsWith('/') ? 'tabler:arrow-right' : 'tabler:arrow-up-right'} width={18} className="app-go" />
+            </>
+          );
+          return i.to!.startsWith('/') ? (
+            <Link key={i.id} to={i.to!} className="tactile app-card">
+              {inner}
+            </Link>
+          ) : (
+            <a key={i.id} href={i.to} target="_blank" rel="noopener noreferrer" className="tactile app-card">
+              {inner}
+            </a>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
+// Services we will host. Not open yet: "I want this" counts interest, and the sign-up page takes a name.
+export function RunForYou() {
+  const { open, votes, mine, vote } = useIdeas();
+  const hosted = IDEAS.filter((i) => i.status === 'test');
+  return (
+    <section className="home-sec" aria-label="We run it for you">
+      <h2 className="h2">We run it for you</h2>
+      <p className="home-lead">
+        Office software, set up and looked after by us. Each one opens as a free test with limited places. Say which you want.
+      </p>
+      <div className="run-grid">
+        {hosted.map((i) => {
+          const on = mine.includes(i.id);
+          return (
+            <div key={i.id} className="run">
+              <span className="tile" style={{ ['--cat' as string]: 'var(--yellow)' }}>
+                <Icon icon={ICON[i.id] ?? 'tabler:server'} width={16} />
+              </span>
+              <div className="run-text">
+                <h3>{i.title}</h3>
+                <p>{i.line}</p>
+                {on && (
+                  <a className="run-next" href={SIGN_UP}>
+                    Counted. Put your name down for a place <Icon icon="tabler:arrow-right" width={16} />
+                  </a>
+                )}
+              </div>
+              <button className={`tactile run-want${on ? ' on' : ''}`} disabled={!open || on} aria-pressed={on} aria-label={`I want ${i.title}`} onClick={() => vote(i.id)}>
+                <Icon icon={on ? 'tabler:check' : 'tabler:hand-stop'} width={18} />
+                {votes[i.id] || 0}
+              </button>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
+// Right rail: what nobody has built yet. Vote, or describe a missing tool.
+export function StillMissing() {
+  const { open, votes, extra, mine, vote } = useIdeas();
+  const [text, setText] = useState('');
+  const [trap, setTrap] = useState('');
+  const [sent, setSent] = useState<'' | 'ok' | 'fail'>('');
+  const list = [...IDEAS.filter((i) => i.status === 'next'), ...extra];
+
+  const ask = async (e: FormEvent) => {
+    e.preventDefault();
+    if (text.trim().length < 4) return;
+    const r = await fetch('/api/ideas', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ title: text, website: trap }) }).catch(() => null);
+    setSent(r?.ok ? 'ok' : 'fail');
+    if (r?.ok) setText('');
+  };
+
+  return (
+    <section className="rail-card press" aria-label="What is still missing">
+      <div className="rail-head">
+        <h2>What is still missing?</h2>
+      </div>
+      <ul className="idea-list">
+        {list.map((i) => (
+          <li key={i.id}>
+            <span className="idea-text">
+              <b>{i.title}</b>
+            </span>
+            <button className={`tactile idea-vote${mine.includes(i.id) ? ' on' : ''}`} disabled={!open} aria-pressed={mine.includes(i.id)} aria-label={`Vote for ${i.title}`} onClick={() => vote(i.id)}>
+              <Icon icon="tabler:arrow-big-up" width={18} />
+              {votes[i.id] || 0}
+            </button>
+          </li>
+        ))}
+      </ul>
+      <form className="idea-form" onSubmit={ask}>
+        <label htmlFor="idea-text">Missing a tool? Describe it.</label>
+        <input id="idea-text" value={text} maxLength={120} disabled={!open} onChange={(e) => setText(e.target.value)} placeholder="A tool that…" />
+        <input className="idea-trap" tabIndex={-1} autoComplete="off" aria-hidden="true" value={trap} onChange={(e) => setTrap(e.target.value)} />
+        <button className="press btn btn-ink" disabled={!open || text.trim().length < 4}>
+          Ask for it
+        </button>
+        {sent === 'ok' && <p className="rail-note">Thank you. We read every request, and the popular ones get built first.</p>}
+        {sent === 'fail' && <p className="rail-note">That did not send. Please try again in a minute.</p>}
+        {!open && <p className="rail-note">Voting opens on the live site.</p>}
+        <p className="rail-credit">No name needed. Please leave out phone numbers and emails.</p>
+      </form>
+    </section>
+  );
+}

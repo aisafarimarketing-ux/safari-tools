@@ -6,36 +6,96 @@ import { markToolUsed } from '../../../../lib/safari';
 
 const story = (): Story => ({ title: '', text: '', link: '', image: '' });
 const base: Email = { company: '', logo: '', accent: '#b53700', hero: '', headline: '', body: '', button: '', buttonLink: '', stories: [], footer: '' };
-// Starting points an operator sends every year. The words are placeholders to write over.
+// Seven emails operators really send through the year. Every fact is a [blank] for the operator to fill:
+// nothing here claims a date, a price or a sighting.
+const S = (title: string, text: string): Story => ({ ...story(), title, text });
 const STARTS: { name: string; fill: Partial<Email> }[] = [
   {
     name: 'Season news',
     fill: {
-      headline: 'The herds are on the move',
-      body: 'A short note on what guests are seeing this month, and where we still have space.\n\nWrite two or three sentences here.',
-      button: 'See the trips',
+      headline: 'News from the bush: [month]',
+      body: 'Dear [first name],\n\nHere is what our guides and guests have been seeing in [area] over the last weeks, and where we still have space for [season].',
+      button: 'See trips with space',
       stories: [
-        { ...story(), title: 'Where the migration is now', text: 'One paragraph on the sightings this week.' },
-        { ...story(), title: 'Two camps with space', text: 'Dates and room types that are still open.' }
-      ]
+        S('What guests are seeing now', '[Two or three sentences from your guides: which area, which animals, what the weather is doing.]'),
+        S('Space in the coming weeks', '[Camp or trip name], [dates], [room types still open]. Reply to this email to hold it.'),
+        S('New with us', '[A new vehicle, a new guide, a new route or a camp you now work with.]')
+      ],
+      footer: '[Company name], [town, country]. [Phone]. You get this email because you asked for our news. Reply "stop" to leave the list.'
     }
   },
   {
     name: 'New rates',
     fill: {
-      headline: 'Our rates for next season',
-      body: 'Our new rates are ready. The rate sheet is on the link below.\n\nSay here what changed and from which date.',
+      headline: 'Our rates for [season or year]',
+      body: 'Dear partner,\n\nOur rates for [season or year] are ready. They apply to trips starting from [date].\n\nWhat changed: [one or two lines, for example park fees, new camps, child policy].\n\nBookings already confirmed keep the rate they were quoted.',
       button: 'Open the rate sheet',
-      stories: []
+      stories: [S('Need a quote?', 'Send us the dates, the number of guests and their ages. We answer within [number] working hours.')],
+      footer: '[Company name], [town, country]. [Phone]. Trade partners only. Reply "stop" to leave the list.'
     }
   },
   {
     name: 'Fair thank-you',
     fill: {
-      headline: 'Thank you for visiting our stand',
-      body: 'It was good to meet you at the fair. Here is what we talked about, and how to reach us.',
+      headline: 'Thank you for visiting us at [fair name]',
+      body: 'Dear [first name],\n\nIt was good to meet you at our stand in [city]. As promised, here is who we are and how to reach the person you spoke to.',
       button: 'Send us an enquiry',
-      stories: [{ ...story(), title: 'What we offer', text: 'Three lines on your trips, your area and your style.' }]
+      stories: [
+        S('Who we are', '[Three lines: where you operate, the kind of trips you run, how long you have been running them.]'),
+        S('What we talked about', '[The trip, dates or idea you discussed at the stand.]'),
+        S('Your contact', '[Name], [job title]. [Phone and WhatsApp]. [Email].')
+      ],
+      footer: '[Company name], [town, country]. You get this email because we met at [fair name]. Reply "stop" and we will not write again.'
+    }
+  },
+  {
+    name: 'Last-minute space',
+    fill: {
+      headline: 'Space has opened for [dates]',
+      body: 'Dear [first name],\n\nA booking has moved, so we have space on these dates. It suits guests who can travel at short notice.',
+      button: 'Ask about these dates',
+      stories: [
+        S('[Trip or camp name]', '[Dates]. [Number] nights. [Room type and number of rooms]. [What is included].'),
+        S('How to hold it', 'Reply with the number of guests and their names. We hold the space for [number] hours without payment.')
+      ],
+      footer: '[Company name], [town, country]. [Phone]. Reply "stop" to leave the list.'
+    }
+  },
+  {
+    name: 'Festive season',
+    fill: {
+      headline: 'Christmas and New Year on safari',
+      body: 'Dear [first name],\n\nThe festive weeks fill early. Here is what we still have for [year], and what the days look like.',
+      button: 'See the festive trips',
+      stories: [
+        S('The trip', '[Route and number of nights]. [Camps or lodges]. [What is included].'),
+        S('Good to know', '[Minimum stay, child policy, any festive dinner or supplement. Leave out what does not apply.]')
+      ],
+      footer: '[Company name], [town, country]. [Phone]. Reply "stop" to leave the list.'
+    }
+  },
+  {
+    name: 'Agent trip invite',
+    fill: {
+      headline: 'Come and see it for yourself: [dates]',
+      body: 'Dear [first name],\n\nWe are hosting a small familiarisation trip for travel agents from [date] to [date]. We would like you to join us.',
+      button: 'Reply to take a place',
+      stories: [
+        S('The plan', '[Day by day in a few lines: where you go and where you sleep.]'),
+        S('What we cover and what you cover', 'We cover: [list]. You cover: [list, for example flights and visas].'),
+        S('Places', '[Number] places. Please reply by [date].')
+      ],
+      footer: '[Company name], [town, country]. [Phone]. Sent to our trade partners. Reply "stop" to leave the list.'
+    }
+  },
+  {
+    name: 'After the trip',
+    fill: {
+      headline: 'Thank you for travelling with us',
+      body: 'Dear [first name],\n\nWe hope you are home safely. [Guide name] and the whole team enjoyed having you with us.\n\nIf you have a few minutes, a short review helps other travellers find a small company like ours.',
+      button: 'Leave a review',
+      stories: [S('Your photos', 'We would love to see your favourite pictures. Reply to this email with one or two, and tell us if we may share them.')],
+      footer: '[Company name], [town, country]. [Phone].'
     }
   }
 ];

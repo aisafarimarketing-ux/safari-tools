@@ -23,7 +23,7 @@ Founder decision 2026-12-06: this site becomes safaritechlab.com itself. Staging
 
 ## Where we stand
 - Branch `site/desk-home-2026-12-06` (PR to main): home with ask box, Today rail, vote board, /jobs/:id pages and
-  26 desk tools under /desk/*. 152 tools in the build.
+  30 desk tools under /desk/*. 152 tools in the build.
   - Quote: quote and margin, currency, invoice/quotation/proforma/receipt/purchase order/credit note, rate sheet PDF
     to Excel, raise or lower rates, nights and child ages.
   - Document: PDF page numbers, PDF stamp, zip, unzip. Photo: circle or square, remove location, social sizes.
@@ -35,10 +35,16 @@ Founder decision 2026-12-06: this site becomes safaritechlab.com itself. Staging
   already attached). It serves this site and passes Safari HQ's public paths to Railway unchanged. Proven on its
   test address with `node edge/front.proof.mjs https://safaritechlab-front.aisafarimarketing.workers.dev`.
 - D1 `safari-tools` bound as `DB`. Turnstile not set, `LEAD_FORWARD=off`: the lead form is still a dry run.
-- Proof: `node scripts/desk-proof.mjs <url> <out>` (29 cases x desktop + Pixel 7), `fit_shots.py`,
+- Proof: `node scripts/desk-proof.mjs <url> <out>` (34 cases x desktop + Pixel 7), `fit_shots.py`,
   `node scripts/contrast.mjs`, `npx vitest run`, `node edge/front.check.mjs`. Set CHROME to a headless shell.
 - Deploy staging: `npm run build` then `npx wrangler pages deploy dist --project-name safari-tools --branch main`.
   Deploy the front door: `npx wrangler deploy -c edge/wrangler.toml`.
+
+- Home highlights (2026-12-06): "New, free and ready to use" (built tools from `src/config/ideas.json`, status ready),
+  "We run it for you" (hosted services, status test: an "I want this" count plus a link to the sign-up page; none
+  of them is running yet), and the rail's "What is still missing?" (status next + approved requests).
+- Outside requests by design: Google Fonts when a font is picked in the poster maker (founder asked for all
+  Google Fonts), cdn.jsdelivr.net for the card scanner's reading engine, unpkg for ffmpeg.
 
 ## Next steps
 1. THE SWITCH (one click, founder, Cloudflare dashboard, zone safaritechlab.com):

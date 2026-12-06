@@ -24,6 +24,10 @@ import { tool as notes } from './notes/meta';
 import { tool as voiceNote } from './voice-note/meta';
 import { tool as templates } from './templates/meta';
 import { tool as whiteboard } from './whiteboard/meta';
+import { tool as emailSignature } from './email-signature/meta';
+import { tool as reviewQr } from './review-qr/meta';
+import { tool as cardScanner } from './card-scanner/meta';
+import { tool as poster } from './poster/meta';
 
 // Order = the order an operator meets them on the Safari desk page.
 export const deskTools = [
@@ -52,5 +56,9 @@ export const deskTools = [
   notes,
   voiceNote,
   templates,
-  whiteboard
+  whiteboard,
+  emailSignature,
+  reviewQr,
+  cardScanner,
+  poster
 ];

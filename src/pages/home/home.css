@@ -2,7 +2,7 @@
    Under 1200px the right column drops in below the ask box. */
 .home { display: grid; grid-template-columns: minmax(0, 1fr) 320px; column-gap: 36px; row-gap: 56px; align-items: start; }
 .home-ask, .home-sec { grid-column: 1; min-width: 0; }
-.rail { grid-column: 2; grid-row: 1 / span 3; display: grid; gap: 24px; min-width: 0; }
+.rail { grid-column: 2; grid-row: 1 / span 5; display: grid; gap: 24px; min-width: 0; }
 
 .home-ask { display: grid; gap: 18px; }
 .home-kicker { display: inline-flex; align-items: center; gap: 8px; color: var(--ink-2); }
@@ -97,3 +97,14 @@
   .ask-hits button { grid-template-columns: 26px minmax(0, 1fr) 18px; }
   .ask-hit-desc { display: none; }
 }
+
+/* Highlights in the middle column */
+.home-lead { margin: -6px 0 0; font-size: 17px; line-height: 1.5; color: var(--ink-2); max-width: 640px; }
+.run-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); column-gap: 32px; border-top: var(--bw) solid var(--ink); }
+.run { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 12px; align-items: start; padding: 16px 0; border-bottom: 1px solid var(--line-soft); }
+.run-text { display: grid; gap: 4px; }
+.run-text h3 { font: 800 17px/1.25 var(--f-display); margin: 0; }
+.run-text p { margin: 0; font-size: 15px; line-height: 1.45; color: var(--ink-2); }
+.run-next { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; font: 700 15px var(--f-body); color: var(--ink); text-underline-offset: 3px; }
+.run-want { min-width: 64px; height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; font: 600 15px var(--f-mono); }
+.run-want.on { background: var(--yellow); opacity: 1; }

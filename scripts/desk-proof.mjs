@@ -25,7 +25,7 @@ const CASES = [
   { name: 'currency', url: '/desk/currency', see: /TZS/, wait: 4000 },
   { name: 'zip-files', url: '/desk/zip-files', act: async (p) => p.locator('.desk-drop input[type=file]').setInputFiles([fx('sample.pdf'), fx('sample.jpg')]), see: /2 files/, download: /Download zip/ },
   { name: 'photo-shape', url: '/desk/photo-circle-square', act: async (p) => p.locator('.desk-drop input[type=file]').setInputFiles(fx('sample.jpg')), see: /fills a circle/, wait: 3000, download: /Download PNG/ },
-  { name: 'social-sizes', url: '/desk/social-sizes', act: async (p) => p.locator('.desk-drop input[type=file]').setInputFiles(fx('sample.jpg')), see: /YouTube thumbnail/, download: /Download all six/ },
+  { name: 'social-sizes', url: '/desk/social-sizes', act: async (p) => p.locator('.desk-drop input[type=file]').setInputFiles(fx('sample.jpg')), see: /drag the photo to frame it/, wait: 2500, download: /Download all six/ },
   { name: 'pdf-page-numbers', url: '/desk/pdf-page-numbers', act: async (p) => p.locator('.desk-drop input[type=file]').setInputFiles(fx('sample.pdf')), see: /sample\.pdf/, download: /Download numbered PDF/ },
   { name: 'pdf-to-excel', url: '/desk/pdf-to-excel', act: async (p) => p.locator('.desk-drop input[type=file]').setInputFiles(fx('sample-rates.pdf')), see: /Shoulder\s+980\s+490\s+250/, wait: 4000, download: /Download Excel file/ },
   { name: 'rooming-list', url: '/desk/rooming-list', act: async (p) => { await label(p, 'Camp or lodge').fill('Sample Camp'); await p.getByLabel('Room 1 guests').fill('Anna Mueller, Jonas Mueller'); }, see: /1 room, 2 guests/, download: /Download rooming list/ },
@@ -41,6 +41,11 @@ const CASES = [
   { name: 'voice-note', url: '/desk/voice-note', act: async (p) => { await p.getByRole('button', { name: 'Record' }).click(); await p.waitForTimeout(2500); await p.getByRole('button', { name: 'Stop' }).click(); }, see: /Your recording/, wait: 1500, download: /Download \(/ },
   { name: 'templates', url: '/desk/templates', act: async (p) => { await label(p, 'Your company name').fill('Sample Safaris'); await p.getByRole('button', { name: /Guest waiver/ }).click(); }, see: /lawyer in the operator/, download: /Download Word file/ },
   { name: 'whiteboard', url: '/desk/whiteboard', act: async (p) => p.locator('.excalidraw canvas').first().waitFor({ state: 'visible', timeout: 30e3 }), see: /stays on this device/, wait: 3000 },
+  { name: 'email-signature', url: '/desk/email-signature', act: async (p) => { await label(p, 'Your name').fill('Amina Mollel'); await label(p, 'Company').fill('Sample Safaris'); await label(p, 'Phone').fill('+255 712 000 111'); }, see: /In Gmail: Settings/ },
+  { name: 'review-qr', url: '/desk/review-qr', act: async (p) => { await label(p, 'Your review link').fill('https://example.com/review/sample-safaris'); await label(p, 'Company name').fill('Sample Safaris'); }, see: /Your card/, wait: 2500, download: /Download card/ },
+  { name: 'card-scanner', url: '/desk/card-scanner', act: async (p) => { await p.locator('.desk-drop input[type=file]').setInputFiles(fx('sample-card.png')); await p.getByText('What was read').waitFor({ timeout: 120e3 }); }, see: /amina@samplesafaris\.com/, download: /Save as contact/, outside: true },
+  { name: 'home-run-for-you', url: '/', see: /We run it for you[\s\S]*Team inbox for WhatsApp and email/ },
+  { name: 'poster', url: '/desk/poster', act: async (p) => { await label(p, 'The words').fill('Sample Safaris: the herds are here'); await label(p, 'Font:').fill('Playfair Display'); await p.getByRole('button', { name: 'Playfair Display', exact: true }).click(); await p.locator('.poster input[type=file]').setInputFiles(fx('sample.jpg')); }, see: /Drag anything to move it/, wait: 4000, download: /Download picture/, min: 20000 },
   { name: 'invoice', url: '/desk/invoice', act: async (p) => { await p.getByLabel('Line 1 description').fill('6 nights, 2 adults, full board'); await p.getByLabel('Line 1 quantity').fill('2'); await p.getByLabel('Line 1 price').fill('2400'); await label(p, 'Tax %').fill('18'); }, see: /USD 5,664\.00/, download: /Download PDF/ }
 ];
 
