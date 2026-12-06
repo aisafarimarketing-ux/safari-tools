@@ -1,66 +1,70 @@
-# Safari Tools - DIRECTION
+# Safari Tech Lab site (repo safari-tools) - DIRECTION
 
 Last updated: 2026-12-06
 
 ## What this is
-Free browser tools (PDF, image, video, data) under the Safari Tech Lab brand, used to win visitors and
-optional leads for our apps. It is a fork of iib0011/omni-tools (MIT). We brand it and do not rebuild its tools.
-Target domain is tools.safaritechlab.com. Today it runs only on staging at pages.dev.
+The public front of safaritechlab.com: one box to type, speak or add a file, our apps, and free tools sorted by
+what an operator is doing at the desk. It is a fork of iib0011/omni-tools (MIT) plus our own "Safari desk" tools.
+Founder decision 2026-12-06: this site becomes safaritechlab.com itself. Staging: https://safari-tools.pages.dev.
 
 ## Ground rules
-- Files never leave the browser. The only server code is `functions/api/*`: a page and use counter (path plus event,
-  no cookies, no IPs), an optional lead form, and an aggregate summary.
-- Look (founder, 2026-12-05): copy jellykit.site's look, feel and motion: sidebar of categories, ink outlines, hard
-  offset shadows, yellow drop card, mono labels, hover lifts -2px and press sinks +3px (90/150/220 ms, cubic-bezier(.2,.8,.2,1)).
-  Archivo + Albert Sans + IBM Plex Mono, self-hosted (their Inter is banned). Light only, no green. Tokens: src/components/index.css.
-- No paid AI, no sign-up, no Docker or Railway. Free Cloudflare tier only.
-- Keep the MIT notice (LICENSE, NOTICE, /licenses.html, footer line).
-- Production DNS, the D1 database, the Turnstile key and lead forwarding all need the founder's go.
+- Files never leave the browser. Server code is only `functions/api/*`: page and use counter (no cookies, no IPs),
+  optional lead form, summary, `today` (rates + weather, cached 1 h) and `ideas` (votes and tool requests).
+- Look (founder, 2026-12-05, "the jelly look stays"): sidebar, ink outlines, hard offset shadows, yellow card, mono
+  labels, hover -2px / press +3px. Archivo + Albert Sans + IBM Plex Mono. Light only, no green. Smallest text 13px.
+- Sorted by job, not file type: `src/lib/jobs.ts` (six jobs, the words operators say, recent tools). New tools go
+  in `src/pages/tools/desk/<slug>/` (meta.ts + index.tsx), a name in `public/locales/en/desk.json`, a job in
+  jobs.ts, a case in `scripts/desk-proof.mjs`, then `node scripts/icons.mjs`.
+- No sign-up, no billing, no paid AI. Hosted services are only vote items until the founder lifts NO BILLING YET.
+- A visitor's tool request is stored hidden (`requests.shown = 0`) and shown to others only after we approve it.
+- Document templates (`src/config/templates.json`): each written in our own words from at least 3 published
+  documents, sources shown on the page, legal ones carry a "have a lawyer check" line. Never copy a source's text.
+- Keep licence notices: LICENSE, NOTICE, /licenses.html (OmniTools MIT, StPageFlip MIT, Excalidraw MIT, data credits).
 
 ## Where we stand
-- The home page shows our apps. The "Free tools" button opens /tools, the full directory. The old landing page
-  (Hero + Categories) is gone, and category pages and tool pages use the same look. Ctrl+K searches tools. On
-  phones there is a bottom tab bar. "Drop anything" sniffs the file type and opens the chosen tool with the file
-  already loaded.
-- 126 tools live on staging. remove-background is excluded because it uses AGPL img.ly code and an
-  ~80 MB model from staticimgly.com.
-- Every tool page is prerendered with its own title, description, canonical URL and crawlable text, and links to
-  the right Safari Tech Lab apps. sitemap.xml has 141 URLs and robots.txt is in place. `*.pages.dev` sends
-  `X-Robots-Tag: noindex`.
-- Cloudflare limits: the largest file we serve is gs-worker.wasm at 13.3 MiB (self-hosted, fetched at build by
-  `scripts/vendor.mjs` with a pinned hash). ffmpeg-core.wasm is 32.2 MiB, over the 25 MiB cap, so the 21 ffmpeg
-  tools (video, audio, video-to-gif, and image resize and rotate) stream it from unpkg.com.
-- External requests seen in tests: unpkg.com (ffmpeg core, video and audio only). Code paths not covered by the
-  test also call cdn.jsdelivr.net (Tesseract OCR data for image-to-text), cdnjs.cloudflare.com (pdf.js worker for
-  PDF Form Builder) and challenges.cloudflare.com (Turnstile, lead form only). Iconify icons are bundled.
-  Every request is a GET with an empty body.
-- Lead flow: a successful download or copy opens an optional panel. It posts to `/api/lead`, which checks
-  Turnstile, then sends the lead to the live public `POST safaritechlab.com/api/apps-signup`. The lead lands in
-  Card Desk under list "Safari Apps" as STL-13 Safari PDF or STL-14 Safari Convert, with status NEW, and Lead
-  Keeper picks it up from Card Desk. D1 keeps only the source page, business category, consent and a qualified
-  flag, with no name or contact. Forwarding is OFF (`LEAD_FORWARD=off`), so staging accepts leads as a dry run.
-- Project Billion: `GET /api/summary?days=30` returns views, uses and leads by day and page, plus leads by category.
-  `node scripts/pull-summary.mjs <url> <project-billion>/data/safari-tools.json` saves it as a file.
+- Branch `site/desk-home-2026-12-06` (PR to main): home with ask box, Today rail, vote board, /jobs/:id pages and
+  26 desk tools under /desk/*. 152 tools in the build.
+  - Quote: quote and margin, currency, invoice/quotation/proforma/receipt/purchase order/credit note, rate sheet PDF
+    to Excel, raise or lower rates, nights and child ages.
+  - Document: PDF page numbers, PDF stamp, zip, unzip. Photo: circle or square, remove location, social sizes.
+  - People: contact QR, WhatsApp link, notes and stickies, sketch board (Excalidraw), voice note recorder.
+  - Market: email and newsletter designer, brochure as a flip book (StPageFlip).
+  - Guest: guest time, rooming list, guest voucher, forms and checklists (8 templates as Word/PDF/text),
+    miles-pounds-Fahrenheit, guest Wi-Fi QR.
+- Front door for the real domain: `edge/front.js` (Worker `safaritechlab-front`, route `safaritechlab.com/*`
+  already attached). It serves this site and passes Safari HQ's public paths to Railway unchanged. Proven on its
+  test address with `node edge/front.proof.mjs https://safaritechlab-front.aisafarimarketing.workers.dev`.
+- D1 `safari-tools` bound as `DB`. Turnstile not set, `LEAD_FORWARD=off`: the lead form is still a dry run.
+- Proof: `node scripts/desk-proof.mjs <url> <out>` (29 cases x desktop + Pixel 7), `fit_shots.py`,
+  `node scripts/contrast.mjs`, `npx vitest run`, `node edge/front.check.mjs`. Set CHROME to a headless shell.
+- Deploy staging: `npm run build` then `npx wrangler pages deploy dist --project-name safari-tools --branch main`.
+  Deploy the front door: `npx wrangler deploy -c edge/wrangler.toml`.
 
 ## Next steps
-0. safaritechlab.com + /apps restyled to this look: safari-hq PR #12 (branch site/jelly-landing-2026-12-05, 3b52293),
-   source project-billion/docs/stl-landing.src.html (a1df9a5), rebuild with `python tools/build-landing.py --site ../safari-hq-jelly`.
-   NOT live. Needs founder go, then merge #12 and `railway up --service safari-hq` from a clean main worktree (HQ DIRECTION.md).
-1. Founder go to create D1 `safari-tools`. Then run `npx wrangler d1 create safari-tools`, run
-   `npx wrangler d1 execute safari-tools --remote --file schema.sql`, bind it as `DB` in the Pages project, and redeploy.
-2. Founder go to create a Turnstile widget for `safari-tools.pages.dev` and `tools.safaritechlab.com`. The site
-   key goes in the build as `VITE_TURNSTILE_SITE_KEY`. The secret is set with
-   `npx wrangler pages secret put TURNSTILE_SECRET --project-name safari-tools`.
-3. Founder go to switch on lead forwarding (`LEAD_FORWARD=on`) and add the custom domain tools.safaritechlab.com.
-4. After the domain is live, the founder submits sitemap.xml to Search Console.
+1. THE SWITCH (one click, founder, Cloudflare dashboard, zone safaritechlab.com):
+   a. SSL/TLS > Overview must say Full or Full (strict). If it says Flexible or Off, stop and tell Claude.
+   b. DNS > Records > the `safaritechlab.com` (@) record > Edit > Proxy status ON (orange cloud) > Save.
+   Then run `node edge/front.proof.mjs https://safaritechlab.com`. Roll back = switch the cloud back to grey.
+   After the switch update safari-hq `src/lib/incidents.ts:21` (it monitors the apex) and merge PR #12 for /apps.
+2. Voice to text (Whisper) and translation in the browser: both need a 40 to 150 MB model download per visitor
+   (transformers.js, Apache-2.0; Whisper MIT). Build and prove on a fast line, or run them as a hosted service.
+3. Park fee calculator: only from the authority's own tariff (see memory safari-authority-tariff-capture), never
+   from a reprint. It is the planned Safari Park Fees app, not a quick tool.
+4. Word and PowerPoint to PDF, business card scanner, packing list sender, review QR: by votes.
+5. Turnstile key, then `LEAD_FORWARD=on` (founder go), then Search Console sitemap.
 
 ## Open decisions
-- Video and audio tools depend on unpkg (32 MB on first use, heavy on phones). We can keep them, move them to
-  a "desktop" label, or drop them.
-- Compress PDF and Protect PDF use Ghostscript, which is AGPL. This is fine while the fork stays public; drop
-  them if the source ever goes private.
-- Jev is not called, because that is a paid API. Lead Keeper does the routing from Card Desk. The "qualified"
-  flag (operator, camp, agent, supplier) is a plain rule.
-- apps-signup rate-limits to 5 per minute per IP, and every lead forwarded from the Worker shares one IP bucket.
-  That is fine at pilot volume.
-- English only for now. The other locales were removed.
+- Hosted stack the founder named, licences checked 2026-12-06: Twenty CRM (AGPL-3.0, some files commercial),
+  open-design (Apache-2.0), Chatwoot (MIT outside enterprise/), Ghost (MIT), listmonk (AGPL-3.0), Postiz (AGPL-3.0),
+  LibreTranslate (AGPL-3.0), whisper.cpp (MIT). AGPL ones may be hosted and sold; changes to their code must be
+  published. All need a server, so they live in a separate hosted project and wait on the billing decision.
+- Video and audio tools pull ffmpeg (32 MB) from unpkg on first use: keep, label "desktop", or drop.
+- Compress PDF and Protect PDF use Ghostscript (AGPL): fine while this repo is public.
+- The say-it button uses the browser's speech service (in Chrome the audio goes to Google). The page says so.
+
+## Recent work
+- 2026-12-06 (later): front-door Worker built and proven; 14 more desk tools; templates researched from real
+  documents; Excalidraw and StPageFlip added; rooming list fixed for phones.
+- 2026-12-06: studied jellykit.org (559 tools) against ours; home re-sorted by desk job; first 12 desk tools;
+  Today rail; vote board; D1 created; brand on the site changed to "Safari Tech Lab".
+- 2026-12-05: jellykit look across the site; apps-first home; drop-anything hand-off; safari-hq PR #12 opened.

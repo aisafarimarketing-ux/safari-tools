@@ -1,0 +1,56 @@
+import { tool as zip } from './zip-files/meta';
+import { tool as unzip } from './unzip-file/meta';
+import { tool as photoShape } from './photo-circle-square/meta';
+import { tool as contactQr } from './contact-qr/meta';
+import { tool as whatsappLink } from './whatsapp-link/meta';
+import { tool as quoteMargin } from './quote-margin/meta';
+import { tool as nightsAges } from './nights-and-ages/meta';
+import { tool as worldClock } from './world-clock/meta';
+import { tool as socialSizes } from './social-sizes/meta';
+import { tool as invoice } from './invoice/meta';
+import { tool as pdfPageNumbers } from './pdf-page-numbers/meta';
+import { tool as currency } from './currency/meta';
+import { tool as pdfToExcel } from './pdf-to-excel/meta';
+import { tool as roomingList } from './rooming-list/meta';
+import { tool as guestVoucher } from './guest-voucher/meta';
+import { tool as flipBook } from './flip-book/meta';
+import { tool as emailDesigner } from './email-designer/meta';
+import { tool as wifiQr } from './wifi-qr/meta';
+import { tool as guestUnits } from './guest-units/meta';
+import { tool as photoLocation } from './photo-location/meta';
+import { tool as pdfWatermark } from './pdf-watermark/meta';
+import { tool as ratesChange } from './rates-change/meta';
+import { tool as notes } from './notes/meta';
+import { tool as voiceNote } from './voice-note/meta';
+import { tool as templates } from './templates/meta';
+import { tool as whiteboard } from './whiteboard/meta';
+
+// Order = the order an operator meets them on the Safari desk page.
+export const deskTools = [
+  zip,
+  unzip,
+  photoShape,
+  contactQr,
+  whatsappLink,
+  quoteMargin,
+  nightsAges,
+  worldClock,
+  socialSizes,
+  invoice,
+  pdfPageNumbers,
+  currency,
+  pdfToExcel,
+  roomingList,
+  guestVoucher,
+  flipBook,
+  emailDesigner,
+  wifiQr,
+  guestUnits,
+  photoLocation,
+  pdfWatermark,
+  ratesChange,
+  notes,
+  voiceNote,
+  templates,
+  whiteboard
+];

@@ -13,7 +13,7 @@ import AppPicks from './AppPicks';
 import { catColour } from '../lib/safari';
 import '../pages/tools-by-category/tools.css';
 
-const SITE = import.meta.env.VITE_SITE_URL || 'https://tools.safaritechlab.com';
+const SITE = import.meta.env.VITE_SITE_URL || 'https://safaritechlab.com';
 
 export default function ToolLayout({
   children,
@@ -43,7 +43,7 @@ export default function ToolLayout({
   return (
     <div className="tool-page">
       <Helmet>
-        <title>{`${toolTitle} - free, in your browser | Safari Tools`}</title>
+        <title>{`${toolTitle} - free, in your browser | Safari Tech Lab`}</title>
         <meta name="description" content={`${toolDescription} Free, no sign-up. Your files stay on your device.`.slice(0, 300)} />
         <link rel="canonical" href={`${SITE}/${fullPath}`} />
       </Helmet>

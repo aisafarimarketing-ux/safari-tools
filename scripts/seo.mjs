@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const SITE = (process.env.SITE_URL || 'https://tools.safaritechlab.com').replace(/\/$/, '');
+const SITE = (process.env.SITE_URL || 'https://safaritechlab.com').replace(/\/$/, '');
 const root = path.resolve('.');
 const dist = path.join(root, 'dist');
 const shell = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
@@ -70,7 +70,7 @@ const write = (rel, html) => {
 };
 
 for (const t of tools) {
-  const title = `${t.title} - free, in your browser | Safari Tools`;
+  const title = `${t.title} - free, in your browser | Safari Tech Lab`;
   const description = `${t.description} Free, no sign-up. Your files stay on your device.`.slice(0, 300);
   write(`${t.url.slice(1)}.html`, page({
     url: t.url, title, description,
@@ -84,31 +84,46 @@ for (const c of cats) {
   const name = c.replace(/-/g, ' ');
   write(`categories/${c}.html`, page({
     url: `/categories/${c}`,
-    title: `Free ${name} tools | Safari Tools`,
+    title: `Free ${name} tools | Safari Tech Lab`,
     description: `${list.length} free ${name} tools that run in your browser. No sign-up, no uploads.`,
     body: `<main><h1>Free ${esc(name)} tools</h1><ul>${list.map((t) => `<li><a href="${t.url}">${esc(t.title)}</a></li>`).join('')}</ul></main>`
   }));
 }
 
-const homeTitle = 'Safari Tools - apps for safari businesses and free tools that keep files on your device';
+// Desk jobs (src/lib/jobs.ts): one crawlable page per job, in an operator's words.
+const jobsSrc = fs.readFileSync(path.join(root, 'src/lib/jobs.ts'), 'utf8');
+const jobs = [...jobsSrc.matchAll(/id: '([^']+)',[^']*name: '([^']+)',[^']*line: '([^']+)'[\s\S]*?tools: \[([\s\S]*?)\]/g)].map((m) => ({
+  id: m[1], name: m[2], line: m[3],
+  tools: [...m[4].matchAll(/'([^']+)'/g)].map((x) => tools.find((t) => t.url === '/' + x[1])).filter(Boolean)
+}));
+for (const j of jobs) {
+  write(`jobs/${j.id}.html`, page({
+    url: `/jobs/${j.id}`,
+    title: `${j.name}: free tools for safari operators | Safari Tech Lab`,
+    description: `${j.line} ${j.tools.length} free tools that run in your browser. No sign-up, no uploads.`,
+    body: `<main><h1>${esc(j.name)}</h1><p>${esc(j.line)}</p><ul>${j.tools.map((t) => `<li><a href="${t.url}">${esc(t.title)}</a> - ${esc(t.description)}</li>`).join('')}</ul></main>`
+  }));
+}
+
+const homeTitle = 'Safari Tech Lab - free tools and apps for safari operators';
 const homeDesc = `Safari Tech Lab apps for operators, camps and agents, plus ${tools.length} free tools for PDFs, photos, video and data. No sign-up. Files never leave your browser.`;
 fs.writeFileSync(path.join(dist, 'index.html'), page({
   url: '/', title: homeTitle, description: homeDesc,
-  body: `<main><h1>Everything your safari desk needs. Right in your browser.</h1><p>${esc(homeDesc)}</p><p><a href="/tools">Free tools</a></p><h2>Our apps</h2><ul>${Object.values(apps.apps).map((a) => `<li><a href="${a.url}">${esc(a.name)}</a> - ${esc(a.line)}</li>`).join('')}</ul></main>`
+  body: `<main><h1>What is on your desk today?</h1><p>${esc(homeDesc)}</p><h2>Free tools, by the job</h2><ul>${jobs.map((j) => `<li><a href="/jobs/${j.id}">${esc(j.name)}</a> - ${esc(j.line)}</li>`).join('')}</ul><p><a href="/tools">All free tools</a></p><h2>Our apps</h2><ul>${Object.values(apps.apps).map((a) => `<li><a href="${a.url}">${esc(a.name)}</a> - ${esc(a.line)}</li>`).join('')}</ul></main>`
 }));
 
 write('tools.html', page({
   url: '/tools',
-  title: `Free tools: ${tools.length} PDF, image, video and data tools | Safari Tools`,
+  title: `Free tools: ${tools.length} PDF, image, video and data tools | Safari Tech Lab`,
   description: `${tools.length} free tools that run in your browser. No sign-up, no uploads. PDFs, photos, video, CSV, JSON and text.`,
   body: `<main><h1>Free tools</h1>${cats.map((c) => `<h2><a href="/categories/${c}">${esc(c.replace(/-/g, ' '))}</a></h2><ul>${tools.filter((t) => t.cat === c).map((t) => `<li><a href="${t.url}">${esc(t.title)}</a> - ${esc(t.description)}</li>`).join('')}</ul>`).join('')}</main>`
 }));
 
-const urls = ['/', '/tools', ...cats.map((c) => `/categories/${c}`), ...tools.map((t) => t.url)];
+const urls = ['/', '/tools', ...jobs.map((j) => `/jobs/${j.id}`), ...cats.map((c) => `/categories/${c}`), ...tools.map((t) => t.url)];
 const today = new Date().toISOString().slice(0, 10);
 fs.writeFileSync(path.join(dist, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
   urls.map((u) => `  <url><loc>${SITE}${u}</loc><lastmod>${today}</lastmod></url>`).join('\n') +
   `\n</urlset>\n`);
 fs.writeFileSync(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${SITE}/sitemap.xml\n`);
-console.log(`seo: ${tools.length} tools, ${cats.length} categories, ${urls.length} sitemap urls, excluded ${excluded.size}`);
+console.log(`seo: ${tools.length} tools, ${jobs.length} jobs, ${cats.length} categories, ${urls.length} sitemap urls, excluded ${excluded.size}`);

@@ -16,7 +16,8 @@ export const validNamespaces = [
   'xml',
   'translation',
   'image',
-  'converters'
+  'converters',
+  'desk'
 ] as const satisfies readonly Namespace[];
 
 export type I18nNamespaces = (typeof validNamespaces)[number];

@@ -1,0 +1,65 @@
+{
+  "_note": "Things operators can vote for. 'tool' = free in the browser. 'hosted' = a service Safari Tech Lab would run for them. Shared by functions/api/ideas.ts and the home page.",
+  "ideas": [
+    {
+      "id": "park-fees",
+      "kind": "tool",
+      "title": "Park fee calculator"
+    },
+    {
+      "id": "card-scanner",
+      "kind": "tool",
+      "title": "Business card scanner"
+    },
+    {
+      "id": "availability",
+      "kind": "tool",
+      "title": "Free availability calendar"
+    },
+    {
+      "id": "rate-sheet-manager",
+      "kind": "hosted",
+      "title": "Rate sheet manager: raise, lower, send"
+    },
+    {
+      "id": "team-inbox",
+      "kind": "hosted",
+      "title": "Team inbox for WhatsApp and email"
+    },
+    {
+      "id": "send-to-all",
+      "kind": "hosted",
+      "title": "Send one email to all your contacts"
+    },
+    {
+      "id": "social-scheduler",
+      "kind": "hosted",
+      "title": "Schedule social media posts"
+    },
+    {
+      "id": "company-blog",
+      "kind": "hosted",
+      "title": "A blog for your company"
+    },
+    {
+      "id": "packing-list",
+      "kind": "tool",
+      "title": "Packing list for guests"
+    },
+    {
+      "id": "email-signature",
+      "kind": "tool",
+      "title": "Email signature maker"
+    },
+    {
+      "id": "review-qr",
+      "kind": "tool",
+      "title": "Review request QR code"
+    },
+    {
+      "id": "photo-hosting",
+      "kind": "hosted",
+      "title": "Host my photos and brochures online"
+    }
+  ]
+}

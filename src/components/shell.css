@@ -13,7 +13,7 @@
 .side-nav a.side-cat.active { background: var(--surface); border-color: var(--ink); box-shadow: var(--sh-sm); }
 .side-label { margin: 16px 10px 6px; color: var(--ink-3); }
 .side-cat-name { flex: 1; }
-.side-count { font: 500 12px var(--f-mono); color: var(--ink-3); }
+.side-count { font: 500 13px var(--f-mono); color: var(--ink-3); }
 .side-foot { border-top: var(--bw) solid var(--ink); padding: 8px 12px; display: flex; flex-direction: column; }
 .side-foot a { display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 10px; text-decoration: none; color: var(--ink); font: 600 15px var(--f-body); }
 
@@ -37,8 +37,8 @@
 
 .tabs { display: none; }
 
-.palette-backdrop, .drawer-backdrop { position: fixed; inset: 0; z-index: 100; background: #2b2a2766; }
-.palette { position: absolute; left: 50%; top: 12vh; transform: translateX(-50%); width: min(640px, calc(100vw - 32px)); padding: 0; overflow: hidden; }
+.palette-backdrop, .drawer-backdrop { position: fixed; inset: 0; z-index: 100; background: var(--scrim); }
+.palette { position: absolute; left: 50%; top: 12vh; transform: translateX(-50%); width: calc(100% - 32px); max-width: 640px; padding: 0; overflow: hidden; }
 .palette:hover { transform: translateX(-50%); box-shadow: var(--sh); }
 .palette-input { display: flex; align-items: center; gap: 10px; padding: 0 14px; height: 56px; border-bottom: var(--bw) solid var(--ink); }
 .palette-input input { flex: 1; border: 0; outline: 0; background: transparent; font: 600 18px var(--f-body); color: var(--ink); min-width: 0; }
@@ -65,4 +65,12 @@
     font: 700 13px var(--f-body); background: none; border: 0; cursor: pointer; min-height: 48px; justify-content: center; }
   .tabs a.active { color: var(--ink); }
   .tabs-search { justify-self: center; width: 52px; height: 52px; display: inline-flex; align-items: center; justify-content: center; }
+}
+
+/* "Safari Tech Lab" is longer than the old name: keep it on one line. */
+.brand { font-size: 18px; white-space: nowrap; }
+.top-apps { white-space: nowrap; }
+@media (max-width: 899px) {
+  .top-brand { font-size: 16px; }
+  .top-brand img { width: 26px; height: auto; }
 }

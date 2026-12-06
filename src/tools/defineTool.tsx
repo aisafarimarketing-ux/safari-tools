@@ -35,7 +35,8 @@ export type ToolCategory =
   | 'pdf'
   | 'audio'
   | 'xml'
-  | 'converters';
+  | 'converters'
+  | 'desk';
 
 export interface DefinedTool {
   type: ToolCategory;

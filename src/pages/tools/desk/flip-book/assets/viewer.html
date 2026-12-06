@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{{TITLE}}</title>
+<style>
+@font-face{font-family:"Chakra Petch";font-weight:500;font-display:block;src:url(data:font/woff2;base64,{{FONT}}) format("woff2")}
+/* ground -> book; bar (night) -> title #F5F7FA 16.6:1, count #C9D1DC 11.7:1, button face #1B2531 with #F5F7FA icon 14.4:1,
+   progress track #2A3644, progress fill accent #F2B33D 9.6:1 on the bar. Change --ground/--bar and re-measure. */
+:root{--ground:{{GROUND}};--bar:{{BAR}};--accent:{{ACCENT}};--paper:#FFFFFF;--on-bar:#F5F7FA;--on-bar-soft:#C9D1DC;
+  --face:#1B2531;--track:#2A3644;--lift:#263242;--sink:#080C11;--bar-h:76px}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{min-height:100dvh;background:var(--ground);font:500 17px/1.3 "Chakra Petch",sans-serif;display:grid;grid-template-rows:1fr auto;overflow:hidden}
+#stage{display:grid;place-items:center;min-height:0;padding:16px}
+#book{margin:auto;transition:transform .6s;filter:drop-shadow(0 10px 22px rgba(18,24,33,.18))}
+.page{background:var(--paper);overflow:hidden}
+.page::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(18,24,33,.10);pointer-events:none}
+.page img{display:block;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none;pointer-events:none}
+#bar{position:relative;height:calc(var(--bar-h) + env(safe-area-inset-bottom));padding:0 16px env(safe-area-inset-bottom);background:var(--bar);
+  color:var(--on-bar);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px}
+#progress{position:absolute;left:0;top:0;right:0;height:4px;background:var(--track)}
+#progress i{display:block;height:100%;width:0;background:var(--accent);transition:width .4s}
+#title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#nav{display:flex;align-items:center;gap:14px}
+#count{min-width:8.5ch;text-align:center;color:var(--on-bar-soft);font-size:16px;font-variant-numeric:tabular-nums}
+#tools{display:flex;justify-content:flex-end}
+button{width:48px;height:48px;border:0;border-radius:50%;background:var(--face);color:var(--on-bar);display:grid;place-items:center;cursor:pointer;
+  box-shadow:-3px -3px 7px var(--lift),4px 4px 9px var(--sink)}
+button:active{box-shadow:inset -2px -2px 5px var(--lift),inset 3px 3px 7px var(--sink)}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+button:disabled{opacity:.35;cursor:default;box-shadow:none}
+button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:640px){#bar{grid-template-columns:48px 1fr 48px}#title{display:none}#nav{justify-content:center}#tools{grid-column:1;grid-row:1}}
+</style>
+</head>
+<body>
+<main id="stage"></main>
+<footer id="bar">
+  <div id="progress"><i></i></div>
+  <div id="title">{{TITLE}}</div>
+  <div id="nav">
+    <button id="prev" aria-label="Previous page"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <span id="count" aria-live="polite"></span>
+    <button id="next" aria-label="Next page"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <div id="tools"><button id="full" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+</footer>
+<script>{{LIB}}</script>
+<script>
+const CFG = {{CONFIG}}
+const N = CFG.src.length, $ = (id) => document.getElementById(id)
+const NEXT = '<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>', AGAIN = '<svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/></svg>'
+let flip, cur = 0, single = false, half = 0
+
+// One page on a tall or narrow screen, an open spread everywhere else. The book takes all the room the stage has.
+function fit() {
+  const s = $('stage'), w = s.clientWidth - 32, h = s.clientHeight - 32
+  single = innerWidth < innerHeight || w < 640
+  const pw = Math.floor(Math.min(single ? w : w / 2, h * CFG.shape))
+  return { pw, ph: Math.floor(pw / CFG.shape) }
+}
+
+// ponytail: the whole book is rebuilt when the window changes size; fine to ~60 pages, lazy-load pages if books get longer.
+function build() {
+  if (flip) flip.destroy()
+  const { pw, ph } = fit()
+  $('stage').innerHTML = '<div id="book">' + CFG.src.map((u, i) =>
+    `<div class="page" data-density="${CFG.hard && (i === 0 || i === N - 1) ? 'hard' : 'soft'}"><img src="${u}" alt="Page ${i + 1}"></div>`).join('') + '</div>'
+  const el = $('book')
+  half = pw / 2
+  el.style.width = (single ? pw : pw * 2) + 'px'
+  flip = new St.PageFlip(el, { width: pw, height: ph, size: 'fixed', autoSize: false, usePortrait: single, showCover: true,
+    startPage: cur, maxShadowOpacity: 0.35, mobileScrollSupport: false })
+  flip.loadFromHTML(el.querySelectorAll('.page'))
+  flip.on('flip', (e) => { cur = e.data; label() })
+  label()
+}
+
+function label() {
+  const last = single || cur === 0 || cur + 1 >= N ? cur : cur + 1, atEnd = last === N - 1
+  $('count').textContent = (last === cur ? cur + 1 : `${cur + 1}–${last + 1}`) + ' of ' + N
+  $('progress').firstElementChild.style.width = ((last + 1) / N) * 100 + '%'
+  $('prev').disabled = cur === 0
+  // a cover showing alone sits in the middle of the screen, not on its half of the open book
+  $('book').style.transform = single || last !== cur ? '' : `translateX(${cur === 0 ? -half : half}px)`
+  $('next').innerHTML = atEnd ? AGAIN : NEXT
+  $('next').setAttribute('aria-label', atEnd ? 'Back to the cover' : 'Next page')
+}
+
+const next = () => (cur + (single || cur === 0 ? 1 : 2) >= N ? flip.flip(0) : flip.flipNext())
+$('next').onclick = next
+$('prev').onclick = () => flip.flipPrev()
+addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') next(); if (e.key === 'ArrowLeft') flip.flipPrev() })
+if (document.fullscreenEnabled) $('full').onclick = () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen())
+else $('full').hidden = true
+let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(build, 150) })
+document.fonts.ready.then(build)
+</script>
+</body>
+</html>
