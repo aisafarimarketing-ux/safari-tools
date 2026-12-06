@@ -12,6 +12,9 @@
   --ink-3: #635e55;
   --line-soft: #2b2a2733;
   --scrim: #2b2a2766;
+  /* Dark bands (ink ground). surface on ink 14.1:1 · on-dark-soft on ink 9.3:1 · yellow on ink 10.7:1. */
+  --on-dark-soft: #d6d0c2;
+  --dark-line: #6b665c;
   --yellow: #fadd7c;
   --yellow-deep: #f1c94a;
   --coral: #fa9387;

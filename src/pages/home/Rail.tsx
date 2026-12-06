@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Icon } from '@iconify/react';
-import { PremiumApps, StillMissing } from './Highlights';
+import { PremiumApps } from './Highlights';
 import { useToday } from '../../lib/today';
 import { num } from '../tools/desk/ui';
 import { timeIn } from '../tools/desk/world-clock';
@@ -97,7 +97,6 @@ export default function Rail() {
       <div className="col-label col-premium">Premium</div>
       <PremiumApps />
       <TodayPanel />
-      <StillMissing />
     </aside>
   );
 }

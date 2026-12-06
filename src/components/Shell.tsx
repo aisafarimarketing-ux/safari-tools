@@ -127,9 +127,6 @@ function Sidebar({ onSearch, onNavigate }: { onSearch: () => void; onNavigate?: 
         <a href="https://safaritechlab.com/privacy">
           <Icon icon="tabler:shield-lock" width={18} /> Privacy
         </a>
-        <a href="/licenses">
-          <Icon icon="tabler:license" width={18} /> Open source
-        </a>
       </div>
     </aside>
   );
@@ -198,7 +195,9 @@ export default function Shell({ children }: { children: ReactNode }) {
             <strong>Safari Tech Lab.</strong> Every file is processed in your browser. Nothing is uploaded. We count page views
             and tool uses, never files or people.
           </div>
-          <div className="foot-small">Built on OmniTools by Ibrahima Gaye Coulibaly and contributors (MIT licence).</div>
+          <div className="foot-small">
+            Built on OmniTools by Ibrahima Gaye Coulibaly and contributors (MIT licence). <a href="/licenses">Licences</a>
+          </div>
         </footer>
       </div>
       <nav className="tabs" aria-label="Main">

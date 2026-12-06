@@ -78,3 +78,8 @@
 /* Action rows in the menu: the words may run to two lines. */
 .side-nav a.side-cat { min-height: 40px; height: auto; padding: 8px 10px; line-height: 1.25; }
 .side-nav a.side-cat .side-cat-name { font-size: 14.5px; }
+
+/* Footer: the page's dark band. */
+.foot { background: var(--ink); color: var(--on-dark-soft); border-top: 0; }
+.foot strong { color: var(--surface); }
+.foot a { color: var(--yellow); text-underline-offset: 3px; }

@@ -5,11 +5,11 @@ import { Icon } from '@iconify/react';
 import { useTranslation } from 'react-i18next';
 import { tools } from '../../tools';
 import { validNamespaces } from '../../i18n';
-import { homeApps, kindOf, setPendingFile, catColour } from '../../lib/safari';
+import { kindOf, setPendingFile, catColour } from '../../lib/safari';
 import { JOBS, findTools, recentTools } from '../../lib/jobs';
 import { getBookmarkedToolPaths } from '@utils/bookmark';
 import Rail from './Rail';
-import { ReadyNow, RunForYou } from './Highlights';
+import { ReadyNow, RunForYou, StillMissing } from './Highlights';
 import './home.css';
 
 const SITE = import.meta.env.VITE_SITE_URL || 'https://safaritechlab.com';
@@ -186,7 +186,7 @@ function Ask({ all }: { all: Item[] }) {
         </p>
       ) : (
         <div className="ask-try">
-          {TRY.map((s) => (
+          {TRY.slice(0, 4).map((s) => (
             <button key={s} className="chip" onClick={() => setQ(s)}>
               {s}
             </button>
@@ -256,64 +256,25 @@ export default function Home() {
       <ReadyNow />
       <RunForYou />
 
-      <section className="home-sec">
-        <h2 className="h2">Coming first: put your name down</h2>
-        <div className="app-grid">
-          {homeApps.first.map((a) => (
-            <a key={a.id} href={a.url} className="tactile app-card">
-              <span className="tile" style={{ ['--cat' as string]: a.colour }}>
-                <Icon icon={a.icon} width={16} />
+      <section id="free" className="home-sec">
+        <h2 className="h2">Every free tool, by the job</h2>
+        <div className="job-row">
+          {JOBS.map((j) => (
+            <Link key={j.id} to={`/jobs/${j.id}`} className="tactile job-pill">
+              <span className="tile" style={{ ['--cat' as string]: j.colour }}>
+                <Icon icon={j.icon} width={16} />
               </span>
-              <span className="app-text">
-                <span className="app-name">{a.name}</span>
-                <span className="app-line">
-                  {a.line.replace(' Coming first.', '')}
-                </span>
-              </span>
-              <Icon
-                icon="tabler:arrow-up-right"
-                width={18}
-                className="app-go"
-              />
-            </a>
+              {j.name}
+              <span className="job-n">{j.tools.length}</span>
+            </Link>
           ))}
+          <Link to="/tools" className="tactile job-pill">
+            All tools <Icon icon="tabler:arrow-right" width={16} />
+          </Link>
         </div>
       </section>
 
-      <section id="free" className="home-sec">
-        <h2 className="h2">Free tools, by the job</h2>
-        <div className="job-grid">
-          {JOBS.map((j) => (
-            <div key={j.id} className="job">
-              <Link to={`/jobs/${j.id}`} className="job-head">
-                <span
-                  className="tile"
-                  style={{ ['--cat' as string]: j.colour }}
-                >
-                  <Icon icon={j.icon} width={16} />
-                </span>
-                <span className="job-name">{j.name}</span>
-                <span className="mono job-count">{j.tools.length}</span>
-              </Link>
-              <ul>
-                {j.tools.slice(0, 4).map((p) => {
-                  const x = all.find((y) => y.path === p);
-                  return (
-                    x && (
-                      <li key={p}>
-                        <Link to={'/' + p}>{x.name}</Link>
-                      </li>
-                    )
-                  );
-                })}
-              </ul>
-            </div>
-          ))}
-        </div>
-        <Link to="/tools" className="press btn home-all">
-          <Icon icon="tabler:tools" width={20} /> Every free tool
-        </Link>
-      </section>
+      <StillMissing />
     </div>
   );
 }

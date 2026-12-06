@@ -67,35 +67,47 @@ export function ReadyNow() {
   );
 }
 
-// Services we will host. Not open yet: "I want this" counts interest, and the sign-up page takes a name.
+// The dark band: what is coming. Apps we are finishing (a link to put a name down) and services we will run
+// (an "I want this" count). None of the services is open yet; the count tells us which to open first.
 export function RunForYou() {
   const { open, votes, mine, vote } = useIdeas();
   const hosted = IDEAS.filter((i) => i.status === 'test');
   return (
-    <section className="home-sec" aria-label="We run it for you">
-      <h2 className="h2">We run it for you</h2>
-      <p className="home-lead">
-        Office software, set up and looked after by us. Each one opens as a free test with limited places. Say which you want.
-      </p>
-      <div className="run-grid">
+    <section className="band-dark" aria-label="New premium apps coming">
+      <div className="band-head">
+        <h2>
+          Be the first! <span>New premium apps coming</span>
+        </h2>
+        <p>The first operators test each one free. Tell us which you want.</p>
+      </div>
+      <div className="soon-grid">
+        {homeApps.first.map((a) => (
+          <a key={a.id} className="soon" href={a.url}>
+            <span className="soon-text">
+              <b>{a.name}</b>
+              <span>{a.line.replace(' Coming first.', '')}</span>
+            </span>
+            <span className="soon-go" aria-hidden="true">
+              <Icon icon="tabler:arrow-up-right" width={18} />
+            </span>
+          </a>
+        ))}
         {hosted.map((i) => {
           const on = mine.includes(i.id);
           return (
-            <div key={i.id} className="run">
-              <span className="tile" style={{ ['--cat' as string]: 'var(--yellow)' }}>
-                <Icon icon={ICON[i.id] ?? 'tabler:server'} width={16} />
-              </span>
-              <div className="run-text">
-                <h3>{i.title}</h3>
-                <p>{i.line}</p>
-                {on && (
-                  <a className="run-next" href={SIGN_UP}>
-                    Counted. Put your name down for a place <Icon icon="tabler:arrow-right" width={16} />
+            <div key={i.id} className="soon">
+              <span className="soon-text">
+                <b>{i.title}</b>
+                {on ? (
+                  <a className="soon-next" href={SIGN_UP}>
+                    Counted. Put your name down <Icon icon="tabler:arrow-right" width={14} />
                   </a>
+                ) : (
+                  <span>{i.line}</span>
                 )}
-              </div>
-              <button className={`tactile run-want${on ? ' on' : ''}`} disabled={!open || on} aria-pressed={on} aria-label={`I want ${i.title}`} onClick={() => vote(i.id)}>
-                <Icon icon={on ? 'tabler:check' : 'tabler:hand-stop'} width={18} />
+              </span>
+              <button className={`soon-want${on ? ' on' : ''}`} disabled={!open || on} aria-pressed={on} aria-label={`I want ${i.title}`} onClick={() => vote(i.id)}>
+                <Icon icon={on ? 'tabler:check' : 'tabler:hand-stop'} width={16} />
                 {votes[i.id] || 0}
               </button>
             </div>
@@ -159,7 +171,7 @@ export function StillMissing() {
 // Right rail, top: the products we sell. The title is the founder's own words.
 export function PremiumApps() {
   return (
-    <section id="apps" className="rail-card press" aria-label="Premium safari apps">
+    <section id="apps" className="rail-card rail-dark press" aria-label="Premium safari apps">
       <div className="rail-head">
         <h2>Premium safari apps</h2>
       </div>
