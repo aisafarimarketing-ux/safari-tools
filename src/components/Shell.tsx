@@ -5,7 +5,8 @@ import { useTranslation } from 'react-i18next';
 import { tools } from '../tools';
 import { validNamespaces } from '../i18n';
 import { catColour } from '../lib/safari';
-import { JOBS, rememberTool } from '../lib/jobs';
+import { rememberTool } from '../lib/jobs';
+import { ACTIONS, ACTION_COLOURS } from '../lib/ideas';
 import mark from 'assets/stl-mark.svg';
 import './shell.css';
 
@@ -97,16 +98,26 @@ function Sidebar({ onSearch, onNavigate }: { onSearch: () => void; onNavigate?: 
         <a href="/#apps">
           <Icon icon="tabler:apps" width={20} /> Our apps
         </a>
-        <div className="mono side-label">At your desk</div>
-        {JOBS.map((j) => (
-          <NavLink key={j.id} to={`/jobs/${j.id}`} className="side-cat">
-            <span className="tile" style={{ ['--cat' as string]: j.colour }}>
-              <Icon icon={j.icon} width={16} />
-            </span>
-            <span className="side-cat-name">{j.name}</span>
-            <span className="side-count">{j.tools.length}</span>
-          </NavLink>
-        ))}
+        <div className="mono side-label">Most useful</div>
+        {ACTIONS.map((a, n) => {
+          const inner = (
+            <>
+              <span className="tile" style={{ ['--cat' as string]: ACTION_COLOURS[n % ACTION_COLOURS.length] }}>
+                <Icon icon={a.icon ?? 'tabler:tool'} width={16} />
+              </span>
+              <span className="side-cat-name">{a.title}</span>
+            </>
+          );
+          return a.to!.startsWith('/') ? (
+            <NavLink key={a.id} to={a.to!} className="side-cat">
+              {inner}
+            </NavLink>
+          ) : (
+            <a key={a.id} href={a.to} target="_blank" rel="noopener noreferrer" className="side-cat">
+              {inner}
+            </a>
+          );
+        })}
         <div className="mono side-label">Everything</div>
         <NavLink to="/tools">
           <Icon icon="tabler:tools" width={20} /> All free tools

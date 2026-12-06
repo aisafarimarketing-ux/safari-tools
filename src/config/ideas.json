@@ -6,126 +6,144 @@
       "kind": "tool",
       "status": "ready",
       "title": "Make my business kit",
-      "to": "/desk/business-kit"
+      "to": "/desk/business-kit",
+      "icon": "tabler:briefcase-2"
     },
     {
       "id": "forms",
       "kind": "tool",
       "status": "ready",
       "title": "Create a form or checklist",
-      "to": "/desk/templates"
+      "to": "/desk/templates",
+      "icon": "tabler:clipboard-check"
     },
     {
       "id": "rates-change",
       "kind": "tool",
       "status": "ready",
       "title": "Raise or lower my rates",
-      "to": "/desk/rates-change"
+      "to": "/desk/rates-change",
+      "icon": "tabler:trending-up"
     },
     {
       "id": "invoice",
       "kind": "tool",
       "status": "ready",
       "title": "Create an invoice or quote",
-      "to": "/desk/invoice"
+      "to": "/desk/invoice",
+      "icon": "tabler:file-invoice"
     },
     {
       "id": "voucher",
       "kind": "tool",
       "status": "ready",
       "title": "Make a guest voucher",
-      "to": "/desk/guest-voucher"
+      "to": "/desk/guest-voucher",
+      "icon": "tabler:ticket"
     },
     {
       "id": "rooming",
       "kind": "tool",
       "status": "ready",
       "title": "Make a rooming list",
-      "to": "/desk/rooming-list"
+      "to": "/desk/rooming-list",
+      "icon": "tabler:bed"
     },
     {
       "id": "poster",
       "kind": "tool",
       "status": "ready",
       "title": "Make a poster or post",
-      "to": "/desk/poster"
+      "to": "/desk/poster",
+      "icon": "tabler:typography"
     },
     {
       "id": "email",
       "kind": "tool",
       "status": "ready",
       "title": "Design an email",
-      "to": "/desk/email-designer"
+      "to": "/desk/email-designer",
+      "icon": "tabler:mail-star"
     },
     {
       "id": "pdf-excel",
       "kind": "tool",
       "status": "ready",
       "title": "Turn a rate sheet PDF into Excel",
-      "to": "/desk/pdf-to-excel"
+      "to": "/desk/pdf-to-excel",
+      "icon": "tabler:table-export"
     },
     {
       "id": "social",
       "kind": "tool",
       "status": "ready",
       "title": "Resize a photo for social",
-      "to": "/desk/social-sizes"
+      "to": "/desk/social-sizes",
+      "icon": "tabler:photo-share"
     },
     {
       "id": "pickup-sign",
       "kind": "tool",
       "status": "ready",
       "title": "Print an airport pickup sign",
-      "to": "/desk/pickup-sign"
+      "to": "/desk/pickup-sign",
+      "icon": "tabler:plane-arrival"
     },
     {
       "id": "room-card",
       "kind": "tool",
       "status": "ready",
       "title": "Print room and tent cards",
-      "to": "/desk/room-card"
+      "to": "/desk/room-card",
+      "icon": "tabler:cards"
     },
     {
       "id": "factsheet-qr",
       "kind": "tool",
       "status": "ready",
       "title": "Put my fact sheet on a QR card",
-      "to": "/desk/factsheet-qr"
+      "to": "/desk/factsheet-qr",
+      "icon": "tabler:qrcode"
     },
     {
       "id": "card-scanner",
       "kind": "tool",
       "status": "ready",
       "title": "Scan a business card",
-      "to": "/desk/card-scanner"
+      "to": "/desk/card-scanner",
+      "icon": "tabler:scan"
     },
     {
       "id": "email-signature",
       "kind": "tool",
       "status": "ready",
       "title": "Make my email signature",
-      "to": "/desk/email-signature"
+      "to": "/desk/email-signature",
+      "icon": "tabler:signature"
     },
     {
       "id": "review-qr",
       "kind": "tool",
       "status": "ready",
       "title": "Ask guests for a review",
-      "to": "/desk/review-qr"
+      "to": "/desk/review-qr",
+      "icon": "tabler:star"
     },
     {
       "id": "flip-book",
       "kind": "tool",
       "status": "ready",
       "title": "Turn a brochure into a flip book",
-      "to": "/desk/flip-book"
+      "to": "/desk/flip-book",
+      "icon": "tabler:book-2"
     },
     {
       "id": "availability",
       "kind": "tool",
       "status": "ready",
       "title": "Keep an availability calendar",
-      "to": "https://safari-availability.aisafarimarketing.workers.dev"
+      "to": "https://safari-availability.aisafarimarketing.workers.dev",
+      "icon": "tabler:calendar"
     },
     {
       "id": "rate-sheet-manager",

@@ -74,3 +74,7 @@
   .top-brand { font-size: 16px; }
   .top-brand img { width: 26px; height: auto; }
 }
+
+/* Action rows in the menu: the words may run to two lines. */
+.side-nav a.side-cat { min-height: 40px; height: auto; padding: 8px 10px; line-height: 1.25; }
+.side-nav a.side-cat .side-cat-name { font-size: 14.5px; }

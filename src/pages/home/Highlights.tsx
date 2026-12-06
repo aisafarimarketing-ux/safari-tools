@@ -40,14 +40,14 @@ const COLOURS = ['var(--yellow)', 'var(--coral)', 'var(--blue)', 'var(--lavender
 export function ReadyNow() {
   const ready = IDEAS.filter((i) => i.status === 'ready' && i.to);
   return (
-    <section className="home-sec" aria-label="Most useful">
+    <section className="home-sec only-narrow" aria-label="Most useful">
       <h2 className="h2">Most useful</h2>
       <div className="act-grid">
         {ready.map((i, n) => {
           const inner = (
             <>
               <span className="tile" style={{ ['--cat' as string]: COLOURS[n % COLOURS.length] }}>
-                <Icon icon={ICON[i.id] ?? 'tabler:tool'} width={20} />
+                <Icon icon={i.icon ?? ICON[i.id] ?? 'tabler:tool'} width={20} />
               </span>
               <span className="act-name">{i.title}</span>
             </>

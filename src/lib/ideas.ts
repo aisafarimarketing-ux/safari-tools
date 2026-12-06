@@ -1,10 +1,13 @@
 import { useCallback, useEffect, useState } from 'react';
 import seed from '../config/ideas.json';
 
-export type Idea = { id: string; kind: string; status: string; title: string; line?: string; to?: string };
+export type Idea = { id: string; kind: string; status: string; title: string; line?: string; to?: string; icon?: string };
 type Board = { open: boolean; votes: Record<string, number>; extra: Idea[] };
 
 export const IDEAS = seed.ideas as Idea[];
+// The jobs operators do most, written as actions: the left menu on a computer, tiles on a phone.
+export const ACTIONS = IDEAS.filter((i) => i.status === 'ready' && i.to);
+export const ACTION_COLOURS = ['var(--yellow)', 'var(--coral)', 'var(--blue)', 'var(--lavender)', 'var(--rose)', 'var(--orange)'];
 const VOTED = 'votedIdeas';
 const voted = (): string[] => {
   try {

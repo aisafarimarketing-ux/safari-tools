@@ -129,3 +129,8 @@
 .premium-text b { font: 800 16px/1.25 var(--f-display); }
 .premium-text span { font-size: 14px; line-height: 1.4; color: var(--ink-2); }
 .premium a:hover b { text-decoration: underline; text-underline-offset: 3px; }
+
+/* On a computer the actions live in the left menu; the tiles show only where that menu is hidden. */
+@media (min-width: 900px) {
+  .home .only-narrow { display: none; }
+}
