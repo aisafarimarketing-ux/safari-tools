@@ -226,7 +226,7 @@ export default function Home() {
 
       <section className="home-ask">
         <h1 className="display home-title">
-          What is on your desk <span className="mark">today?</span>
+          What are we creating <span className="mark">today?</span>
         </h1>
         <Ask all={all} />
         {mine.length > 0 && (
@@ -336,7 +336,7 @@ export default function Home() {
           ))}
         </div>
         <Link to="/tools" className="press btn home-all">
-          <Icon icon="tabler:tools" width={20} /> All {tools.length} free tools
+          <Icon icon="tabler:tools" width={20} /> Every free tool
         </Link>
       </section>
     </div>

@@ -108,3 +108,15 @@
 .run-next { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; font: 700 15px var(--f-body); color: var(--ink); text-underline-offset: 3px; }
 .run-want { min-width: 64px; height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; font: 600 15px var(--f-mono); }
 .run-want.on { background: var(--yellow); opacity: 1; }
+
+/* "Most useful": action tiles, icon above the words */
+.act-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 12px; }
+.act { display: grid; justify-items: center; align-content: center; gap: 10px; min-height: 104px; padding: 14px 10px; text-align: center; }
+.act .tile { width: 36px; height: 36px; }
+.act-name { font: 700 15px/1.25 var(--f-body); }
+
+/* Narrow screens: the action tiles come straight after the ask box, before the Today panel. */
+@media (max-width: 1199px) {
+  .home-ask { order: -2; }
+  .home > section[aria-label='Most useful'] { order: -1; }
+}

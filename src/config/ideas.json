@@ -2,52 +2,129 @@
   "_note": "The home page's 'New and next' list. status: ready = built, open it (to); test = a service we will run, opening as a free test with limited places; next = not built, vote for it. Shared by functions/api/ideas.ts and the home page.",
   "ideas": [
     {
+      "id": "business-kit",
+      "kind": "tool",
+      "status": "ready",
+      "title": "Make my business kit",
+      "to": "/desk/business-kit"
+    },
+    {
+      "id": "forms",
+      "kind": "tool",
+      "status": "ready",
+      "title": "Create a form or checklist",
+      "to": "/desk/templates"
+    },
+    {
+      "id": "rates-change",
+      "kind": "tool",
+      "status": "ready",
+      "title": "Raise or lower my rates",
+      "to": "/desk/rates-change"
+    },
+    {
+      "id": "invoice",
+      "kind": "tool",
+      "status": "ready",
+      "title": "Create an invoice or quote",
+      "to": "/desk/invoice"
+    },
+    {
+      "id": "voucher",
+      "kind": "tool",
+      "status": "ready",
+      "title": "Make a guest voucher",
+      "to": "/desk/guest-voucher"
+    },
+    {
+      "id": "rooming",
+      "kind": "tool",
+      "status": "ready",
+      "title": "Make a rooming list",
+      "to": "/desk/rooming-list"
+    },
+    {
       "id": "poster",
       "kind": "tool",
       "status": "ready",
-      "title": "Post and poster maker, 1,700 fonts",
+      "title": "Make a poster or post",
       "to": "/desk/poster"
     },
     {
-      "id": "packing-list",
+      "id": "email",
       "kind": "tool",
       "status": "ready",
-      "title": "Packing list for guests",
-      "to": "/desk/templates"
+      "title": "Design an email",
+      "to": "/desk/email-designer"
+    },
+    {
+      "id": "pdf-excel",
+      "kind": "tool",
+      "status": "ready",
+      "title": "Turn a rate sheet PDF into Excel",
+      "to": "/desk/pdf-to-excel"
+    },
+    {
+      "id": "social",
+      "kind": "tool",
+      "status": "ready",
+      "title": "Resize a photo for social",
+      "to": "/desk/social-sizes"
+    },
+    {
+      "id": "pickup-sign",
+      "kind": "tool",
+      "status": "ready",
+      "title": "Print an airport pickup sign",
+      "to": "/desk/pickup-sign"
+    },
+    {
+      "id": "room-card",
+      "kind": "tool",
+      "status": "ready",
+      "title": "Print room and tent cards",
+      "to": "/desk/room-card"
+    },
+    {
+      "id": "factsheet-qr",
+      "kind": "tool",
+      "status": "ready",
+      "title": "Put my fact sheet on a QR card",
+      "to": "/desk/factsheet-qr"
+    },
+    {
+      "id": "card-scanner",
+      "kind": "tool",
+      "status": "ready",
+      "title": "Scan a business card",
+      "to": "/desk/card-scanner"
     },
     {
       "id": "email-signature",
       "kind": "tool",
       "status": "ready",
-      "title": "Email signature maker",
+      "title": "Make my email signature",
       "to": "/desk/email-signature"
     },
     {
       "id": "review-qr",
       "kind": "tool",
       "status": "ready",
-      "title": "Review request QR card",
+      "title": "Ask guests for a review",
       "to": "/desk/review-qr"
     },
     {
-      "id": "card-scanner",
+      "id": "flip-book",
       "kind": "tool",
       "status": "ready",
-      "title": "Business card scanner",
-      "to": "/desk/card-scanner"
-    },
-    {
-      "id": "rates-change",
-      "kind": "tool",
-      "status": "ready",
-      "title": "Raise or lower all your rates",
-      "to": "/desk/rates-change"
+      "title": "Turn a brochure into a flip book",
+      "to": "/desk/flip-book"
     },
     {
       "id": "availability",
       "kind": "tool",
       "status": "ready",
-      "title": "Free availability calendar",
+      "title": "Keep an availability calendar",
       "to": "https://safari-availability.aisafarimarketing.workers.dev"
     },
     {

@@ -2,8 +2,9 @@ import { useState } from 'react';
 import { Icon } from '@iconify/react';
 import all from '../../../../config/templates.json';
 import { Field, save } from '../ui';
-import { docx, isHeading } from '../docx';
-import { sheet } from '../pdfdoc';
+import { docx } from '../docx';
+import { textPdf } from '../kit';
+import { company as saved } from '../../../../lib/company';
 
 type Template = (typeof all)[number];
 
@@ -22,7 +23,7 @@ export function asText(t: Template, company: string) {
 
 export default function Templates() {
   const [id, setId] = useState('');
-  const [company, setCompany] = useState('');
+  const [company, setCompany] = useState(() => saved().name);
   const [text, setText] = useState('');
   const [error, setError] = useState('');
   const t = all.find((x) => x.id === id);
@@ -38,28 +39,7 @@ export default function Templates() {
   const pdf = async () => {
     setError('');
     try {
-      const d = await sheet();
-      const lines = text.replace(/\r/g, '').split('\n');
-      const first = lines.findIndex((l) => l.trim());
-      lines.forEach((raw, i) => {
-        const line = raw.trim();
-        if (!line) {
-          d.y -= 8;
-          return;
-        }
-        const title = i === first;
-        const head = !title && isHeading(line);
-        const size = title ? 18 : head ? 12.5 : 10.5;
-        const wrapped = d.wrap(head ? line.charAt(0) + line.slice(1).toLowerCase() : line, d.R - d.L, size, { b: title || head });
-        if (head) d.y -= 10;
-        for (const w of wrapped) {
-          if (d.y < 60) d.newPage();
-          d.text(w, d.L, d.y, { size, b: title || head });
-          d.y -= size + 5;
-        }
-        if (title) d.y -= 8;
-      });
-      save(await d.blob(), file('pdf'));
+      save(await textPdf(text, { ...saved(), name: company.trim() || saved().name }), file('pdf'));
     } catch (e) {
       setError((e as Error).message || 'The PDF could not be made.');
     }
@@ -73,17 +53,24 @@ export default function Templates() {
             <input value={company} onChange={(e) => setCompany(e.target.value)} autoComplete="organization" />
           </Field>
         </div>
-        <ul className="desk-docs">
-          {all.map((x) => (
-            <li key={x.id}>
-              <button onClick={() => open(x)}>
-                <span className="desk-doc-name">{x.title}</span>
-                <span className="desk-doc-line">{x.line}</span>
-                <Icon icon="tabler:arrow-right" width={18} />
-              </button>
-            </li>
-          ))}
-        </ul>
+        {[...new Set(all.map((x) => x.group))].map((g) => (
+          <section key={g} className="desk-doc-group">
+            <h2>{g}</h2>
+            <ul className="desk-docs">
+              {all
+                .filter((x) => x.group === g)
+                .map((x) => (
+                  <li key={x.id}>
+                    <button onClick={() => open(x)}>
+                      <span className="desk-doc-name">{x.title}</span>
+                      <span className="desk-doc-line">{x.line}</span>
+                      <Icon icon="tabler:arrow-right" width={18} />
+                    </button>
+                  </li>
+                ))}
+            </ul>
+          </section>
+        ))}
         <p className="desk-note">Each one is a starting point written from real documents of its kind. Change it to fit how you work.</p>
       </div>
     );

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Icon } from '@iconify/react';
 import QRCode from 'qrcode';
 import { Field, canvasBlob, save } from '../ui';
+import { company as saved } from '../../../../lib/company';
 
 const isLink = (s: string) => /^https?:\/\/[^\s"'<>]+\.[^\s"'<>]+$/i.test(s.trim());
 
@@ -9,7 +10,7 @@ const isLink = (s: string) => /^https?:\/\/[^\s"'<>]+\.[^\s"'<>]+$/i.test(s.trim
 export default function ReviewQr() {
   const canvas = useRef<HTMLCanvasElement>(null);
   const [url, setUrl] = useState('');
-  const [company, setCompany] = useState('');
+  const [company, setCompany] = useState(() => saved().name);
   const [ask, setAsk] = useState('Enjoyed your safari?');
   const [ready, setReady] = useState(false);
   const ok = isLink(url);

@@ -41,7 +41,7 @@ for (const [p, type] of NEW) {
   const body = await r.text();
   const ok = r.status === 200 && (r.headers.get('content-type') || '').includes(type) && !r.headers.get('x-robots-tag');
   say(ok, `${p}  ${r.status} ${r.headers.get('content-type')} ${r.headers.get('x-robots-tag') ? 'NOINDEX' : ''}`);
-  if (p === '/') say(/What is on your desk/.test(body), '/ is the new home');
+  if (p === '/') say(/What are we creating/.test(body), '/ is the new home');
   if (p === '/api/today') say(/"TZS"/.test(body), '/api/today has rates');
 }
 const hit = await fetch(FRONT + '/api/hit', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ kind: 'view', path: '/' }) });

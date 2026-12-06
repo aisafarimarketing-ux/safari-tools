@@ -5,6 +5,19 @@ import { IDEAS, useIdeas } from '../../lib/ideas';
 
 const SIGN_UP = 'https://safaritechlab.com/apps';
 const ICON: Record<string, string> = {
+  'room-card': 'tabler:cards',
+  'factsheet-qr': 'tabler:qrcode',
+  'business-kit': 'tabler:briefcase-2',
+  forms: 'tabler:clipboard-check',
+  invoice: 'tabler:file-invoice',
+  voucher: 'tabler:ticket',
+  rooming: 'tabler:bed',
+  poster: 'tabler:typography',
+  email: 'tabler:mail-star',
+  'pdf-excel': 'tabler:table-export',
+  social: 'tabler:photo-share',
+  'pickup-sign': 'tabler:plane-arrival',
+  'flip-book': 'tabler:book-2',
   'packing-list': 'tabler:clipboard-check',
   'email-signature': 'tabler:signature',
   'review-qr': 'tabler:star',
@@ -22,31 +35,28 @@ const ICON: Record<string, string> = {
 };
 const COLOURS = ['var(--yellow)', 'var(--coral)', 'var(--blue)', 'var(--lavender)', 'var(--rose)', 'var(--orange)'];
 
-// Built and free: the tools operators asked for, one press away.
+// The jobs operators do most, written as actions. All built, all free.
 export function ReadyNow() {
   const ready = IDEAS.filter((i) => i.status === 'ready' && i.to);
   return (
-    <section className="home-sec" aria-label="New and ready">
-      <h2 className="h2">New, free and ready to use</h2>
-      <div className="app-grid">
+    <section className="home-sec" aria-label="Most useful">
+      <h2 className="h2">Most useful</h2>
+      <div className="act-grid">
         {ready.map((i, n) => {
           const inner = (
             <>
               <span className="tile" style={{ ['--cat' as string]: COLOURS[n % COLOURS.length] }}>
-                <Icon icon={ICON[i.id] ?? 'tabler:tool'} width={16} />
+                <Icon icon={ICON[i.id] ?? 'tabler:tool'} width={20} />
               </span>
-              <span className="app-text">
-                <span className="app-name">{i.title}</span>
-              </span>
-              <Icon icon={i.to!.startsWith('/') ? 'tabler:arrow-right' : 'tabler:arrow-up-right'} width={18} className="app-go" />
+              <span className="act-name">{i.title}</span>
             </>
           );
           return i.to!.startsWith('/') ? (
-            <Link key={i.id} to={i.to!} className="tactile app-card">
+            <Link key={i.id} to={i.to!} className="tactile act">
               {inner}
             </Link>
           ) : (
-            <a key={i.id} href={i.to} target="_blank" rel="noopener noreferrer" className="tactile app-card">
+            <a key={i.id} href={i.to} target="_blank" rel="noopener noreferrer" className="tactile act">
               {inner}
             </a>
           );

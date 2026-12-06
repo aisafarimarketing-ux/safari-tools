@@ -120,9 +120,9 @@
     "shortDescription": "Record a voice note and keep the file"
   },
   "templates": {
-    "title": "Forms and checklists",
-    "description": "Eight safari office documents to edit and download as Word, PDF or text: guest waiver, guest information form, booking terms, packing list, safety briefing, vehicle check, pre-arrival checklist and incident report.",
-    "shortDescription": "Waiver, checklists and terms to edit"
+    "title": "Safari forms and checklists",
+    "description": "Twenty safari office documents in your own look: guest registration, waiver, dietary form, manifest, housekeeping and vehicle checklists, booking confirmation, terms and more. Edit the words, then download as a designed PDF, Word or text.",
+    "shortDescription": "Twenty forms and checklists in your look"
   },
   "whiteboard": {
     "title": "Sketch board",
@@ -148,5 +148,30 @@
     "title": "Post and poster maker",
     "description": "Type your words, choose from over 1,700 Google Fonts, drop in photos, drag and resize everything, and download the picture in the right size for each social network.",
     "shortDescription": "Words in any Google Font over your photos"
+  },
+  "businessKit": {
+    "title": "Free Safari Business Kit",
+    "description": "Type your company details once and download a ready business card, contact QR, WhatsApp QR, email signature, letterhead, guest form, packing list and profile picture, all in your look.",
+    "shortDescription": "Your details once, eight ready pieces"
+  },
+  "pickupSign": {
+    "title": "Airport pickup sign",
+    "description": "Make the name sign your driver holds at arrivals. Print it, or show it full screen on a tablet.",
+    "shortDescription": "The name board for airport arrivals"
+  },
+  "depositBalance": {
+    "title": "Deposit and balance",
+    "description": "From the trip price to the deposit, what the guest has paid and what is still to pay.",
+    "shortDescription": "What the guest still has to pay"
+  },
+  "factsheetQr": {
+    "title": "Fact sheet QR card",
+    "description": "One code that opens your fact sheet, rates, menu or brochure on a phone. Print the card for the lounge, the room or a trade fair stand.",
+    "shortDescription": "A QR card that opens your fact sheet"
+  },
+  "roomCard": {
+    "title": "Room and tent cards",
+    "description": "The small cards a camp leaves in a room: towels, morning coffee, after dark, who to call. Pick a look, change the words, print.",
+    "shortDescription": "In-room cards for camps and lodges"
   }
 }

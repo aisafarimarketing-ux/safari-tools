@@ -19,6 +19,7 @@ export const JOBS: Job[] = [
     colour: 'var(--yellow)',
     tools: [
       'desk/quote-margin',
+      'desk/deposit-balance',
       'desk/currency',
       'desk/invoice',
       'desk/pdf-to-excel',
@@ -83,6 +84,7 @@ export const JOBS: Job[] = [
     icon: 'tabler:users',
     colour: 'var(--lavender)',
     tools: [
+      'desk/business-kit',
       'desk/contact-qr',
       'desk/whatsapp-link',
       'desk/card-scanner',
@@ -109,6 +111,7 @@ export const JOBS: Job[] = [
       'desk/poster',
       'desk/email-designer',
       'desk/review-qr',
+      'desk/factsheet-qr',
       'desk/flip-book',
       'video/compress',
       'video/trim',
@@ -127,12 +130,14 @@ export const JOBS: Job[] = [
     icon: 'tabler:plane-arrival',
     colour: 'var(--orange)',
     tools: [
+      'desk/pickup-sign',
       'desk/world-clock',
       'desk/rooming-list',
       'desk/guest-voucher',
       'desk/templates',
       'desk/guest-units',
       'desk/wifi-qr',
+      'desk/room-card',
       'desk/nights-and-ages',
       'desk/currency',
       'time/time-between-dates',
@@ -188,6 +193,11 @@ const SAY: Record<string, string> = {
   'desk/templates': 'guest sign risk release rules list download edit office paper',
   'desk/whiteboard': 'explain show arrows boxes handwriting',
   'desk/poster': 'make advert announcement write on photo choose typeface',
+  'desk/business-kit': 'start new company branding everything at once designer',
+  'desk/pickup-sign': 'meet greet guest name paper tablet transfer',
+  'desk/deposit-balance': 'how much left owe remaining instalment',
+  'desk/factsheet-qr': 'camp information pdf download open phone stand',
+  'desk/room-card': 'notice guests bedroom bathroom welcome stationery',
   'desk/email-designer': 'send news clients agents mailing announcement offer'
 };
 const SKIP = new Set([

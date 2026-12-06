@@ -132,3 +132,18 @@
 .social-thumb b { font: 700 15px var(--f-body); }
 .social-thumb span { font: 500 13px var(--f-mono); color: var(--ink-2); }
 .f input[type='range'] { padding: 0; height: 44px; border: 0; background: transparent; accent-color: var(--ink); }
+
+/* Business kit and pickup sign */
+.kit-styles { display: flex; flex-wrap: wrap; gap: 8px; }
+.kit-style { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 12px; border: var(--bw) solid var(--ink); border-radius: var(--r); background: var(--surface); color: var(--ink); font: 700 15px var(--f-body); cursor: pointer; }
+.kit-style span { width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid var(--ink); }
+.kit-style.on { background: var(--yellow); box-shadow: var(--sh-sm); }
+.kit-card { width: 100%; max-width: 460px; height: auto; border: var(--bw) solid var(--ink); border-radius: var(--r); }
+.kit-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 16px; }
+.kit-list li { display: flex; align-items: center; gap: 8px; }
+.sign-stage { width: 100%; height: auto; max-height: 60vh; object-fit: contain; border: var(--bw) solid var(--ink); border-radius: var(--r-sm); background: var(--surface); }
+
+.f textarea.desk-tall { min-height: 200px; }
+
+.desk-doc-group { display: grid; gap: 10px; }
+.desk-doc-group h2 { font: 800 22px var(--f-display); margin: 0; }

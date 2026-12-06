@@ -3,11 +3,12 @@ import { Icon } from '@iconify/react';
 import { Field, FileDrop, save } from '../ui';
 import { nights } from '../service';
 import { sheet } from '../pdfdoc';
+import { company, contactLines } from '../../../../lib/company';
 
 const today = () => new Date().toISOString().slice(0, 10);
 
 export default function GuestVoucher() {
-  const [v, setV] = useState({ number: '', date: today(), to: '', guests: '', pax: '', arrive: '', depart: '', services: '', ref: '', from: '', notes: '' });
+  const [v, setV] = useState({ number: '', date: today(), to: '', guests: '', pax: '', arrive: '', depart: '', services: '', ref: '', from: [company().name, ...contactLines(company())].filter(Boolean).join('\n'), notes: '' });
   const [logo, setLogo] = useState<File | null>(null);
   const [error, setError] = useState('');
   const set = (k: keyof typeof v) => (e: { target: { value: string } }) => setV({ ...v, [k]: e.target.value });
@@ -18,8 +19,8 @@ export default function GuestVoucher() {
     setError('');
     try {
       const d = await sheet();
-      await d.logo(logo);
-      d.text('SERVICE VOUCHER', d.R, d.y, { b: true, size: 20, right: true });
+      await d.logo(logo ?? (company().logo || null));
+      d.text('SERVICE VOUCHER', d.R, d.y, { head: true, accent: true, size: 20, right: true });
       d.text(`No. ${v.number || '-'}`, d.R, d.y - 20, { right: true });
       d.text(v.date, d.R, d.y - 34, { right: true });
       d.y -= 96;

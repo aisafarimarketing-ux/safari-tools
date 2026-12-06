@@ -3,6 +3,7 @@ import { Icon } from '@iconify/react';
 import { PDFDocument, StandardFonts, rgb } from 'pdf-lib';
 import { Field, FileDrop, num, save } from '../ui';
 import { Line, totals } from '../service';
+import { company, contactLines } from '../../../../lib/company';
 
 const KINDS = [
   'Invoice',
@@ -28,7 +29,7 @@ export default function Invoice() {
   const [number, setNumber] = useState('');
   const [date, setDate] = useState(today);
   const [currency, setCurrency] = useState('USD');
-  const [from, setFrom] = useState('');
+  const [from, setFrom] = useState(() => [company().name, ...contactLines(company())].filter(Boolean).join('\n'));
   const [to, setTo] = useState('');
   const [lines, setLines] = useState<Line[]>([{ text: '', qty: 1, price: 0 }]);
   const [tax, setTax] = useState('0');

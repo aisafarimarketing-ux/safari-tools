@@ -45,3 +45,18 @@ export function changeRates(text: string, percent: number, round: number): RateC
       })
     );
 }
+
+// Trip price -> deposit, what is still missing from it, and the balance. `over` is set when more than the total was paid.
+export function depositSplit(total: number, percent: number, paid: number) {
+  if (!(total > 0) || !(percent >= 0) || percent > 100 || !(paid >= 0)) return null;
+  const cents = (n: number) => Math.round(n * 100) / 100;
+  const deposit = cents((total * percent) / 100);
+  return {
+    deposit,
+    paid: cents(paid),
+    depositDue: cents(Math.max(0, deposit - paid)),
+    balance: cents(Math.max(0, total - paid)),
+    afterDeposit: cents(total - Math.max(deposit, Math.min(paid, total))),
+    over: cents(Math.max(0, paid - total))
+  };
+}

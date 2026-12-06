@@ -109,7 +109,7 @@ function Sidebar({ onSearch, onNavigate }: { onSearch: () => void; onNavigate?: 
         ))}
         <div className="mono side-label">Everything</div>
         <NavLink to="/tools">
-          <Icon icon="tabler:tools" width={20} /> All {tools.length} free tools
+          <Icon icon="tabler:tools" width={20} /> All free tools
         </NavLink>
       </nav>
       <div className="side-foot">

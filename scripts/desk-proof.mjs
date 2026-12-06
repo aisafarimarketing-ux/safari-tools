@@ -13,7 +13,7 @@ const label = (page, text) => page.locator('label.f', { hasText: text }).locator
 
 // Each case: open, act, then `see` must be on screen. `download` = a button whose click must hand over a file.
 const CASES = [
-  { name: 'home', url: '/', see: /What is on your desk/i, full: true },
+  { name: 'home', url: '/', see: /What are we creating/i, full: true },
   { name: 'home-ask-typed', url: '/', act: async (p) => p.locator('.ask-input').fill('make this pdf smaller for email'), see: /Compress PDF/i },
   { name: 'home-ask-file', url: '/', act: async (p) => p.locator('.ask input[type=file]').setInputFiles(fx('sample.jpg')), see: /Compress/i },
   { name: 'job-quote', url: '/jobs/quote', see: /Quote and margin/i, full: true },
@@ -46,6 +46,12 @@ const CASES = [
   { name: 'card-scanner', url: '/desk/card-scanner', act: async (p) => { await p.locator('.desk-drop input[type=file]').setInputFiles(fx('sample-card.png')); await p.getByText('What was read').waitFor({ timeout: 120e3 }); }, see: /amina@samplesafaris\.com/, download: /Save as contact/, outside: true },
   { name: 'home-run-for-you', url: '/', see: /We run it for you[\s\S]*Team inbox for WhatsApp and email/ },
   { name: 'poster', url: '/desk/poster', act: async (p) => { await label(p, 'The words').fill('Sample Safaris: the herds are here'); await label(p, 'Font:').fill('Playfair Display'); await p.getByRole('button', { name: 'Playfair Display', exact: true }).click(); await p.locator('.poster input[type=file]').setInputFiles(fx('sample.jpg')); }, see: /Drag anything to move it/, wait: 4000, download: /Download picture/, min: 20000 },
+  { name: 'business-kit', url: '/desk/business-kit', act: async (p) => { await label(p, 'Company name').fill('Sample Safaris'); await label(p, 'Your name').fill('Amina Mollel'); await label(p, 'Job title').fill('Reservations Manager'); await label(p, 'Phone').fill('+255 712 000 111'); await label(p, 'Email').fill('amina@samplesafaris.com'); await p.getByRole('button', { name: 'Ocean' }).click(); }, see: /Your kit: 8 ready pieces/, wait: 2500, download: /Download my kit/, min: 40000 },
+  { name: 'kit-fills-voucher', url: '/desk/business-kit', act: async (p) => { await label(p, 'Company name').fill('Sample Safaris'); await label(p, 'Email').fill('amina@samplesafaris.com'); await p.waitForTimeout(400); await p.goto(BASE + '/desk/guest-voucher', { waitUntil: 'networkidle' }); const v = await label(p, 'Issued by').inputValue(); if (!/Sample Safaris/.test(v)) throw new Error('voucher was not pre-filled: ' + v); }, see: /Voucher/ },
+  { name: 'pickup-sign', url: '/desk/pickup-sign', act: async (p) => label(p, 'Guest name on the sign').fill('Mueller Family'), see: /The sign/, wait: 2000, download: /Download to print/, min: 20000 },
+  { name: 'deposit-balance', url: '/desk/deposit-balance', act: async (p) => { await label(p, 'Total price').fill('6400'); await label(p, 'Paid so far').fill('1000'); }, see: /5,400\.00[\s\S]*920\.00/ },
+  { name: 'factsheet-qr', url: '/desk/factsheet-qr', act: async (p) => { await label(p, 'Link to the document').fill('https://example.com/sample-camp-fact-sheet.pdf'); await label(p, 'Camp or company name').fill('Sample Camp'); }, see: /Your card/, wait: 2500, download: /Download card/, min: 20000 },
+  { name: 'room-card', url: '/desk/room-card', act: async (p) => { await p.getByRole('button', { name: 'Morning coffee' }).click(); await label(p, 'Camp name').fill('Sample Camp'); await p.getByRole('button', { name: 'Terracotta' }).click(); }, see: /It prints at A6/, wait: 2000, download: /Download to print/, min: 20000 },
   { name: 'invoice', url: '/desk/invoice', act: async (p) => { await p.getByLabel('Line 1 description').fill('6 nights, 2 adults, full board'); await p.getByLabel('Line 1 quantity').fill('2'); await p.getByLabel('Line 1 price').fill('2400'); await label(p, 'Tax %').fill('18'); }, see: /USD 5,664\.00/, download: /Download PDF/ }
 ];
 

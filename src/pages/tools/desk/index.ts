@@ -28,6 +28,11 @@ import { tool as emailSignature } from './email-signature/meta';
 import { tool as reviewQr } from './review-qr/meta';
 import { tool as cardScanner } from './card-scanner/meta';
 import { tool as poster } from './poster/meta';
+import { tool as businessKit } from './business-kit/meta';
+import { tool as pickupSign } from './pickup-sign/meta';
+import { tool as depositBalance } from './deposit-balance/meta';
+import { tool as factsheetQr } from './factsheet-qr/meta';
+import { tool as roomCard } from './room-card/meta';
 
 // Order = the order an operator meets them on the Safari desk page.
 export const deskTools = [
@@ -60,5 +65,10 @@ export const deskTools = [
   emailSignature,
   reviewQr,
   cardScanner,
-  poster
+  poster,
+  businessKit,
+  pickupSign,
+  depositBalance,
+  factsheetQr,
+  roomCard
 ];

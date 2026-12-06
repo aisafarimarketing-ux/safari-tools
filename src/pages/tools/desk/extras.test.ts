@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { UNITS, changeRates, wifiCode } from './extras';
+import { UNITS, changeRates, depositSplit, wifiCode } from './extras';
 
 describe('desk extras', () => {
   it('Wi-Fi code escapes awkward passwords', () => {
@@ -25,5 +25,13 @@ describe('desk extras', () => {
     expect(changeRates('1000', -5, 0)[0][0].out).toBe('950');
     expect(changeRates('High 1250', 10, 10)[0].map((c) => c.out)).toEqual(['High', '1380']);
     expect(changeRates('1000', 0, 5)[0][0].changed).toBe(false);
+  });
+  it('deposit and balance', () => {
+    expect(depositSplit(6400, 30, 0)).toEqual({ deposit: 1920, paid: 0, depositDue: 1920, balance: 6400, afterDeposit: 4480, over: 0 });
+    expect(depositSplit(6400, 30, 1000)).toEqual({ deposit: 1920, paid: 1000, depositDue: 920, balance: 5400, afterDeposit: 4480, over: 0 });
+    expect(depositSplit(6400, 30, 3000)!.afterDeposit).toBe(3400);
+    expect(depositSplit(6400, 30, 7000)!.over).toBe(600);
+    expect(depositSplit(0, 30, 0)).toBeNull();
+    expect(depositSplit(100, 130, 0)).toBeNull();
   });
 });

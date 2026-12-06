@@ -3,13 +3,14 @@ import { Icon } from '@iconify/react';
 import { Field, save } from '../ui';
 import { nights } from '../service';
 import { sheet } from '../pdfdoc';
+import { company as saved } from '../../../../lib/company';
 
 type Room = { type: string; guests: string; pax: number; notes: string };
 const TYPES = ['Double', 'Twin', 'Single', 'Triple', 'Family', 'Guide room'];
 const blank = (): Room => ({ type: 'Double', guests: '', pax: 2, notes: '' });
 
 export default function RoomingList() {
-  const [company, setCompany] = useState('');
+  const [company, setCompany] = useState(() => saved().name);
   const [group, setGroup] = useState('');
   const [camp, setCamp] = useState('');
   const [arrive, setArrive] = useState('');
@@ -33,7 +34,7 @@ export default function RoomingList() {
         d.rule(d.y - 8);
         d.y -= 26;
       };
-      d.text('ROOMING LIST', d.R, d.y, { b: true, size: 20, right: true });
+      d.text('ROOMING LIST', d.R, d.y, { head: true, accent: true, size: 20, right: true });
       d.text(company, d.L, d.y, { b: true, size: 13 });
       d.y -= 40;
       const facts: [string, string][] = [

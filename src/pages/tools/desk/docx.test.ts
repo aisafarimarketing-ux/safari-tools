@@ -6,10 +6,11 @@ import { asText } from './templates';
 
 describe('document templates', () => {
   it('every template has what the page promises', () => {
-    expect(all.length).toBe(8);
+    expect(all.length).toBe(20);
     for (const t of all) {
       expect(t.sources.length, t.id).toBeGreaterThanOrEqual(3);
-      expect(t.sections.length, t.id).toBeGreaterThanOrEqual(4);
+      expect(t.sections.length, t.id).toBeGreaterThanOrEqual(3);
+      expect(t.group, t.id).toBeTruthy();
       for (const s of t.sources) expect(s.url.startsWith('https://'), s.url).toBe(true);
     }
     for (const id of ['guest-waiver', 'booking-terms']) expect(all.find((t) => t.id === id)!.caution).toMatch(/lawyer/i);

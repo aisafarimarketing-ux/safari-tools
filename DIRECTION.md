@@ -23,7 +23,7 @@ Founder decision 2026-12-06: this site becomes safaritechlab.com itself. Staging
 
 ## Where we stand
 - Branch `site/desk-home-2026-12-06` (PR to main): home with ask box, Today rail, vote board, /jobs/:id pages and
-  30 desk tools under /desk/*. 152 tools in the build.
+  37 desk tools under /desk/*. 152 tools in the build.
   - Quote: quote and margin, currency, invoice/quotation/proforma/receipt/purchase order/credit note, rate sheet PDF
     to Excel, raise or lower rates, nights and child ages.
   - Document: PDF page numbers, PDF stamp, zip, unzip. Photo: circle or square, remove location, social sizes.
@@ -35,7 +35,7 @@ Founder decision 2026-12-06: this site becomes safaritechlab.com itself. Staging
   already attached). It serves this site and passes Safari HQ's public paths to Railway unchanged. Proven on its
   test address with `node edge/front.proof.mjs https://safaritechlab-front.aisafarimarketing.workers.dev`.
 - D1 `safari-tools` bound as `DB`. Turnstile not set, `LEAD_FORWARD=off`: the lead form is still a dry run.
-- Proof: `node scripts/desk-proof.mjs <url> <out>` (34 cases x desktop + Pixel 7), `fit_shots.py`,
+- Proof: `node scripts/desk-proof.mjs <url> <out>` (41 cases x desktop + Pixel 7), `fit_shots.py`,
   `node scripts/contrast.mjs`, `npx vitest run`, `node edge/front.check.mjs`. Set CHROME to a headless shell.
 - Deploy staging: `npm run build` then `npx wrangler pages deploy dist --project-name safari-tools --branch main`.
   Deploy the front door: `npx wrangler deploy -c edge/wrangler.toml`.
@@ -45,6 +45,18 @@ Founder decision 2026-12-06: this site becomes safaritechlab.com itself. Staging
   of them is running yet), and the rail's "What is still missing?" (status next + approved requests).
 - Outside requests by design: Google Fonts when a font is picked in the poster maker (founder asked for all
   Google Fonts), cdn.jsdelivr.net for the card scanner's reading engine, unpkg for ffmpeg.
+
+- Positioning (2026-12-06, from the founder's plan): sell "beautiful, ready business tools for safari", not a tool
+  count. Home headline "What are we creating today?", then "Most useful" action tiles.
+- "Your details once": `src/lib/company.ts` keeps the company profile and one of six looks (Serengeti, Luxury,
+  Editorial, Ocean, Terracotta, Modern; no green) in the browser. The Free Safari Business Kit makes eight assets
+  from it, and the voucher, rooming list, invoice, forms, review card, pickup sign and room cards open pre-filled.
+  Every PDF goes through `pdfdoc.ts` (band, tint, heading font from the look); forms use `kit.ts textPdf`
+  (title panel, write-in boxes, tick boxes).
+- Forms library: 20 templates in three groups (`src/config/templates.json`). Eight of the twelve added later had no
+  safari-specific source; each says so in its note on the page.
+- NOT done, founder decision needed: Safari Studio's own text editor across the site. Studio is a private repo and
+  this repo is public, so copying the editor here would publish Studio code.
 
 ## Next steps
 1. THE SWITCH (one click, founder, Cloudflare dashboard, zone safaritechlab.com):

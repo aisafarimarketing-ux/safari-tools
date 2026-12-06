@@ -109,7 +109,7 @@ const homeTitle = 'Safari Tech Lab - free tools and apps for safari operators';
 const homeDesc = `Safari Tech Lab apps for operators, camps and agents, plus ${tools.length} free tools for PDFs, photos, video and data. No sign-up. Files never leave your browser.`;
 fs.writeFileSync(path.join(dist, 'index.html'), page({
   url: '/', title: homeTitle, description: homeDesc,
-  body: `<main><h1>What is on your desk today?</h1><p>${esc(homeDesc)}</p><h2>Free tools, by the job</h2><ul>${jobs.map((j) => `<li><a href="/jobs/${j.id}">${esc(j.name)}</a> - ${esc(j.line)}</li>`).join('')}</ul><p><a href="/tools">All free tools</a></p><h2>Our apps</h2><ul>${Object.values(apps.apps).map((a) => `<li><a href="${a.url}">${esc(a.name)}</a> - ${esc(a.line)}</li>`).join('')}</ul></main>`
+  body: `<main><h1>What are we creating today?</h1><p>${esc(homeDesc)}</p><h2>Free tools, by the job</h2><ul>${jobs.map((j) => `<li><a href="/jobs/${j.id}">${esc(j.name)}</a> - ${esc(j.line)}</li>`).join('')}</ul><p><a href="/tools">All free tools</a></p><h2>Our apps</h2><ul>${Object.values(apps.apps).map((a) => `<li><a href="${a.url}">${esc(a.name)}</a> - ${esc(a.line)}</li>`).join('')}</ul></main>`
 }));
 
 write('tools.html', page({
