@@ -93,17 +93,17 @@ function Sidebar({ onSearch, onNavigate }: { onSearch: () => void; onNavigate?: 
       </button>
       <nav className="side-nav" onClick={onNavigate}>
         <NavLink to="/" end>
-          <Icon icon="tabler:home" width={20} /> Home
+          <Icon icon="tabler:home" width={24} /> Home
         </NavLink>
         <a href="/#apps">
-          <Icon icon="tabler:apps" width={20} /> Our apps
+          <Icon icon="tabler:apps" width={24} /> Our apps
         </a>
         <div className="col-label">Free</div>
         {ACTIONS.map((a, n) => {
           const inner = (
             <>
               <span className="tile" style={{ ['--cat' as string]: ACTION_COLOURS[n % ACTION_COLOURS.length] }}>
-                <Icon icon={a.icon ?? 'tabler:tool'} width={16} />
+                <Icon icon={a.icon ?? 'tabler:tool'} width={20} />
               </span>
               <span className="side-cat-name">{a.title}</span>
             </>
@@ -120,12 +120,12 @@ function Sidebar({ onSearch, onNavigate }: { onSearch: () => void; onNavigate?: 
         })}
         <div className="mono side-label">Everything</div>
         <NavLink to="/tools">
-          <Icon icon="tabler:tools" width={20} /> All free tools
+          <Icon icon="tabler:tools" width={24} /> All free tools
         </NavLink>
       </nav>
       <div className="side-foot">
         <a href="https://safaritechlab.com/privacy">
-          <Icon icon="tabler:shield-lock" width={18} /> Privacy
+          <Icon icon="tabler:shield-lock" width={22} /> Privacy
         </a>
       </div>
     </aside>

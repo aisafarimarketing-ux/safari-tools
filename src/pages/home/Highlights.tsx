@@ -76,7 +76,7 @@ export function RunForYou() {
     <section className="band-dark" aria-label="New premium apps coming">
       <div className="band-head">
         <h2>
-          Be the first! <span>New premium apps coming</span>
+          <span className="mark">Be the first!</span> New premium apps coming
         </h2>
         <p>The first operators test each one free. Tell us which you want.</p>
       </div>
@@ -171,7 +171,7 @@ export function StillMissing() {
 // Right rail, top: the products we sell. The title is the founder's own words.
 export function PremiumApps() {
   return (
-    <section id="apps" className="rail-card rail-dark press" aria-label="Premium safari apps">
+    <section id="apps" className="rail-card press" aria-label="Premium safari apps">
       <div className="rail-head">
         <h2>Premium safari apps</h2>
       </div>

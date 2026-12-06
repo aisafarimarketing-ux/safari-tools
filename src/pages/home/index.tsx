@@ -119,7 +119,7 @@ function Ask({ all }: { all: Item[] }) {
           className="ask-input"
           value={q}
           aria-label="Type what you need to do"
-          placeholder="Type a job, like: make this PDF smaller"
+          placeholder="Type a job: shrink this PDF"
           onChange={(e) => setQ(e.target.value)}
           onKeyDown={(e) => e.key === 'Enter' && hits[0] && open(hits[0].path)}
         />

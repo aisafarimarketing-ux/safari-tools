@@ -79,7 +79,24 @@
 .side-nav a.side-cat { min-height: 40px; height: auto; padding: 8px 10px; line-height: 1.25; }
 .side-nav a.side-cat .side-cat-name { font-size: 14.5px; }
 
-/* Footer: the page's dark band. */
-.foot { background: var(--ink); color: var(--on-dark-soft); border-top: 0; }
-.foot strong { color: var(--surface); }
-.foot a { color: var(--yellow); text-underline-offset: 3px; }
+
+.foot a { color: var(--ink); text-underline-offset: 3px; }
+
+/* ---- 2026-12-06 bigger menu: wider column, larger words and icons (founder: "too small") ---- */
+.side-wrap { width: 304px; }
+.brand { font-size: 21px; }
+.side > .brand { height: 60px; }
+.top { height: 60px; }
+.side-search { height: 50px; font-size: 17px; }
+.side-nav { gap: 3px; }
+.side-nav a { min-height: 46px; font-size: 17.5px; gap: 12px; }
+.side-nav a.side-cat { min-height: 46px; padding: 7px 10px; }
+.side-nav a.side-cat .side-cat-name { font-size: 17px; }
+.side .tile { width: 32px; height: 32px; }
+.side-label { font-size: 14px; }
+.side-foot a { height: 44px; font-size: 17px; }
+/* The home page uses the whole screen; tool pages keep a readable width. */
+.content:has(> .home) { max-width: none; }
+@media (min-width: 1700px) {
+  .content { max-width: 1560px; }
+}
