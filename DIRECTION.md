@@ -5,7 +5,7 @@ Last updated: 2026-12-06
 ## What this is
 The public front of safaritechlab.com: one box to type, speak or add a file, our apps, and free tools sorted by
 what an operator is doing at the desk. It is a fork of iib0011/omni-tools (MIT) plus our own "Safari desk" tools.
-Founder decision 2026-12-06: this site becomes safaritechlab.com itself. Staging: https://safari-tools.pages.dev.
+LIVE on https://safaritechlab.com since 2026-12-06 (through the front-door Worker). Staging: https://safari-tools.pages.dev.
 
 ## Ground rules
 - Files never leave the browser. Server code is only `functions/api/*`: page and use counter (no cookies, no IPs),
@@ -59,11 +59,10 @@ Founder decision 2026-12-06: this site becomes safaritechlab.com itself. Staging
   this repo is public, so copying the editor here would publish Studio code.
 
 ## Next steps
-1. THE SWITCH (one click, founder, Cloudflare dashboard, zone safaritechlab.com):
-   a. SSL/TLS > Overview must say Full or Full (strict). If it says Flexible or Off, stop and tell Claude.
-   b. DNS > Records > the `safaritechlab.com` (@) record > Edit > Proxy status ON (orange cloud) > Save.
-   Then run `node edge/front.proof.mjs https://safaritechlab.com`. Roll back = switch the cloud back to grey.
-   After the switch update safari-hq `src/lib/incidents.ts:21` (it monitors the apex) and merge PR #12 for /apps.
+1. DONE 2026-12-06: the apex DNS record is proxied (SSL/TLS mode Full) and the Worker route serves this site on
+   safaritechlab.com. Roll back = Cloudflare > DNS > the `safaritechlab.com` record > Proxy status off (grey cloud).
+   A staging deploy IS a production deploy now: the Worker reads from safari-tools.pages.dev. Prove before deploying.
+   Still to tidy in safari-hq: `src/lib/incidents.ts:21` monitors the apex; PR #12 now only matters for /apps.
 2. Voice to text (Whisper) and translation in the browser: both need a 40 to 150 MB model download per visitor
    (transformers.js, Apache-2.0; Whisper MIT). Build and prove on a fast line, or run them as a hosted service.
 3. Park fee calculator: only from the authority's own tariff (see memory safari-authority-tariff-capture), never

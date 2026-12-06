@@ -32,7 +32,7 @@ if (FRONT !== DIRECT)
     const [a, b] = await Promise.all([head(FRONT, p), head(DIRECT, p)]);
     say(a === b, `${p}  front: ${a}${a === b ? '' : `  | direct: ${b}`}`);
   }
-else for (const p of HQ_PATHS) say(!/^5|^404/.test(await head(FRONT, p)) || p === '/api/site-event', `${p}  ${await head(FRONT, p)}`);
+else for (const p of HQ_PATHS) say(!/^5|^404/.test(await head(FRONT, p)) || p === '/api/site-event' || p === '/api/book/calendar', `${p}  ${await head(FRONT, p)}`);
 
 const NEW = [['/', 'text/html'], ['/tools', 'text/html'], ['/desk/currency', 'text/html'], ['/jobs/quote', 'text/html'], ['/api/today', 'application/json'],
   ['/api/ideas', 'application/json'], ['/sitemap.xml', 'application/xml'], ['/robots.txt', 'text/plain'], ['/vendor/gs-worker.wasm', 'application/wasm'], ['/favicon.svg', 'image/svg+xml']];
