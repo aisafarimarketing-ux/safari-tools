@@ -39,7 +39,7 @@
     "STL-08": {
       "name": "Safari Memories",
       "line": "The trip, kept as a journal and a printed book.",
-      "url": "https://safarimemories.com",
+      "url": "https://safari-memories.aisafarimarketing.workers.dev",
       "icon": "tabler:book",
       "colour": "var(--rose)"
     },
