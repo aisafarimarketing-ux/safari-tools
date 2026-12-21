@@ -50,3 +50,4 @@ test-fixtures/
 public/vendor/gs-worker.wasm
 .wrangler/
 dist/
+public/vendor/excalidraw/

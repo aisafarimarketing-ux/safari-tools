@@ -24,7 +24,7 @@ export default function ToolsDirectory() {
 
   return (
     <div className="dir">
-      <Helmet title={`${title} | Safari Tools`} />
+      <Helmet title={`${title} | Safari Tech Lab`} />
       <div className="dir-head anim-rise">
         <span className="mono">
           {categoryName ? (

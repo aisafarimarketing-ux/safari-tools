@@ -2,16 +2,13 @@ import { ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { Icon } from '@iconify/react';
 import { useTranslation } from 'react-i18next';
-import { getToolsByCategory, tools } from '../tools';
+import { tools } from '../tools';
 import { validNamespaces } from '../i18n';
 import { catColour } from '../lib/safari';
+import { rememberTool } from '../lib/jobs';
+import { ACTIONS, ACTION_COLOURS } from '../lib/ideas';
 import mark from 'assets/stl-mark.svg';
 import './shell.css';
-
-function useCategories() {
-  const { t } = useTranslation(validNamespaces);
-  return useMemo(() => getToolsByCategory([], t), [t]);
-}
 
 function SearchPalette({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { t } = useTranslation(validNamespaces);
@@ -82,12 +79,11 @@ function SearchPalette({ open, onClose }: { open: boolean; onClose: () => void }
 }
 
 function Sidebar({ onSearch, onNavigate }: { onSearch: () => void; onNavigate?: () => void }) {
-  const cats = useCategories();
   return (
     <aside className="side">
       <Link to="/" className="brand" onClick={onNavigate}>
         <img src={mark} alt="" width={34} height={26} />
-        <span>Safari Tools</span>
+        <span>Safari Tech Lab</span>
       </Link>
       <button className="side-search tactile" onClick={onSearch}>
         <Icon icon="tabler:search" width={18} />
@@ -97,32 +93,39 @@ function Sidebar({ onSearch, onNavigate }: { onSearch: () => void; onNavigate?: 
       </button>
       <nav className="side-nav" onClick={onNavigate}>
         <NavLink to="/" end>
-          <Icon icon="tabler:home" width={20} /> Home
-        </NavLink>
-        <NavLink to="/tools">
-          <Icon icon="tabler:tools" width={20} /> Free tools
+          <Icon icon="tabler:home" width={24} /> Home
         </NavLink>
         <a href="/#apps">
-          <Icon icon="tabler:apps" width={20} /> Our apps
+          <Icon icon="tabler:apps" width={24} /> Our apps
         </a>
-        <div className="mono side-label">Tools</div>
-        {cats.map((c) => (
-          <NavLink key={c.type} to={`/categories/${c.type}`} className="side-cat">
-            <span className="tile" style={{ ['--cat' as string]: catColour(c.type) }}>
-              <Icon icon={c.icon} width={16} />
-            </span>
-            <span className="side-cat-name">{c.rawTitle.replace(/ tools$/i, '')}</span>
-            <span className="side-count">{c.tools.length}</span>
-            <Icon icon="tabler:chevron-right" width={16} />
-          </NavLink>
-        ))}
+        <div className="col-label">Free</div>
+        {ACTIONS.map((a, n) => {
+          const inner = (
+            <>
+              <span className="tile" style={{ ['--cat' as string]: ACTION_COLOURS[n % ACTION_COLOURS.length] }}>
+                <Icon icon={a.icon ?? 'tabler:tool'} width={20} />
+              </span>
+              <span className="side-cat-name">{a.title}</span>
+            </>
+          );
+          return a.to!.startsWith('/') ? (
+            <NavLink key={a.id} to={a.to!} className="side-cat">
+              {inner}
+            </NavLink>
+          ) : (
+            <a key={a.id} href={a.to} target="_blank" rel="noopener noreferrer" className="side-cat">
+              {inner}
+            </a>
+          );
+        })}
+        <div className="mono side-label">Everything</div>
+        <NavLink to="/tools">
+          <Icon icon="tabler:tools" width={24} /> All free tools
+        </NavLink>
       </nav>
       <div className="side-foot">
         <a href="https://safaritechlab.com/privacy">
-          <Icon icon="tabler:shield-lock" width={18} /> Privacy
-        </a>
-        <a href="/licenses">
-          <Icon icon="tabler:license" width={18} /> Open source
+          <Icon icon="tabler:shield-lock" width={22} /> Privacy
         </a>
       </div>
     </aside>
@@ -143,8 +146,13 @@ export default function Shell({ children }: { children: ReactNode }) {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, []);
-  useEffect(() => setDrawer(false), [pathname]);
-  const where = pathname === '/' ? 'Home' : pathname.startsWith('/tools') ? 'Free tools' : pathname.startsWith('/categories') ? 'Category' : 'Tool';
+  useEffect(() => {
+    setDrawer(false);
+    const path = pathname.slice(1);
+    if (tools.some((x) => x.path === path)) rememberTool(path);
+  }, [pathname]);
+  const where =
+    pathname === '/' ? 'Home' : pathname.startsWith('/tools') ? 'Free tools' : pathname.startsWith('/jobs') ? 'At your desk' : pathname.startsWith('/categories') ? 'Category' : 'Tool';
 
   return (
     <div className="shell">
@@ -165,7 +173,7 @@ export default function Shell({ children }: { children: ReactNode }) {
           </button>
           <Link to="/" className="brand top-brand">
             <img src={mark} alt="" width={30} height={23} />
-            <span>Safari Tools</span>
+            <span>Safari Tech Lab</span>
           </Link>
           <span className="mono top-where">{where}</span>
           <span className="top-keys">
@@ -184,10 +192,12 @@ export default function Shell({ children }: { children: ReactNode }) {
         <main className="content">{children}</main>
         <footer className="foot">
           <div>
-            <strong>Safari Tools by Safari Tech Lab.</strong> Every file is processed in your browser. Nothing is uploaded. We
-            count page views and tool uses, never files or people.
+            <strong>Safari Tech Lab.</strong> Every file is processed in your browser. Nothing is uploaded. We count page views
+            and tool uses, never files or people.
           </div>
-          <div className="foot-small">Built on OmniTools by Ibrahima Gaye Coulibaly and contributors (MIT licence).</div>
+          <div className="foot-small">
+            Built on OmniTools by Ibrahima Gaye Coulibaly and contributors (MIT licence). <a href="/licenses">Licences</a>
+          </div>
         </footer>
       </div>
       <nav className="tabs" aria-label="Main">

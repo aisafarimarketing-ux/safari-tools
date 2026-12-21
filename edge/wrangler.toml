@@ -1,0 +1,10 @@
+# The front door for safaritechlab.com. Deploy: `npx wrangler deploy -c edge/wrangler.toml`
+# The route only takes effect while the apex DNS record is proxied (orange cloud) in Cloudflare.
+name = "safaritechlab-front"
+main = "front.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+[[routes]]
+pattern = "safaritechlab.com/*"
+zone_name = "safaritechlab.com"

@@ -20,3 +20,10 @@ for (const f of FILES) {
   fs.writeFileSync(f.out, buf);
   console.log(`vendor: ${f.out} ${(buf.length / 1048576).toFixed(1)} MiB`);
 }
+
+// Excalidraw (MIT) loads its hand-drawn fonts at run time. Serve them ourselves so the sketch board never calls a CDN.
+const exFonts = 'node_modules/@excalidraw/excalidraw/dist/prod/fonts';
+if (fs.existsSync(exFonts) && !fs.existsSync('public/vendor/excalidraw/fonts')) {
+  fs.cpSync(exFonts, 'public/vendor/excalidraw/fonts', { recursive: true });
+  console.log('vendor: excalidraw fonts copied');
+}

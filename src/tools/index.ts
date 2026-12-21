@@ -14,10 +14,12 @@ import { IconifyIcon } from '@iconify/react';
 import { pdfTools } from '../pages/tools/pdf';
 import { xmlTools } from '../pages/tools/xml';
 import { convertersTools } from '../pages/tools/converters';
+import { deskTools } from '../pages/tools/desk';
 import { TFunction } from 'i18next';
 import { FullI18nKey, I18nNamespaces } from '../i18n';
 
 const toolCategoriesOrder: ToolCategory[] = [
+  'desk',
   'image-generic',
   'pdf',
   'string',
@@ -34,6 +36,7 @@ const toolCategoriesOrder: ToolCategory[] = [
   'converters'
 ];
 export const tools: DefinedTool[] = [
+  ...deskTools,
   ...imageTools,
   ...stringTools,
   ...jsonTools,
@@ -53,6 +56,12 @@ const categoriesConfig: {
   value: FullI18nKey;
   icon: IconifyIcon | string;
 }[] = [
+  {
+    type: 'desk',
+    icon: 'tabler:briefcase',
+    value: 'translation:categories.desk.description',
+    title: 'translation:categories.desk.title'
+  },
   {
     type: 'string',
     icon: 'solar:text-bold-duotone',

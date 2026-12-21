@@ -3,6 +3,7 @@ import { lazy } from 'react';
 
 const Home = lazy(() => import('../pages/home'));
 const ToolsByCategory = lazy(() => import('../pages/tools-by-category'));
+const JobPage = lazy(() => import('../pages/job'));
 
 const routes: RouteObject[] = [
   {
@@ -16,6 +17,10 @@ const routes: RouteObject[] = [
   {
     path: '/categories/:categoryName',
     element: <ToolsByCategory />
+  },
+  {
+    path: '/jobs/:jobId',
+    element: <JobPage />
   },
   {
     path: '*',
