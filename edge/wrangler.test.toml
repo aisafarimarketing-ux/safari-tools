@@ -1,0 +1,10 @@
+# Rehearsal of the front door on a test address, no route. `npx wrangler deploy -c edge/wrangler.test.toml`
+name = "safaritechlab-front-test"
+main = "front.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+[[services]]
+binding = "SITE"
+service = "safaritechlab-site"
+

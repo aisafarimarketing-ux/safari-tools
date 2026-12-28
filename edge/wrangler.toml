@@ -5,6 +5,10 @@ main = "front.js"
 compatibility_date = "2026-11-01"
 workers_dev = true
 
+[[services]]
+binding = "SITE"
+service = "safaritechlab-site"
+
 [[routes]]
 pattern = "safaritechlab.com/*"
 zone_name = "safaritechlab.com"

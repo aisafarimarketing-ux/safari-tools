@@ -3,21 +3,41 @@
 // site still owns (sign-up, enquiry, booking, claim links, /apps, /privacy and their assets) goes on to Railway
 // exactly as before. hq.safaritechlab.com is not on this route and is untouched.
 // Roll back: remove the route (or grey-cloud the apex DNS record) and the old site answers again.
+// 2026-12-28: the public site (home, products, research, film, enquiry, privacy) is its own Worker,
+// built from the private repo safaritechlab-site. The free tools stay where they were, at the same addresses.
+// Roll back in one command: npx wrangler rollback bb455478-8ca9-46d9-98f3-a24e9827d91f --name safaritechlab-front
+const SITE = 'https://safaritechlab-site.aisafarimarketing.workers.dev'; // reached through the SITE service binding
 const PAGES = 'https://safari-tools.pages.dev';
 const APEX = 'https://safaritechlab.com';
 
 // Source: safari-hq src/proxy.ts (PUBLIC_PREFIXES, publicApiAllowed) and its public/ folder, read 2026-12-06.
-const HQ_PAGES = ['/products', '/about', '/solutions', '/enquiry', '/privacy', '/claim', '/book', '/apps', '/site'];
+const HQ_PAGES = ['/claim', '/book'];
+const SITE_EXACT = new Set(['/', '/about', '/solutions', '/research', '/film', '/enquiry', '/privacy', '/products', '/sitemap.xml', '/sitemap-site.xml',
+  '/robots.txt', '/llms.txt', '/favicon.ico', '/256f33d56f3e691d48af40ba3f44a3b7.txt']);
+// The old looks, retired: every old address leads to the page that replaced it.
+const MOVED = { '/site': '/', '/home': '/', '/apps': '/products', '/contact': '/enquiry', '/sign-up': '/enquiry', '/booking': '/enquiry', '/desk': '/tools', '/index.html': '/' };
 const HQ_PREFIXES = ['/_next/', '/apps-photos/', '/media/', '/papers/', '/hq/', '/.well-known/', '/api/claim/', '/api/book/', '/vendor/gsap'];
 const HQ_EXACT = new Set([
   '/api/apps-signup', '/api/enquiry', '/api/book', '/api/site-health', '/api/health', '/api/site-event',
-  '/sw.js', '/offline.html', '/og.png', '/brand-tokens.css', '/favicon.ico', '/favicon-16.png', '/favicon-32.png',
+  '/sw.js', '/offline.html', '/og.png', '/brand-tokens.css', '/favicon-16.png', '/favicon-32.png',
   '/icon-192.png', '/icon-512.png', '/icon-maskable-512.png', '/icon.svg', '/apple-icon.png', '/opengraph-image.png',
   '/card-header.svg', '/lockup.svg', '/lockup-on-light.svg', '/lockup-plaque.svg', '/lockup-plaque-company.svg',
   '/lockup-plaque-on-light.svg', '/mark.svg', '/mark-company.svg', '/mark-mono.svg', '/mark-on-light.svg', '/seal.svg'
 ]);
 
 export const toHq = (p) => HQ_EXACT.has(p) || HQ_PREFIXES.some((x) => p.startsWith(x)) || HQ_PAGES.some((x) => p === x || p.startsWith(x + '/'));
+
+export const toSite = (p) => SITE_EXACT.has(p) || p.startsWith('/stl/') || p.startsWith('/products/');
+export const moved = (p) => {
+  const q = p.length > 1 ? p.replace(/\/+$/, '') : p;
+  if (MOVED[q]) return MOVED[q];
+  if (q.startsWith('/site/')) return moved(q.slice(5)) || q.slice(5); // /site/about -> /about
+  return q !== p && toSite(q) ? q : null;
+};
+
+// The tools are one app: its "Home" links would open the old home inside the page, so they load the real one instead.
+const HOME_LINKS = `<script>addEventListener('click',(e)=>{const a=e.target.closest&&e.target.closest('a[href="/"]');if(a&&!e.metaKey&&!e.ctrlKey){e.preventDefault();e.stopImmediatePropagation();location.assign('/')}},true)</script>`;
+const OLD_HOME = '<link rel="canonical" href="https://safaritechlab.com/" />';
 
 // On the real route, a fetch to our own zone goes straight to the origin (Railway). On a test address
 // (workers.dev) the same request is sent to the public site by name, so the router can be proven before the switch.
@@ -27,9 +47,25 @@ function hq(request, url) {
 }
 
 export default {
-  async fetch(request) {
+  async fetch(request, env) {
     const url = new URL(request.url);
+    const to = request.method === 'GET' || request.method === 'HEAD' ? moved(url.pathname) : null;
+    if (to) return Response.redirect(url.origin + to + url.search, 301);
+    if (toSite(url.pathname)) {
+      const r = await env.SITE.fetch(new Request(SITE + url.pathname + url.search, request), { redirect: 'manual' }).catch(() => null);
+      if (r && r.status < 500) {
+        const o = new Response(r.body, r);
+        o.headers.delete('x-robots-tag');
+        const l = o.headers.get('location');
+        if (l) o.headers.set('location', l.replace(SITE, url.origin));
+        return o;
+      }
+    }
     if (toHq(url.pathname)) return hq(request, url);
+    if (url.pathname === '/sitemap-tools.xml') {
+      const x = await (await fetch(PAGES + '/sitemap.xml')).text();
+      return new Response(x.replace(/\s*<url><loc>https:\/\/safaritechlab\.com\/<\/loc>.*?<\/url>/, ''), { headers: { 'content-type': 'application/xml; charset=utf-8' } });
+    }
 
     let res;
     try {
@@ -52,6 +88,16 @@ export default {
     out.headers.delete('x-robots-tag'); // the staging address is "noindex"; the real domain is not
     const loc = out.headers.get('location');
     if (loc && loc.startsWith(PAGES)) out.headers.set('location', url.origin + loc.slice(PAGES.length));
+    if (request.method === 'GET' && out.status === 200 && (out.headers.get('content-type') || '').includes('text/html')) {
+      const page = await out.text();
+      if (page.includes(OLD_HOME)) { // an address nobody has: say so, instead of showing the old home as if it existed
+        const none = await env.SITE.fetch(new Request(SITE + '/404')).catch(() => null);
+        return new Response(none ? await none.text() : 'Not found', { status: 404, headers: { 'content-type': 'text/html; charset=utf-8' } });
+      }
+      out.headers.delete('content-length');
+      out.headers.delete('etag');
+      return new Response(page.replace('</head>', HOME_LINKS + '</head>').replace('<a href="/">All free tools</a>', '<a href="/tools">All free tools</a>'), out);
+    }
     return out;
   }
 };
