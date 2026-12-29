@@ -66,7 +66,7 @@ export function Paper({ design, accent, every, children, onChange, foot = 64, cr
   });
   return (
     <Editing.Provider value={onChange ?? null}>
-      <div ref={root} className={`pp pp-${design}`} data-seen={seen} data-pages={pages} style={{ ['--a' as string]: accent, height: pages * H }} onLoadCapture={() => setSeen((n) => n + 1)}>
+      <div ref={root} data-document className={`pp pp-${design}`} data-seen={seen} data-pages={pages} style={{ ['--a' as string]: accent, height: pages * H }} onLoadCapture={() => setSeen((n) => n + 1)}>
         {Array.from({ length: pages }, (_, i) => (
           <div key={i} className="pp-every" style={{ top: i * H }}>
             {every}

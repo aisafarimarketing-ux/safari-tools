@@ -165,7 +165,7 @@ export function PayPaper({ d, pro, onChange }: { d: PayDoc; pro: boolean; onChan
   const block = (name: string, rows: Row[], on: boolean) =>
     (typing || on) && (
       <div className="p-block" data-keep>
-        <h2>{name}</h2>
+        <div className="p-name">{name}</div>
         {rows.map(
           ([k, label]) =>
             (typing || d[k].trim()) && (

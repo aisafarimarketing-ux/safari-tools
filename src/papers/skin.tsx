@@ -46,7 +46,7 @@ export function Skin({ d, onChange, title, words, word, facts = [], from, to, ma
   const design = designOf(d.design);
   const n = words.length;
   const size = { ['--t' as string]: n <= 9 ? 1 : n <= 14 ? 0.8 : n <= 22 ? 0.62 : n <= 40 ? 0.5 : 0.4 } as CSSProperties;
-  const h1 = <h1 style={size}>{title}</h1>;
+  const h1 = <div className="i-h1" style={size}>{title}</div>;
   const logo = d.logo ? <img className="i-logo" src={d.logo} alt="" /> : null;
   const some = facts.filter(([, v]) => v);
   const list = some.length > 0 && (
