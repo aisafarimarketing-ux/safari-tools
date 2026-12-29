@@ -5,6 +5,8 @@ import { Icon } from '@iconify/react';
 import { USEFUL } from '../../lib/folder';
 import { company } from '../../lib/company';
 import { IDEAS, useIdeas } from '../../lib/ideas';
+import { fill } from '../../lib/fill';
+import grounds from '../../config/tiles.json';
 import { myAddress } from '../../papers/Editor';
 import { Fit } from '../../papers/Paper';
 import { DESIGNS, Design } from '../../papers/skin';
@@ -49,7 +51,7 @@ function everything(): Item[] {
     return { id: `form-${f.id}`, tab: 'templates', name: f.title, what: d.name, to: `/desk/templates?form=${f.id}&design=${d.id}`, tier: d.tier, words: `${f.title} ${f.line} ${f.group} form`, picture: <Fit onePage><FormPaper d={{ ...sampleForm(), ...wear(d), form: f.id }} company={c.name} /></Fit> };
   });
   const paperTools = new Set([...PAPERS.map((p) => p.tab), 'templates']);
-  const others = USEFUL.filter((t) => !paperTools.has(slug(t.path))).map((t) => ({ id: t.path, tab: placeOf(t.path, t.group), name: t.name, what: t.get, to: '/' + t.path, words: `${t.name} ${t.line} ${t.get} ${(t.tabs ?? []).join(' ')}`, picture: <img src={`/tiles/${slug(t.path)}.jpg`} alt="" loading="lazy" /> }));
+  const others = USEFUL.filter((t) => !paperTools.has(slug(t.path))).map((t) => ({ id: t.path, tab: placeOf(t.path, t.group), name: t.name, what: t.get, to: '/' + t.path, words: `${t.name} ${t.line} ${t.get} ${(t.tabs ?? []).join(' ')}`, picture: <img src={`/tiles/${slug(t.path)}.jpg`} alt="" loading="lazy" style={{ background: (grounds as Record<string, string>)[slug(t.path)] }} /> }));
   return [...papers, ...forms, ...Object.values(PLACES).flatMap((l) => l.flatMap((id) => others.filter((o) => o.id === id))), ...others.filter((o) => !PLACES[o.tab])];
 }
 // "All" deals one from each tab in turn, so every page is a mix.
@@ -60,30 +62,19 @@ function dealt(items: Item[]) {
   return out;
 }
 
-// How many tiles fill the space there is, whole ones only, so nothing has to scroll.
-const CAP = 64; // two lines of name and one of detail, so no name is cut
-function useFill() {
+// The space there is for tiles, measured, and measured again when the window changes.
+function useSpace() {
   const box = useRef<HTMLDivElement>(null);
-  const [f, setF] = useState({ cols: 0, rows: 0, high: 0 });
+  const [s, setS] = useState({ w: 0, h: 0 });
   useLayoutEffect(() => {
     if (!box.current) return;
-    const see = () => {
-      if (!box.current) return;
-      const { clientWidth: w, clientHeight: h } = box.current;
-      const gap = w < 700 ? 14 : 22;
-      const phone = w < 560;
-      const want = phone ? ((w - gap) / 2) * 0.95 : h < 420 ? h - CAP : Math.max(215, Math.min(300, w / 7));
-      const rows = Math.max(1, Math.round((h + gap) / (want + CAP + gap)));
-      const high = Math.floor((h - gap * (rows - 1)) / rows - CAP);
-      const cols = phone ? 2 : Math.max(2, Math.floor((w + gap) / (high * 0.71 + gap)));
-      setF((o) => (o.cols === cols && o.rows === rows && o.high === high ? o : { cols, rows, high }));
-    };
+    const see = () => box.current && setS({ w: box.current.clientWidth - 6, h: box.current.clientHeight - 6 });
     see();
     const o = new ResizeObserver(see);
     o.observe(box.current);
     return () => o.disconnect();
   }, []);
-  return { box, ...f };
+  return { box, ...s };
 }
 
 export default function FreeTools() {
@@ -95,8 +86,8 @@ export default function FreeTools() {
   const show = query.get('show') ?? OLD[hash.slice(1)] ?? 'all';
   const words = q.toLowerCase().split(/\s+/).filter(Boolean);
   const list = useMemo(() => (words.length ? items.filter((i) => words.every((w) => i.words.toLowerCase().includes(w))) : show === 'all' ? dealt(items) : items.filter((i) => i.tab === show)), [items, show, q]); // eslint-disable-line react-hooks/exhaustive-deps
-  const { box, cols, rows, high } = useFill();
-  const per = Math.max(1, cols * rows);
+  const { box, w, h } = useSpace();
+  const { cols, high, per } = useMemo(() => fill(list.length, w, h), [list.length, w, h]);
   const pages = Math.max(1, Math.ceil(list.length / per));
   const page = Math.min(pages, Math.max(1, Number(query.get('page')) || 1));
   const tabs = useRef<HTMLDivElement>(null);
@@ -167,9 +158,9 @@ export default function FreeTools() {
         }}
       >
         {asking ? (
-          <Asking />
+          <Asking w={w} h={h} />
         ) : (
-          cols > 0 && (
+          w > 0 && (
             <ul style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}>
               {list.slice((page - 1) * per, page * per).map((i) => (
                 <li key={i.id}>
@@ -224,9 +215,19 @@ export default function FreeTools() {
   );
 }
 
-function Asking() {
+function Asking({ w, h }: { w: number; h: number }) {
   const { open, votes, mine, vote, extra } = useIdeas();
-  const all = [...IDEAS, ...extra].sort((a, b) => (votes[b.id] || 0) - (votes[a.id] || 0)).slice(0, 12);
+  const all = [...IDEAS, ...extra].sort((a, b) => (votes[b.id] || 0) - (votes[a.id] || 0));
+  // As many as fit, sharing the height between them; the rest wait on the next page.
+  const phone = w < 760;
+  const cols = phone ? 1 : 2;
+  const room = Math.max(47, h - (phone ? 272 : 60));
+  const rows = Math.max(1, Math.floor(room / (phone ? 47 : 66)));
+  const pages = Math.max(1, Math.ceil(all.length / (rows * cols)));
+  const [at, setAt] = useState(0);
+  const now = Math.min(at, pages - 1);
+  const shown = all.slice(now * rows * cols, (now + 1) * rows * cols);
+  const tall = Math.min(phone ? 60 : 150, Math.floor(room / Math.ceil(shown.length / cols)));
   const [title, setTitle] = useState('');
   const [pot, setPot] = useState('');
   const [state, setState] = useState<'idle' | 'sending' | 'done' | 'bad' | 'short'>('idle');
@@ -255,10 +256,23 @@ function Asking() {
         <p role="status">{{ idle: 'We read every request. Please leave out names and numbers.', sending: '', done: 'Thank you. When it is ready, it appears here.', bad: 'That did not go through. Please try again in a minute.', short: 'Write a few words about what it should do.' }[state]}</p>
       </form>
       <section aria-label="Vote for the next one">
-        <h2>Vote for the next one</h2>
+        <h2>
+          Vote for the next one
+          {pages > 1 && (
+            <span className="tw-pages">
+              <button type="button" aria-label="Ideas before" disabled={now === 0} onClick={() => setAt(now - 1)}>
+                <Icon icon="tabler:chevron-left" width={22} />
+              </button>
+              {now + 1} of {pages}
+              <button type="button" aria-label="More ideas" disabled={now === pages - 1} onClick={() => setAt(now + 1)}>
+                <Icon icon="tabler:chevron-right" width={22} />
+              </button>
+            </span>
+          )}
+        </h2>
         <ul>
-          {all.map((i) => (
-            <li key={i.id}>
+          {shown.map((i) => (
+            <li key={i.id} style={{ height: tall }}>
               <span>
                 <b>{i.title}</b>
                 {i.line && <em>{i.line}</em>}

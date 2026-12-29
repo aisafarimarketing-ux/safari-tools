@@ -399,6 +399,8 @@
 .dc-way p { font-size: 16px; line-height: 1.4; }
 /* Free tools: one screen. Tabs on top, pictures of the real things below, pages instead of scrolling. */
 .us-wall { display: flex; }
+.us-wall .us-top { padding-inline: clamp(14px, 2.600vw, 60px); }
+.us-wall .us-top nav a { font-size: clamp(15px, 0.850vw, 21px); }
 .us-wall > .us-page { flex: 1; min-height: 0; max-width: none; padding: 0; }
 .tw { height: 100%; display: flex; flex-direction: column; padding: 14px clamp(14px, 2.600vw, 48px) 0; }
 .tw-head { display: flex; align-items: center; gap: 12px 26px; }
@@ -409,11 +411,11 @@
 .tw-find input { width: 100%; min-width: 0; height: 42px; border: 0; outline: 0; background: none; color: var(--ink); font: 500 17px var(--f-body); }
 .tw-find:focus-within { box-shadow: 0 0 0 3px var(--yellow); }
 .tw-mine { display: flex; align-items: center; gap: 8px; min-height: 46px; color: var(--ink); font: 700 16px var(--f-display); text-decoration: none; }
-.tw-tabs { flex: none; position: relative; display: flex; margin-top: 14px; overflow-x: auto; scrollbar-width: none; border: var(--bw) solid var(--ink); border-radius: 6px; background: var(--surface); max-width: 100%; width: fit-content; }
+.tw-tabs { flex: none; position: relative; display: flex; margin-top: 14px; overflow-x: auto; scrollbar-width: none; border: var(--bw) solid var(--ink); border-radius: 6px; background: var(--surface); width: 100%; }
 .tw-tabs::-webkit-scrollbar { display: none; }
-.tw-tabs button { flex: none; min-height: 46px; padding: 0 clamp(10px, 0.950vw, 17px); border: 0; background: none; color: var(--ink); font: 700 16px var(--f-body); white-space: nowrap; cursor: pointer; }
+.tw-tabs button { flex: 1 0 auto; min-height: clamp(46px, 2.700vw, 66px); padding: 0 clamp(8px, 0.700vw, 17px); border: 0; background: none; color: var(--ink); font: 700 clamp(16px, 0.860vw, 22px) var(--f-body); white-space: nowrap; cursor: pointer; }
 .tw-tabs button + button { border-left: 1.5px solid var(--ink); }
-.tw-tabs i { margin-left: 3px; font: 600 13px var(--f-mono); color: var(--ink-2); }
+.tw-tabs i { margin-left: 3px; font: 600 max(13px, 0.840em) var(--f-mono); color: var(--ink-2); }
 .tw-tabs button:hover { background: rgb(250 221 124 / 0.5); }
 .tw-tabs button[aria-pressed='true'] { background: var(--ink); color: var(--surface); }
 .tw-tabs button[aria-pressed='true'] i { color: var(--yellow); }
@@ -423,12 +425,12 @@
 .tw-stage a { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 0 8px; height: 100%; color: var(--ink); text-decoration: none; }
 .tw-shot { grid-column: 1 / -1; position: relative; overflow: hidden; border: var(--bw) solid var(--ink); border-radius: 5px; background: #fff; box-shadow: 4px 4px 0 var(--ink); transition: transform 0.14s var(--ease), box-shadow 0.14s var(--ease); }
 .tw-stage a:hover .tw-shot { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
-.tw-shot > img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.tw-stage a > b { margin-top: 8px; font: 800 16px/1.12 var(--f-display); letter-spacing: -0.02em; text-wrap: balance; }
+.tw-shot > img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.tw-stage a > b { margin-top: 8px; font: 800 clamp(16px, 0.880vw, 24px)/1.12 var(--f-display); letter-spacing: -0.02em; text-wrap: balance; }
 .tw-stage a:hover > b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
-.tw-shot .tier { position: absolute; right: 7px; bottom: 7px; padding: 2px 8px; }
+.tw-shot .tier { position: absolute; right: 7px; bottom: 7px; padding: 2px 8px; font-size: clamp(13px, 0.700vw, 18px); }
 .tw-hear { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.tw-what { grid-column: 1; font-size: 14.500px; line-height: 1.25; color: var(--ink-2); }
+.tw-what { grid-column: 1; font-size: clamp(14.500px, 0.760vw, 20px); line-height: 1.25; color: var(--ink-2); }
 .tw-none { grid-column: 1 / -1; font-size: 20px; }
 .tw-none button, .tw-foot p button { min-height: 40px; border: 0; background: none; color: var(--ink); font: 700 1em var(--f-body); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 .tw-foot { flex: none; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; min-height: 54px; font-size: 15px; color: var(--ink-2); }
@@ -438,16 +440,19 @@
 .tw-pages { grid-column: 2; display: flex; align-items: center; gap: 12px; color: var(--ink); font: 700 17px var(--f-mono); }
 .tw-pages button { display: grid; place-items: center; width: 46px; height: 44px; border: var(--bw) solid var(--ink); border-radius: 6px; background: var(--yellow); color: var(--ink); cursor: pointer; }
 .tw-pages button:disabled { opacity: 0.35; cursor: default; }
-.tw-ask { height: 100%; display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 10px 56px; align-content: start; }
-.tw-ask form { display: grid; gap: 16px; align-content: start; }
-.tw-ask h2 { font: 800 clamp(20px, 1.800vw, 28px)/1.1 var(--f-display); letter-spacing: -0.03em; }
+.tw-ask { height: 100%; display: grid; grid-template-columns: minmax(300px, 27%) minmax(0, 1fr); gap: 10px 56px; align-content: start; }
+.tw-ask form { display: grid; gap: clamp(14px, 1.200vw, 26px); align-content: start; height: 100%; padding: clamp(16px, 1.700vw, 40px); border: var(--bw) solid var(--ink); border-radius: 8px; background: var(--yellow); }
+.tw-ask form p { font-size: clamp(16px, 0.850vw, 21px); }
+.tw-ask form .f { font-size: clamp(15px, 0.800vw, 20px); }
+.tw-ask form .f input { height: clamp(50px, 3vw, 72px); font-size: clamp(17px, 0.950vw, 24px); }
+.tw-ask h2 { display: flex; justify-content: space-between; align-items: center; gap: 14px; font: 800 clamp(20px, 2vw, 46px)/1.05 var(--f-display); letter-spacing: -0.03em; }
 .tw-ask form .btn { justify-self: start; }
 .tw-ask section ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 36px; margin-top: 8px; }
-.tw-ask li { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 62px; border-bottom: 1px solid var(--line-soft); }
+.tw-ask li { display: flex; align-items: center; justify-content: space-between; gap: 12px; overflow: hidden; border-bottom: 1px solid var(--line-soft); }
 .tw-ask li span { display: grid; min-width: 0; }
-.tw-ask li b { font: 800 16px/1.2 var(--f-display); }
-.tw-ask li em { font-style: normal; font-size: 14.500px; line-height: 1.25; color: var(--ink-2); }
-.tw-ask li button { flex: none; display: inline-flex; align-items: center; gap: 5px; min-height: 42px; padding: 0 10px; border: var(--bw) solid var(--ink); border-radius: 6px; background: var(--surface); color: var(--ink); font: 600 15px var(--f-mono); cursor: pointer; }
+.tw-ask li b { font: 800 clamp(16px, 1.050vw, 28px)/1.2 var(--f-display); }
+.tw-ask li em { font-style: normal; font-size: clamp(14.500px, 0.850vw, 21px); line-height: 1.25; color: var(--ink-2); }
+.tw-ask li button { flex: none; display: inline-flex; align-items: center; gap: 5px; min-height: clamp(42px, 2.600vw, 62px); min-width: clamp(64px, 5vw, 120px); justify-content: center; padding: 0 10px; border: var(--bw) solid var(--ink); border-radius: 6px; background: var(--surface); color: var(--ink); font: 600 clamp(15px, 0.850vw, 21px) var(--f-mono); cursor: pointer; }
 .tw-ask li button:disabled { opacity: 0.55; }
 @media (min-width: 700px) { .tw-stage > ul { gap: 22px; } }
 @media (min-width: 761px) and (max-width: 1500px) { .tw-tabs button { padding: 0 8px; font-size: 15px; } .tw-tabs i { margin-left: 1px; } }
@@ -465,16 +470,15 @@
   .tw-foot nav a:last-child, .tw-foot p { display: none; }
   .tw-pages { justify-self: end; }
   .tw-ask { grid-template-columns: minmax(0, 1fr); gap: 14px; }
-  .tw-ask form { gap: 9px; }
+  .tw-ask form { gap: 9px; height: auto; padding: 12px; }
+  .tw-ask h2 { font-size: 18px; white-space: nowrap; }
+  .tw-ask .tw-pages { gap: 7px; font-size: 14px; }
+  .tw-ask .tw-pages button { width: 42px; height: 40px; }
   .tw-ask form p { display: none; }
   .tw-ask section ul { grid-template-columns: minmax(0, 1fr); gap: 0; margin: 0; }
-  .tw-ask li { min-height: 44px; }
   .tw-ask li em { display: none; }
   .tw-ask li button { min-height: 40px; }
-  .tw-ask li:nth-child(n + 7) { display: none; }
 }
-@media (max-width: 760px) and (max-height: 760px) { .tw-ask li:nth-child(n + 5) { display: none; } }
 @media (max-width: 400px) { .tw-stage a > b { font-size: 14.500px; } }
-@media (max-width: 760px) and (max-height: 600px) { .tw-ask li:nth-child(n + 3) { display: none; } }
 @media (max-width: 360px) { .tw-foot nav { gap: 8px; font-size: 14px; } .tw-pages { gap: 7px; font-size: 15px; } .tw-pages button { width: 42px; } }
-@media (max-height: 460px) { .us-wall .us-top { display: none; } .tw { padding-top: 6px; } .tw-tabs { margin-top: 6px; } .tw-ask section li:nth-child(n + 5) { display: none; } .tw-stage { margin-top: 10px; } }
+@media (max-height: 460px) { .us-wall .us-top { display: none; } .tw { padding-top: 6px; } .tw-tabs { margin-top: 6px; } .tw-ask form p { display: none; } .tw-ask form { gap: 8px; } .tw-stage { margin-top: 10px; } }

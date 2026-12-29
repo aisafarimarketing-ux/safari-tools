@@ -118,4 +118,6 @@ for (const t of useful.tools.filter((x) => !['desk/invoice', 'desk/guest-voucher
   n++;
 }
 await b.close();
+// The ground of each picture, so a wide tile can carry on the same colour at its sides.
+fs.writeFileSync('src/config/tiles.json', JSON.stringify(Object.fromEntries(Object.entries(ART).map(([k, v]) => [k, v[0]])), null, 1) + '\n');
 console.log(n, 'pictures');
