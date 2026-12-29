@@ -1,343 +1,245 @@
-import { useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { Icon } from '@iconify/react';
-import { PDFDocument, StandardFonts, rgb } from 'pdf-lib';
-import { Field, FileDrop, num, save } from '../ui';
-import { Line, totals } from '../service';
-import { company, contactLines } from '../../../../lib/company';
+import QRCode from 'qrcode';
+import { Field, FileDrop, loadImage, num, save } from '../ui';
+import { totals } from '../service';
+import { MarkPicker, Marked, noMarks } from '../marks';
 import { logoData } from '../kit';
-import { safe } from '../pdfdoc';
-import { MarkPicker, Marked, drawCredit, drawMarks, noMarks } from '../marks';
+import { company, contactLines } from '../../../../lib/company';
+import { marks } from '../../../../lib/folder';
+import { useIdeas } from '../../../../lib/ideas';
+import { Fit, H, W } from '../../../../papers/Paper';
+import { DESIGNS, InvoiceDoc, InvoicePaper, KINDS, apply, blankInvoice, designOf, sampleInvoice, toNumber } from '../../../../papers/invoice';
 
-const KINDS = [
-  'Invoice',
-  'Proforma invoice',
-  'Quotation',
-  'Receipt',
-  'Purchase order',
-  'Credit note'
-];
-// Who the second address block is: a receipt names the payer, a purchase order names the supplier.
-const TO: Record<string, string> = {
-  Receipt: 'RECEIVED FROM',
-  'Purchase order': 'SUPPLIER',
-  Quotation: 'PREPARED FOR'
-};
-const today = () => new Date().toISOString().slice(0, 10);
+const KEY = 'desk.invoice';
+const LIVE = location.hostname === 'safaritechlab.com';
+const mine = () => [company().name, ...contactLines(company())].filter(Boolean).join('\n');
 
 export default function Invoice() {
-  const [kind, setKind] = useState(KINDS[0]);
-  const [number, setNumber] = useState('');
-  const [date, setDate] = useState(today);
-  const [currency, setCurrency] = useState('USD');
-  const [from, setFrom] = useState(() => [company().name, ...contactLines(company())].filter(Boolean).join('\n'));
-  const [to, setTo] = useState('');
-  const [lines, setLines] = useState<Line[]>([{ text: '', qty: 1, price: 0 }]);
-  const [tax, setTax] = useState('0');
-  const [notes, setNotes] = useState('');
-  const [logo, setLogo] = useState(() => company().logo);
-  const [marked, setMarked] = useState<Marked>(noMarks);
-  const [error, setError] = useState('');
-  const t = totals(lines, +tax);
-  const setLine = (i: number, patch: Partial<Line>) =>
-    setLines(lines.map((l, n) => (n === i ? { ...l, ...patch } : l)));
-
-  const make = async () => {
-    setError('');
+  const [query, setQuery] = useSearchParams();
+  // The draft is kept on this device, without the pictures, so a closed tab does not lose the typing.
+  const [d, setD] = useState<InvoiceDoc>(() => {
+    const base = { ...blankInvoice(), from: mine() };
+    let kept = {};
     try {
-      const pdf = await PDFDocument.create();
-      const page = pdf.addPage([595, 842]); // A4
-      const font = await pdf.embedFont(StandardFonts.Helvetica);
-      const bold = await pdf.embedFont(StandardFonts.HelveticaBold);
-      const ink = rgb(0.17, 0.165, 0.153);
-      const soft = rgb(0.39, 0.37, 0.33);
-      const L = 48;
-      const R = 547;
-      let y = 794;
-      const text = (
-        s: string,
-        x: number,
-        yy: number,
-        o: {
-          b?: boolean;
-          size?: number;
-          right?: boolean;
-          colour?: typeof ink;
-        } = {}
-      ) => {
-        const f = o.b ? bold : font;
-        const sz = o.size ?? 10.5;
-        const str = safe(s);
-        page.drawText(str, {
-          x: o.right ? x - f.widthOfTextAtSize(str, sz) : x,
-          y: yy,
-          size: sz,
-          font: f,
-          color: o.colour ?? ink
-        });
-      };
-      const block = (s: string, x: number, yy: number) => {
-        safe(s)
-          .split('\n')
-          .slice(0, 7)
-          .forEach((row, i) => text(row.slice(0, 60), x, yy - i * 14));
-      };
+      kept = JSON.parse(localStorage.getItem(KEY) || '{}');
+    } catch {
+      /* nothing kept */
+    }
+    const doc = { ...base, ...kept, logo: company().logo };
+    const wanted = DESIGNS.find((x) => x.id === query.get('design'));
+    return wanted && wanted.id !== doc.design ? { ...doc, design: wanted.id, accent: wanted.accents[0] } : doc;
+  });
+  const [marked, setMarked] = useState<Marked>(noMarks);
+  const [show, setShow] = useState<'form' | 'paper'>(query.get('design') ? 'paper' : 'form');
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
+  const out = useRef<HTMLDivElement>(null);
+  const design = designOf(d.design);
+  const pro = design.tier === 'pro';
+  const t = totals(d.lines, d.tax);
+  const { open, mine: voted, vote } = useIdeas();
+  const put = (p: Partial<InvoiceDoc>) => setD((o) => ({ ...o, ...p }));
+  const type = (k: string, v: string) => setD((o) => apply(o, k, v));
 
-      if (logo) {
-        const img = await pdf.embedPng(logo); // logoData always gives a PNG
-        const s = Math.min(150 / img.width, 60 / img.height);
-        page.drawImage(img, {
-          x: L,
-          y: y - img.height * s + 14,
-          width: img.width * s,
-          height: img.height * s
-        });
-      }
-      text(kind.toUpperCase(), R, y, { b: true, size: 20, right: true });
-      text(`No. ${number || '-'}`, R, y - 20, { right: true });
-      text(date, R, y - 34, { right: true });
-      y -= 96;
-      text('FROM', L, y, { b: true, size: 9, colour: soft });
-      text(TO[kind] ?? 'BILL TO', 310, y, {
-        b: true,
-        size: 9,
-        colour: soft
-      });
-      block(from, L, y - 16);
-      block(to, 310, y - 16);
-      y -= 130;
+  useEffect(() => {
+    try {
+      const { logo: _l, photo: _p, qrPng: _q, signature: _s, stamp: _t, ...words } = d;
+      localStorage.setItem(KEY, JSON.stringify(words));
+    } catch {
+      /* private window: the draft lasts as long as the tab */
+    }
+  }, [d]);
+  useEffect(() => {
+    let live = true;
+    const text = d.qr.trim();
+    (text ? QRCode.toDataURL(text, { width: 400, margin: 1 }) : Promise.resolve('')).then((qrPng) => live && put({ qrPng }), () => live && put({ qrPng: '' }));
+    return () => {
+      live = false;
+    };
+  }, [d.qr]);
+  const paper = useMemo(() => ({ ...d, signature: marked.signature ? marks().signature : '', stamp: marked.stamp ? marks().stamp : '' }), [d, marked]);
+  const small = useMemo(() => DESIGNS.map((x) => sampleInvoice(x, '', '')), []);
 
-      page.drawLine({
-        start: { x: L, y: y + 14 },
-        end: { x: R, y: y + 14 },
-        thickness: 1.5,
-        color: ink
-      });
-      text('Description', L, y, { b: true });
-      text('Qty', 380, y, { b: true, right: true });
-      text('Price', 460, y, { b: true, right: true });
-      text(`Amount (${currency})`, R, y, { b: true, right: true });
-      y -= 8;
-      page.drawLine({
-        start: { x: L, y },
-        end: { x: R, y },
-        thickness: 0.75,
-        color: ink
-      });
-      for (const l of lines.filter((x) => x.text.trim() || x.price)) {
-        y -= 18;
-        if (y < 190)
-          throw new Error(
-            'Too many lines for one page. Split this into two documents.'
-          );
-        text(l.text.slice(0, 58), L, y);
-        text(num(l.qty, Number.isInteger(l.qty) ? 0 : 2), 380, y, {
-          right: true
-        });
-        text(num(l.price), 460, y, { right: true });
-        text(num(l.qty * l.price), R, y, { right: true });
-      }
-      y -= 12;
-      page.drawLine({
-        start: { x: L, y },
-        end: { x: R, y },
-        thickness: 0.75,
-        color: ink
-      });
-      y -= 20;
-      text('Subtotal', 460, y, { right: true });
-      text(num(t.subtotal), R, y, { right: true });
-      if (+tax > 0) {
-        y -= 16;
-        text(`Tax ${tax}%`, 460, y, { right: true });
-        text(num(t.tax), R, y, { right: true });
-      }
-      y -= 22;
-      const sum = `${currency} ${num(t.total)}`;
-      text(kind === 'Receipt' ? 'Paid' : 'Total', Math.min(460, R - bold.widthOfTextAtSize(sum, 13) - 14), y, {
-        b: true,
-        size: 13,
-        right: true
-      });
-      text(sum, R, y, {
-        b: true,
-        size: 13,
-        right: true
-      });
-      if (notes.trim()) {
-        y -= 44;
-        text('NOTES', L, y, { b: true, size: 9, colour: soft });
-        safe(notes)
-          .split('\n')
-          .slice(0, 8)
-          .forEach((row, i) => text(row.slice(0, 95), L, y - 16 - i * 14));
-      }
-      if ((marked.signature || marked.stamp) && y - (notes.trim() ? 16 + Math.min(safe(notes).split('\n').length, 8) * 14 : 0) < 142)
-        throw new Error('There is no room left for your signature. Use fewer lines or shorter notes.');
-      await drawMarks(pdf, page, marked, L, 44);
-      drawCredit(pdf, font);
-      save(
-        new Blob([(await pdf.save()) as BlobPart], { type: 'application/pdf' }),
-        `${kind.toLowerCase().replace(/ /g, '-')}-${number || date}.pdf`
-      );
+  const pick = (id: string) => {
+    const x = designOf(id);
+    put({ design: id, accent: x.accents[0] });
+    setQuery({ design: id }, { replace: true });
+  };
+  const photo = async (f: File) => {
+    try {
+      const i = await loadImage(f);
+      const s = Math.min(1, 2000 / Math.max(i.naturalWidth, i.naturalHeight));
+      const c = document.createElement('canvas');
+      c.width = i.naturalWidth * s;
+      c.height = i.naturalHeight * s;
+      c.getContext('2d')!.drawImage(i, 0, 0, c.width, c.height);
+      put({ photo: c.toDataURL('image/jpeg', 0.88) });
+    } catch (e) {
+      setError((e as Error).message);
+    }
+  };
+  const download = async () => {
+    setError('');
+    setBusy(true);
+    try {
+      const { paperPdf } = await import('../../../../papers/pdf');
+      save(await paperPdf(out.current!.querySelector<HTMLElement>('.pp')!, `${d.kind} ${d.number}`.trim()), `${d.kind.toLowerCase().replace(/ /g, '-')}-${d.number || d.date}.pdf`.replace(/[\\/:*?"<>|]/g, '-'));
     } catch (e) {
       setError((e as Error).message || 'The PDF could not be made.');
     }
+    setBusy(false);
   };
 
   return (
-    <div className="desk">
-      <div className="desk-form">
-        <Field label="Document">
-          <select value={kind} onChange={(e) => setKind(e.target.value)}>
-            {KINDS.map((k) => (
-              <option key={k}>{k}</option>
-            ))}
-          </select>
-        </Field>
-        <Field label="Number">
-          <input
-            value={number}
-            onChange={(e) => setNumber(e.target.value)}
-            placeholder="2027-014"
-          />
-        </Field>
-        <Field label="Date">
-          <input
-            type="date"
-            value={date}
-            onChange={(e) => setDate(e.target.value)}
-          />
-        </Field>
-        <Field label="Currency">
-          <select
-            value={currency}
-            onChange={(e) => setCurrency(e.target.value)}
-          >
-            {['USD', 'EUR', 'GBP', 'KES', 'TZS', 'UGX', 'RWF', 'ZAR'].map(
-              (c) => (
-                <option key={c}>{c}</option>
-              )
-            )}
-          </select>
-        </Field>
-        <Field label="From: your company, address, contacts">
-          <textarea value={from} onChange={(e) => setFrom(e.target.value)} />
-        </Field>
-        <Field label="To: client name and address">
-          <textarea value={to} onChange={(e) => setTo(e.target.value)} />
-        </Field>
-      </div>
-
-      <table className="desk-table">
-        <thead>
-          <tr>
-            <th>Description</th>
-            <th className="narrow">Qty</th>
-            <th className="narrow">Price</th>
-            <th />
-          </tr>
-        </thead>
-        <tbody>
-          {lines.map((l, i) => (
-            <tr key={i}>
-              <td>
-                <input
-                  aria-label={`Line ${i + 1} description`}
-                  value={l.text}
-                  onChange={(e) => setLine(i, { text: e.target.value })}
-                  placeholder="6 nights, 2 adults, full board"
-                />
-              </td>
-              <td className="narrow">
-                <input
-                  aria-label={`Line ${i + 1} quantity`}
-                  value={l.qty || ''}
-                  onChange={(e) => setLine(i, { qty: +e.target.value || 0 })}
-                  inputMode="decimal"
-                />
-              </td>
-              <td className="narrow">
-                <input
-                  aria-label={`Line ${i + 1} price`}
-                  value={l.price || ''}
-                  onChange={(e) => setLine(i, { price: +e.target.value || 0 })}
-                  inputMode="decimal"
-                />
-              </td>
-              <td>
-                {lines.length > 1 && (
-                  <button
-                    className="desk-x"
-                    aria-label={`Remove line ${i + 1}`}
-                    onClick={() => setLines(lines.filter((_, n) => n !== i))}
-                  >
-                    <Icon icon="tabler:x" width={20} />
-                  </button>
-                )}
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      <div className="desk-actions">
-        <button
-          className="tactile desk-mini"
-          onClick={() => setLines([...lines, { text: '', qty: 1, price: 0 }])}
-        >
-          <Icon icon="tabler:plus" width={18} /> Add a line
+    <div className="ed" data-show={show}>
+      <div className="desk-seg ed-tabs" role="group" aria-label="What do you want to see?">
+        <button type="button" aria-pressed={show === 'form'} onClick={() => setShow('form')}>
+          Fill in
+        </button>
+        <button type="button" aria-pressed={show === 'paper'} onClick={() => setShow('paper')}>
+          See the paper
         </button>
       </div>
 
-      <div className="desk-cols">
-        <div className="desk">
-          <div className="desk-form">
-            <Field label="Tax %">
-              <input
-                value={tax}
-                onChange={(e) => setTax(e.target.value)}
-                inputMode="decimal"
-              />
-            </Field>
-            <Field label="Notes: bank details, terms" wide>
-              <textarea
-                value={notes}
-                onChange={(e) => setNotes(e.target.value)}
-              />
-            </Field>
+      <div className="ed-side">
+        <section>
+          <h2>Design</h2>
+          <div className="ed-designs">
+            {DESIGNS.map((x, i) => (
+              <button key={x.id} type="button" aria-pressed={x.id === d.design} aria-label={`${x.name}, ${x.tier === 'pro' ? 'paid' : 'free'}`} title={x.name} onClick={() => pick(x.id)}>
+                <Fit onePage>
+                  <InvoicePaper d={small[i]} />
+                </Fit>
+                {x.tier === 'pro' && <span className="tier pro">Paid</span>}
+              </button>
+            ))}
           </div>
-          <FileDrop
-            accept={['image/png', 'image/jpeg']}
-            label={logo ? 'Change logo' : 'Add your logo'}
-            onFiles={(f) => logoData(f[0]).then(setLogo, (e: Error) => setError(e.message))}
-          />
-          <MarkPicker on={marked} setOn={setMarked} />
+        </section>
+        <div className="ed-swatches" role="group" aria-label="Colour">
+          {design.accents.map((c, i) => (
+            <button key={c} type="button" style={{ background: c }} aria-pressed={d.accent === c} aria-label={`Colour ${i + 1}`} onClick={() => put({ accent: c })} />
+          ))}
         </div>
-        <div className="desk-out">
-          <h2>{kind === 'Receipt' ? 'Paid' : 'Total'}</h2>
-          <div className="desk-big">
-            {currency} {num(t.total)}
-          </div>
-          <dl className="desk-rows">
-            <div>
-              <dt>Subtotal</dt>
-              <dd>{num(t.subtotal)}</dd>
+        {design.photo && <FileDrop accept={['image/jpeg', 'image/png', 'image/webp']} label={d.photo ? 'Change the photo' : 'Add your photo'} onFiles={(f) => photo(f[0])} />}
+        <div className="desk-form">
+          <Field label="Document">
+            <select value={d.kind} onChange={(e) => put({ kind: e.target.value })}>
+              {KINDS.map((k) => (
+                <option key={k}>{k}</option>
+              ))}
+            </select>
+          </Field>
+          <Field label="Number">
+            <input value={d.number} onChange={(e) => put({ number: e.target.value })} placeholder="2027-014" />
+          </Field>
+          <Field label="Date">
+            <input type="date" value={d.date} onChange={(e) => put({ date: e.target.value })} />
+          </Field>
+          <Field label={d.kind === 'Quotation' ? 'Valid until' : 'Due'}>
+            <input type="date" value={d.due} onChange={(e) => put({ due: e.target.value })} />
+          </Field>
+          <Field label="From: your company, address, contacts" wide>
+            <textarea value={d.from} onChange={(e) => put({ from: e.target.value })} />
+          </Field>
+          <Field label="To: client name and address" wide>
+            <textarea value={d.to} onChange={(e) => put({ to: e.target.value })} />
+          </Field>
+        </div>
+        <section>
+          <h2>What is it for?</h2>
+          {d.lines.map((l, i) => (
+            <div key={i} className="ed-line">
+              <input aria-label={`Line ${i + 1} description`} value={l.text} onChange={(e) => type(`line.${i}.text`, e.target.value)} placeholder="6 nights, 2 adults" />
+              <input aria-label={`Line ${i + 1} quantity`} value={l.qty || ''} onChange={(e) => type(`line.${i}.qty`, e.target.value)} inputMode="decimal" />
+              <input aria-label={`Line ${i + 1} price`} value={l.price || ''} onChange={(e) => type(`line.${i}.price`, e.target.value)} inputMode="decimal" placeholder="Price" />
+              <button className="desk-x" type="button" aria-label={`Remove line ${i + 1}`} disabled={d.lines.length === 1} onClick={() => put({ lines: d.lines.filter((_, n) => n !== i) })}>
+                <Icon icon="tabler:x" width={20} />
+              </button>
             </div>
-            <div>
-              <dt>Tax</dt>
-              <dd>{num(t.tax)}</dd>
+          ))}
+          <button className="tactile desk-mini" type="button" onClick={() => put({ lines: [...d.lines, { text: '', qty: 1, price: 0 }] })}>
+            <Icon icon="tabler:plus" width={18} /> Add a line
+          </button>
+        </section>
+        <div className="desk-form">
+          <Field label="Currency">
+            <select value={d.currency} onChange={(e) => put({ currency: e.target.value })}>
+              {['USD', 'EUR', 'GBP', 'KES', 'TZS', 'UGX', 'RWF', 'ZAR'].map((c) => (
+                <option key={c}>{c}</option>
+              ))}
+            </select>
+          </Field>
+          <Field label="Tax %">
+            <input value={d.tax || ''} onChange={(e) => put({ tax: toNumber(e.target.value) })} inputMode="decimal" placeholder="0" />
+          </Field>
+          <Field label="Notes: bank details, terms" wide>
+            <textarea value={d.notes} onChange={(e) => put({ notes: e.target.value })} />
+          </Field>
+        </div>
+        {pro && (
+          <section>
+            <h2>In the paid designs</h2>
+            <label className="desk-check">
+              <input type="checkbox" checked={d.planOn} onChange={(e) => put({ planOn: e.target.checked })} />
+              <span>Show how to pay: deposit, then balance</span>
+            </label>
+            <div className="desk-form">
+              {d.planOn && (
+                <>
+                  <Field label="Deposit %">
+                    <input value={d.deposit || ''} onChange={(e) => put({ deposit: Math.min(100, toNumber(e.target.value)) })} inputMode="decimal" />
+                  </Field>
+                  <Field label="Balance due">
+                    <input type="date" value={d.balanceDue} onChange={(e) => put({ balanceDue: e.target.value })} />
+                  </Field>
+                </>
+              )}
+              <Field label="QR code: payment page or WhatsApp link" wide>
+                <input value={d.qr} onChange={(e) => put({ qr: e.target.value })} placeholder="https://wa.me/255712000111" />
+              </Field>
             </div>
-          </dl>
-          {error && <p className="desk-error">{error}</p>}
-          <div className="desk-actions">
-            <button
-              className="press btn btn-ink"
-              disabled={t.total <= 0}
-              onClick={make}
-            >
-              <Icon icon="tabler:download" width={20} /> Download PDF
+          </section>
+        )}
+        <FileDrop accept={['image/png', 'image/jpeg', 'image/webp']} label={d.logo ? 'Change logo' : 'Add your logo'} onFiles={(f) => logoData(f[0]).then((logo) => put({ logo }), (e: Error) => setError(e.message))} />
+        <MarkPicker on={marked} setOn={setMarked} />
+      </div>
+
+      <div className="ed-paper">
+        <div className="ed-bar">
+          <p>Click any words on the paper to change them.</p>
+          {(!pro || !LIVE) && (
+            <button className="press btn btn-yellow" type="button" disabled={t.total <= 0 || busy} onClick={download}>
+              <Icon icon="tabler:download" width={20} /> {busy ? 'Making it' : 'Download PDF'}
+            </button>
+          )}
+        </div>
+        {error && (
+          <p className="desk-error" role="alert">
+            {error}
+          </p>
+        )}
+        {pro && (
+          <div className="ed-pro">
+            <p>
+              <b>{design.name} is a paid design, opening soon.</b> Fill it in and see it with your own details today. It adds the payment plan, the QR code, and no Safari Tech Lab line at the foot.
+            </p>
+            <button className="press btn" type="button" disabled={!open || voted.includes('pro-papers')} onClick={() => vote('pro-papers')}>
+              {voted.includes('pro-papers') ? 'Thank you, counted' : 'I would use this'}
             </button>
           </div>
-        </div>
+        )}
+        <Fit>
+          <InvoicePaper d={paper} onChange={type} />
+        </Fit>
+        <p className="desk-note">
+          {num(t.total)} {d.currency}. {t.total <= 0 ? 'Add a price to download it.' : 'What you see is what downloads.'}
+        </p>
+      </div>
+
+      <div ref={out} className="ed-off" aria-hidden="true" style={{ width: W, minHeight: H }}>
+        <InvoicePaper d={paper} />
       </div>
     </div>
   );

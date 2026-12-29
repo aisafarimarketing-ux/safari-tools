@@ -2,6 +2,13 @@
   "_note": "What people can vote for: things that need a server we would pay for, or an app still being built. Shared by functions/api/ideas.ts and the free tools page. 'status' next = open for votes.",
   "ideas": [
     {
+      "id": "pro-papers",
+      "kind": "tool",
+      "status": "next",
+      "title": "The paid paper designs",
+      "line": "Better looking invoices, with a payment plan and a QR code to pay."
+    },
+    {
       "id": "folder-sync",
       "kind": "tool",
       "status": "next",
