@@ -10,4 +10,16 @@ icons.forEach((set) => addCollection(set as unknown as Parameters<typeof addColl
 const container = document.getElementById('root') as HTMLDivElement;
 const root = createRoot(container);
 
+// A page left open during an update asks for files that are gone: load the new version once, instead of showing nothing.
+window.addEventListener('vite:preloadError', (e) => {
+  try {
+    if (Date.now() - Number(sessionStorage.getItem('fresh') || 0) < 20_000) return;
+    sessionStorage.setItem('fresh', String(Date.now()));
+  } catch {
+    return;
+  }
+  e.preventDefault();
+  location.reload();
+});
+
 root.render(<App />);

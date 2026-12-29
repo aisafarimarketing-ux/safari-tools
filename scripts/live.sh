@@ -12,6 +12,13 @@ for i in $(seq 1 60); do
   [ "$got" = "$want" ] && break; sleep 5
 done
 [ "$got" = "$want" ] || { echo "uploaded, but the live address still serves $got"; exit 1; }
+# Every program file, not only the first: Cloudflare hands them out over some seconds.
+for try in $(seq 1 12); do
+  missing=$(ls dist/assets | grep -E '\.(js|css)$' | xargs -P 16 -I{} curl -s -o /dev/null -w '%{http_code} {}
+' "https://safaritechlab.com/assets/{}" | grep -vc '^200' || true)
+  [ "$missing" = 0 ] && break; sleep 5
+done
+[ "$missing" = 0 ] || { echo "$missing program files are missing on the live address"; exit 1; }
 for f in /paper-kit/fonts/dmserif-400.ttf /paper-kit/photos/plain.jpg /tiles/poster.jpg; do
   curl -sf -o /dev/null -w "%{content_type} $f\n" "https://safaritechlab.com$f" | grep -E "^(font|image)" || { echo "BROKEN LIVE: $f"; exit 1; }
 done
