@@ -21,22 +21,30 @@ A fork of iib0011/omni-tools (MIT) plus our own desk tools. This repo is PUBLIC:
 - Look: the site's (cream, ink outline, hard shadow, yellow word, folder tabs). Light only, no green, no sparkle. Text 13px or more.
 - Keep licence notices: LICENSE, NOTICE, /licenses.html.
 
-## Where we stand
-- LIVE 2026-12-29: 161 tools became 48 in five folders (42 kept, 26 merged as tabs, 93 cut), 6 new: signature and stamp,
-  sign a PDF, itinerary, remove a background (U-2-Net small in the browser), WhatsApp messages, how to pay us card.
-- Branch `site/useful-48-2026-12-29` holds what is live. The pull request to main waits for the founder.
+## Where we stand (LIVE 2026-12-29)
+- 49 tools, 103 things on `/tools`: one screen, tabs with totals, pictures, pages instead of scrolling (`src/pages/free-tools`).
+  Tool pictures: `scripts/tool-pictures.mjs` makes `public/tiles/*.jpg` from the tools' own output.
+- Papers (`src/papers/`): 8 looks (3 free, 5 paid) on 6 papers: invoice, voucher, itinerary, rooming list, 20 forms, pay card.
+  One-screen editor, preview, print, share, picture, My papers (on the device). Paid looks can be tried, not downloaded, on the real domain.
+- Digital card (`src/cards/card.ts`): download as a small website, or ask us to host it (a vote until hosting exists).
+- Fonts and photos live in `/paper-kit/`. NEVER use `/papers/`, `/media/`, `/hq/`: on the real domain those belong to Safari HQ (edge/front.js).
+- Branch `site/papers-2026-12-29` holds what is live; the pull request to main waits for the founder.
 
 ## Prove and put live
 1. `npm run build` (low memory: `GOGC=30 GOMAXPROCS=3 NODE_OPTIONS=--max-old-space-size=2500`), `npx vitest run src/pages/tools/desk`.
 2. `npx wrangler pages dev dist --port 8788`, `node scripts/desk-proof.mjs http://localhost:8788 desk-proof-out`, then
    `proof-kit/twenty_phones.py http://localhost:8788 <out> /tools ...`.
-3. `npx wrangler pages deploy dist --project-name safari-tools --branch main` = LIVE. Front door: `node edge/front.check.mjs`,
+3. `bash scripts/preview.sh` = the founder's preview link. `node scripts/papers-proof.mjs <url> <out>` then `python scripts/papers-pairs.py <out>`.
+   After going live, make a paper ON the live address and look at it: a page that opens (200) can still miss its fonts.
+4. `npx wrangler pages deploy dist --project-name safari-tools --branch main` = LIVE. Front door: `node edge/front.check.mjs`,
    `npx wrangler deploy -c edge/wrangler.toml`.
 Go back: `npx wrangler rollback d37f4406-6624-4aef-9cb3-4ba8f6debcd0 --name safaritechlab-front` and, in Cloudflare Pages,
 roll back safari-tools to the deployment before 2026-12-29.
 - Who joined: `node scripts/companies.mjs` (add `news` for those who said yes to messages). Private, never commit it.
 
 ## Next steps
-1. A lawyer reads /terms and /privacy (Kenya and Tanzania data rules).
-2. Watch the votes; build the first hosted thing people ask for.
-3. The offers marked "Tell us" open the enquiry form; give each app its own page when it exists.
+1. Founder decides how paid looks are sold (advice: once per look). Then cards and signs, marketing and stamps get the looks.
+2. Hosting for digital cards: one link, edited by the owner (model: the private zohar-digital-card project).
+3. A lawyer reads /terms and /privacy (Kenya and Tanzania data rules).
+4. Watch the votes; build the first hosted thing people ask for.
+5. The offers marked "Tell us" open the enquiry form; give each app its own page when it exists.
