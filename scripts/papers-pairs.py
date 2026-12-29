@@ -9,4 +9,4 @@ for f in sorted(glob.glob(O + '/*.pdf')):
         x = g.get_pixmap(dpi=110); p.paste(Image.frombytes('RGB', (x.width, x.height), x.samples).resize((W, H)), (0, i * H))
     b = [i.convert('L').filter(ImageFilter.GaussianBlur(2)) for i in (s, p)]; ink = lambda i: i.point(lambda v: 255 if v < 150 else 0); lost = ImageChops.subtract(ink(b[0]), ink(b[1].filter(ImageFilter.MinFilter(3)))); far = sum(lost.histogram()[128:]) / max(1, sum(ink(b[0]).histogram()[128:])) * 100
     print(f'{os.path.basename(f):18} pages {len(d)}  ink lost {far:.2f}%  words {len(d[0].get_text().split())}'); o = Image.new('RGB', (2 * W + 6, H * len(d)), 'red'); o.paste(s, (0, 0)); o.paste(p, (W + 6, 0)); o.save(f[:-4] + '-pair.png'); ims.append((far, f))
-bad = [f for a, f in ims if a > 1.5]; print('FAIL', bad) if bad else print('every PDF matches its paper'); sys.exit(bool(bad))
+bad = [f for a, f in ims if a > 1.5] + [f + ' runs to a second page' for _, f in ims if 'long' not in f and len(pymupdf.open(f)) > 1]; print('FAIL', bad) if bad else print('every PDF matches its paper'); sys.exit(bool(bad))

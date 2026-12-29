@@ -46,7 +46,8 @@
     "line": "Send the whole trip as a proposal, with photos, a map and the price. That is Safari Studio.",
     "button": "See Safari Studio",
     "to": "/products/safari-studio"
-   }
+   },
+   "full": true
   },
   {
    "path": "desk/signature-stamp",
@@ -90,7 +91,8 @@
     "line": "Send the whole trip as a proposal, with photos, a map and the price. That is Safari Studio.",
     "button": "See Safari Studio",
     "to": "/products/safari-studio"
-   }
+   },
+   "full": true
   },
   {
    "path": "desk/deposit-balance",
@@ -159,7 +161,8 @@
     "line": "Send the whole trip as a proposal, with photos, a map and the price. That is Safari Studio.",
     "button": "See Safari Studio",
     "to": "/products/safari-studio"
-   }
+   },
+   "full": true
   },
   {
    "path": "desk/itinerary",
@@ -174,7 +177,8 @@
     "line": "Add photos, a map and prices to these days, and send one link. That is Safari Studio.",
     "button": "See Safari Studio",
     "to": "/products/safari-studio"
-   }
+   },
+   "full": true
   },
   {
    "path": "desk/rooming-list",

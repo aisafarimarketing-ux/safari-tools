@@ -43,13 +43,23 @@ export default function ToolLayout({
   const tab = useful?.tabs?.find(([p]) => p.split('/')[1] === query.get('do')) ?? useful?.tabs?.[0];
   const Other = useMemo(() => (tab && tab[0] !== fullPath ? everyTool.find((x) => x.path === tab[0])?.raw : undefined), [tab, fullPath]);
 
+  const head = (
+    <Helmet>
+      <title>{`${title}, free | Safari Tech Lab`}</title>
+      <meta name="description" content={line} />
+      <link rel="canonical" href={`${SITE}/${fullPath}`} />
+    </Helmet>
+  );
+  if (useful?.full)
+    return (
+      <>
+        {head}
+        <Suspense fallback={<Loading />}>{children}</Suspense>
+      </>
+    );
   return (
     <div className="tool-page" style={{ ['--cat' as string]: group?.colour }}>
-      <Helmet>
-        <title>{`${title}, free | Safari Tech Lab`}</title>
-        <meta name="description" content={line} />
-        <link rel="canonical" href={`${SITE}/${fullPath}`} />
-      </Helmet>
+      {head}
       <header className="ut-head">
         <nav className="ut-crumb" aria-label="You are here">
           <Link to="/tools">Free tools</Link>

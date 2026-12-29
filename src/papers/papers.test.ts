@@ -1,5 +1,7 @@
 import { expect, it } from 'vitest';
-import { DESIGNS, apply, blankInvoice, planOf, toNumber } from './invoice';
+import { apply, blankInvoice, planOf, toNumber } from './invoice';
+import { applyTrip, blankTrip, dayDate, stayOf } from './guest';
+import { DESIGNS } from './skin';
 
 const PAPER: Record<string, string> = { plain: '#f6f2e6', note: '#f1e9da', ticket: '#efeae0', headline: '#f4f1ea', lodge: '#faf5ea' };
 const lum = (h: string) => {
@@ -20,4 +22,10 @@ it('typing on the paper changes the right line', () => {
   const d = apply(apply(blankInvoice(), 'line.0.price', '1,250.50'), 'to', 'Anna');
   expect([d.lines[0].price, d.lines[0].qty, d.to]).toEqual([1250.5, 1, 'Anna']);
   expect(toNumber('abc')).toBe(0);
+});
+it('counts nights and dates the days', () => {
+  expect(stayOf('2027-02-27', '2027-03-02')).toBe(3);
+  expect(dayDate('2027-02-27', 2)).toBe('1 Mar 2027');
+  const d = applyTrip(blankTrip(), 'day.1.place', 'Tarangire');
+  expect([d.days[1].place, d.days[0].place]).toEqual(['Tarangire', '']);
 });

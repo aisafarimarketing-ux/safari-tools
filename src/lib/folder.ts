@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from 'react';
 import useful from '../config/useful.json';
 import { company, saveCompany } from './company';
+import { clearKept } from './kept';
 import { hit } from './safari';
 
 // The company folder. Logo, signature, stamp and details stay in this browser: they are never sent to us.
@@ -17,6 +18,7 @@ export type Useful = {
   keep?: string;
   offer?: { line: string; button: string; to: string };
   tabs?: [string, string][];
+  full?: boolean; // a paper editor: it takes the whole screen, without our header and footer
 };
 export const USEFUL = useful.tools as unknown as Useful[];
 export const GROUPS = useful.groups;
@@ -92,6 +94,7 @@ export async function leave(): Promise<boolean> {
       .catch(() => false);
   if (!ok) return false;
   known = false;
+  await clearKept().catch(() => {});
   try {
     Object.keys(localStorage)
       .filter((k) => k.startsWith('desk.'))

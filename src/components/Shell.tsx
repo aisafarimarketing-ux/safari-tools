@@ -1,6 +1,7 @@
 import { ReactNode, useEffect } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import mark from 'assets/stl-mark.svg';
+import { usefulAt } from '../lib/folder';
 import Door from './Door';
 import 'pages/tools/desk/desk.css';
 import './useful.css';
@@ -14,6 +15,13 @@ export default function Shell({ children }: { children: ReactNode }) {
     if (!hash) window.scrollTo(0, 0);
     else setTimeout(() => document.getElementById(hash.slice(1))?.scrollIntoView(), 60);
   }, [pathname, hash]);
+  if (usefulAt(pathname)?.full)
+    return (
+      <div className="us us-full">
+        <main id="page">{children}</main>
+        <Door />
+      </div>
+    );
   return (
     <div className="us">
       <a className="us-skip" href="#page">

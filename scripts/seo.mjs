@@ -59,6 +59,7 @@ write('papers.html', page({
   body: '<main><h1>Pick a paper, make it yours</h1><p>Pick a design, type on it, download the PDF.</p><p><a href="/desk/invoice">Invoice, quote and receipt</a></p><p><a href="/tools">All free tools</a></p></main>'
 }));
 fs.copyFileSync('src/config/progress.json', path.join(dist, 'progress.json'));
+write('my-papers.html', page({ url: '/my-papers', index: false, title: 'My papers | Safari Tech Lab free tools', description: 'The papers you kept, on this device only.', body: '<main><h1>My papers</h1><p>The papers you kept, on this device only.</p><p><a href="/papers">Make a paper</a></p></main>' }));
 write('my-company.html', page({
   url: '/my-company', index: false,
   title: 'My company | Safari Tech Lab free tools',

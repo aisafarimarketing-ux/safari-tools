@@ -1,5 +1,10 @@
 {
-  "step": 1,
-  "now": "Eight invoice designs, three free and five paid, each with a live paper you can type on.",
-  "next": ["your corrections on the invoices", "vouchers", "itineraries", "the how to pay us card"]
+  "step": 3,
+  "now": "The editor now fits one screen, with Preview, Print, Share, Download and a place to keep your papers. Eight looks, each on four matching papers.",
+  "next": [
+    "your corrections",
+    "your decision on how paid sets are sold",
+    "the rooming list and forms",
+    "post and poster templates"
+  ]
 }
