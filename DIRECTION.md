@@ -36,7 +36,7 @@ A fork of iib0011/omni-tools (MIT) plus our own desk tools. This repo is PUBLIC:
    `proof-kit/twenty_phones.py http://localhost:8788 <out> /tools ...`.
 3. `bash scripts/preview.sh` = the founder's preview link. `node scripts/papers-proof.mjs <url> <out>` then `python scripts/papers-pairs.py <out>`.
    After going live, make a paper ON the live address and look at it: a page that opens (200) can still miss its fonts.
-4. `npx wrangler pages deploy dist --project-name safari-tools --branch main` = LIVE. Front door: `node edge/front.check.mjs`,
+4. `bash scripts/live.sh` = LIVE, only when the founder says push. Front door: `node edge/front.check.mjs`,
    `npx wrangler deploy -c edge/wrangler.toml`.
 Go back: `npx wrangler rollback d37f4406-6624-4aef-9cb3-4ba8f6debcd0 --name safaritechlab-front` and, in Cloudflare Pages,
 roll back safari-tools to the deployment before 2026-12-29.
