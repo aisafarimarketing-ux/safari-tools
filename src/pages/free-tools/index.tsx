@@ -49,7 +49,7 @@ function everything(): Item[] {
     return { id: `form-${f.id}`, tab: 'templates', name: f.title, what: d.name, to: `/desk/templates?form=${f.id}&design=${d.id}`, tier: d.tier, words: `${f.title} ${f.line} ${f.group} form`, picture: <Fit onePage><FormPaper d={{ ...sampleForm(), ...wear(d), form: f.id }} company={c.name} /></Fit> };
   });
   const paperTools = new Set([...PAPERS.map((p) => p.tab), 'templates']);
-  const others = USEFUL.filter((t) => !paperTools.has(slug(t.path))).map((t) => ({ id: t.path, tab: placeOf(t.path, t.group), name: t.name, what: t.line, to: '/' + t.path, words: `${t.name} ${t.line} ${t.get} ${(t.tabs ?? []).join(' ')}`, picture: <img src={`/tiles/${slug(t.path)}.jpg`} alt="" loading="lazy" /> }));
+  const others = USEFUL.filter((t) => !paperTools.has(slug(t.path))).map((t) => ({ id: t.path, tab: placeOf(t.path, t.group), name: t.name, what: t.get, to: '/' + t.path, words: `${t.name} ${t.line} ${t.get} ${(t.tabs ?? []).join(' ')}`, picture: <img src={`/tiles/${slug(t.path)}.jpg`} alt="" loading="lazy" /> }));
   return [...papers, ...forms, ...Object.values(PLACES).flatMap((l) => l.flatMap((id) => others.filter((o) => o.id === id))), ...others.filter((o) => !PLACES[o.tab])];
 }
 // "All" deals one from each tab in turn, so every page is a mix.
@@ -61,7 +61,7 @@ function dealt(items: Item[]) {
 }
 
 // How many tiles fill the space there is, whole ones only, so nothing has to scroll.
-const CAP = 50;
+const CAP = 64; // two lines of name and one of detail, so no name is cut
 function useFill() {
   const box = useRef<HTMLDivElement>(null);
   const [f, setF] = useState({ cols: 0, rows: 0, high: 0 });

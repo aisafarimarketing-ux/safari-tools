@@ -64,9 +64,9 @@ export async function paperPdf(root: HTMLElement, title: string): Promise<Blob> 
   const fontFor = async (s: CSSStyleDeclaration) => {
     const f = fileOf(s);
     if (!cache.has(f)) {
-      const r = await fetch(`/papers/fonts/${f}.ttf`);
+      const r = await fetch(`/paper-kit/fonts/${f}.ttf`);
       if (!r.ok) throw new Error('A font did not load. Check your connection and try again.');
-      // Whole fonts, already trimmed to Latin letters (public/papers/fonts): the PDF library's own trimming loses letters.
+      // Whole fonts, already trimmed to Latin letters (public/paper-kit/fonts): the PDF library's own trimming loses letters.
       const font = await pdf.embedFont(await r.arrayBuffer(), { subset: false });
       cache.set(f, { font, has: new Set(font.getCharacterSet()) });
     }

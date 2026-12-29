@@ -14,7 +14,7 @@ const extra = await (await fetch('https://api.iconify.design/tabler.json?icons=a
 const tabler = { ...sets.find((s) => s.prefix === 'tabler').icons, ...extra.icons };
 const icon = (n, size = 96, colour = '#191919') => `<svg viewBox="0 0 24 24" width="${size}" height="${size}" style="color:${colour};flex:none">${(tabler[n] ?? (console.log('no icon', n), { body: '' })).body}</svg>`;
 const data = (f) => `data:image/${/png$/.test(f) ? 'png' : 'jpeg'};base64,${fs.readFileSync(f).toString('base64')}`;
-const photo = (n) => data(`public/papers/photos/${n}.jpg`);
+const photo = (n) => data(`public/paper-kit/photos/${n}.jpg`);
 const made = (part) => {
   const f = fs.readdirSync('desk-proof-out').find((x) => x.startsWith('desktop-' + part) && /\.(png|jpe?g)$/.test(x) && x !== `desktop-${part}.png`);
   return f ? data(path.join('desk-proof-out', f)) : (console.log('no output for', part), '');
@@ -105,7 +105,7 @@ for (const t of useful.tools.filter((x) => !['desk/invoice', 'desk/guest-voucher
   if (body === 'CUTOUT') {
     const q = await (await b.newContext({ viewport: { width: 1200, height: 900 }, acceptDownloads: true })).newPage();
     await q.goto((process.env.CUT || BASE) + '/desk/cut-out', { waitUntil: 'networkidle' });
-    await q.locator('.desk-drop input[type=file]').setInputFiles('public/papers/photos/guide.jpg');
+    await q.locator('.desk-drop input[type=file]').setInputFiles('public/paper-kit/photos/guide.jpg');
     await q.locator('img.desk-preview').waitFor({ timeout: 90000 });
     const [d] = await Promise.all([q.waitForEvent('download'), q.getByRole('button', { name: 'Download PNG' }).click()]);
     await d.saveAs('desk-proof-out/guide-cut.png');

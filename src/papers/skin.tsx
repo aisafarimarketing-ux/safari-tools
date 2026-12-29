@@ -17,7 +17,7 @@ export const DESIGNS: Design[] = [
 ];
 export const designOf = (id: string) => DESIGNS.find((d) => d.id === id) ?? DESIGNS[0];
 // Pexels photos, looked at one by one (credits on /licenses). Nobody who uses them has to credit anyone.
-export const PHOTOS = ['plain', 'elephants', 'wildebeest', 'road', 'savanna', 'camp', 'dhow', 'beach'].map((n) => `/papers/photos/${n}.jpg`);
+export const PHOTOS = ['plain', 'elephants', 'wildebeest', 'road', 'savanna', 'camp', 'dhow', 'beach'].map((n) => `/paper-kit/photos/${n}.jpg`);
 export const blankLook = (): Look => ({ design: 'plain', accent: DESIGNS[0].accents[0], logo: '', photo: PHOTOS[0], signature: '', stamp: '' });
 
 export const showDate = (s: string) => (/^\d{4}-\d\d-\d\d$/.test(s) ? new Date(s + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) : '');

@@ -63,6 +63,10 @@ for (const [tool, design, extra, tail = ''] of jobs.filter((j) => !ONLY || ONLY.
 }
 
 // The ways out, once.
+for (const f of ['fonts/dmserif-400.ttf', 'fonts/archivo-800.ttf', 'photos/plain.jpg', 'photos/guide.jpg']) {
+  const r = await fetch(`${BASE}/paper-kit/${f}`);
+  say(r.ok && /font|octet|image/.test(r.headers.get('content-type') ?? ''), `${f} loads from this address`);
+}
 const { c, p } = await start('invoice', { ...PAPERS.invoice[1], design: 'plain' });
 await p.getByRole('button', { name: 'Preview' }).click();
 say(await p.locator('.ws-look .ws-sheet').first().isVisible(), 'preview opens');

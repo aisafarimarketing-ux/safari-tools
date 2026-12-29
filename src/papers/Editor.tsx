@@ -19,6 +19,9 @@ export const myAddress = () => [company().name, ...contactLines(company())].filt
 export type Render<D> = (p: { d: D; pro: boolean; onChange?: Change }) => ReactNode;
 export type Tab = { name: string; icon: string; body: ReactNode };
 
+// Papers kept on 29 December 2026 point at the photos' first address.
+const home = (d: { photo?: string }) => (d.photo?.startsWith('/papers/') ? { ...d, photo: d.photo.replace('/papers/', '/paper-kit/') } : d);
+
 // The draft is kept on this device, so a closed tab does not lose the typing. Pictures are left out: they are too big.
 export function useDraft<D extends Look>(key: string, blank: () => D) {
   const [query] = useSearchParams();
@@ -29,19 +32,26 @@ export function useDraft<D extends Look>(key: string, blank: () => D) {
     } catch {
       /* nothing kept */
     }
-    const doc: D = { ...blank(), ...kept, logo: company().logo, signature: '', stamp: '' };
+    const doc: D = { ...blank(), ...home(kept), logo: company().logo, signature: '', stamp: '' };
     const wanted = DESIGNS.find((x) => x.id === query.get('design'));
     return wanted && wanted.id !== doc.design ? { ...doc, design: wanted.id, accent: wanted.accents[0] } : doc;
   });
   // ?open=<id> brings back a paper the person kept.
   const id = query.get('open');
   useEffect(() => {
-    if (id) getKept(id).then((k) => k && setD({ ...blank(), ...(k.doc as D) }), () => {});
+    if (id)
+      getKept(id).then(
+        (k) => k && setD({ ...blank(), ...(home(k.doc) as D) }),
+        () => {}
+      );
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
   useEffect(() => {
     try {
-      localStorage.setItem(key, JSON.stringify(d, (k, v) => (typeof v === 'string' && v.startsWith('data:') ? undefined : k === 'logo' ? undefined : v)));
+      localStorage.setItem(
+        key,
+        JSON.stringify(d, (k, v) => (typeof v === 'string' && v.startsWith('data:') ? undefined : k === 'logo' ? undefined : v))
+      );
     } catch {
       /* private window: the draft lasts as long as the tab */
     }
@@ -54,7 +64,10 @@ export function useDraft<D extends Look>(key: string, blank: () => D) {
 export function useQr(text: string, put: (png: string) => void) {
   useEffect(() => {
     let live = true;
-    (text.trim() ? QRCode.toDataURL(text.trim(), { width: 400, margin: 1 }) : Promise.resolve('')).then((p) => live && put(p), () => live && put(''));
+    (text.trim() ? QRCode.toDataURL(text.trim(), { width: 400, margin: 1 }) : Promise.resolve('')).then(
+      (p) => live && put(p),
+      () => live && put('')
+    );
     return () => {
       live = false;
     };
@@ -97,7 +110,7 @@ export function Editor<D extends Look>({ d, put, onType, render, sample, name, w
   const { pathname } = useLocation();
   const tool = usefulAt(pathname);
   const [query, setQuery] = useSearchParams();
-  const [tab, setTab] = useState(query.get('design') || query.get('open') ? tabs[0].name : (first ?? 'Design'));
+  const [tab, setTab] = useState(query.get('design') || query.get('open') ? tabs[0].name : first ?? 'Look');
   const [sheet, setSheet] = useState(false); // phones: the panel slides over the paper
   const [page, setPage] = useState(0);
   const [pages, setPages] = useState(1);
@@ -119,7 +132,12 @@ export function Editor<D extends Look>({ d, put, onType, render, sample, name, w
   const set = (p: Partial<Look>) => put(p as Partial<D>);
   const paper: D = useMemo(() => ({ ...d, signature: marked.signature ? marks().signature : '', stamp: marked.stamp ? marks().stamp : '' }), [d, marked]);
   const small = useMemo(() => DESIGNS.map((x) => render({ d: { ...sample(), from: 'Sample Safaris\nArusha, Tanzania', design: x.id, accent: x.accents[0] }, pro: x.tier === 'pro' })), []); // eslint-disable-line react-hooks/exhaustive-deps
-  const file = name.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '').slice(0, 60) || 'paper';
+  const file =
+    name
+      .toLowerCase()
+      .replace(/[^\p{L}\p{N}]+/gu, '-')
+      .replace(/^-|-$/g, '')
+      .slice(0, 60) || 'paper';
   const openId = query.get('open');
   const now = JSON.stringify(paper);
   useEffect(() => setSaved((s) => (s === now ? s : '')), [now]);
@@ -217,20 +235,29 @@ export function Editor<D extends Look>({ d, put, onType, render, sample, name, w
 
   const all: Tab[] = [
     {
-      name: 'Design',
+      name: 'Look',
+      icon: 'tabler:layout',
+      body: (
+        <div className="ed-designs">
+          {DESIGNS.map((x, i) => (
+            <button key={x.id} type="button" aria-pressed={x.id === d.design} aria-label={`${x.name}, ${x.tier === 'pro' ? 'paid' : 'free'}`} onClick={() => set({ design: x.id, accent: x.accents[0] })}>
+              <span className="ed-shot">
+                <Fit onePage>{small[i]}</Fit>
+              </span>
+              <b>{x.name}</b>
+              <span className={`tier ${x.tier}`}>{x.tier === 'pro' ? 'Paid' : 'Free'}</span>
+            </button>
+          ))}
+        </div>
+      )
+    },
+    {
+      name: 'Colour',
       icon: 'tabler:palette',
       body: (
         <>
-          <div className="ed-designs">
-            {DESIGNS.map((x, i) => (
-              <button key={x.id} type="button" aria-pressed={x.id === d.design} aria-label={`${x.name}, ${x.tier === 'pro' ? 'paid' : 'free'}`} title={x.name} onClick={() => set({ design: x.id, accent: x.accents[0] })}>
-                <Fit onePage>{small[i]}</Fit>
-                {x.tier === 'pro' && <span className="tier pro">Paid</span>}
-              </button>
-            ))}
-          </div>
-          <div className="ed-row">
-            <b>{design.name}</b>
+          <div>
+            <p className="ed-say">Colour of {design.name}</p>
             <div className="ed-swatches" role="group" aria-label="Colour">
               {design.accents.map((c, i) => (
                 <button key={c} type="button" style={{ background: c }} aria-pressed={d.accent === c} aria-label={`Colour ${i + 1}`} onClick={() => set({ accent: c })} />
@@ -238,13 +265,16 @@ export function Editor<D extends Look>({ d, put, onType, render, sample, name, w
             </div>
           </div>
           {design.photo && (
-            <div className="ed-photos">
-              {PHOTOS.map((p) => (
-                <button key={p} type="button" aria-pressed={d.photo === p} aria-label={`Photo: ${p.split('/').pop()!.replace('.jpg', '')}`} onClick={() => set({ photo: p })}>
-                  <img src={p} alt="" />
-                </button>
-              ))}
-              <FileDrop accept={['image/jpeg', 'image/png', 'image/webp']} label="Your own photo" onFiles={(f) => photo(f[0])} />
+            <div>
+              <p className="ed-say">Photo across the top</p>
+              <div className="ed-photos">
+                {PHOTOS.map((p) => (
+                  <button key={p} type="button" aria-pressed={d.photo === p} aria-label={`Photo: ${p.split('/').pop()!.replace('.jpg', '')}`} onClick={() => set({ photo: p })}>
+                    <img src={p} alt="" />
+                  </button>
+                ))}
+                <FileDrop accept={['image/jpeg', 'image/png', 'image/webp']} label="Your own photo" onFiles={(f) => photo(f[0])} />
+              </div>
             </div>
           )}
         </>
@@ -258,7 +288,16 @@ export function Editor<D extends Look>({ d, put, onType, render, sample, name, w
         <>
           <div className="ed-logo">
             {d.logo ? <img src={d.logo} alt="Your logo" /> : <span>No logo yet</span>}
-            <FileDrop accept={['image/png', 'image/jpeg', 'image/webp']} label={d.logo ? 'Change logo' : 'Add your logo'} onFiles={(f) => logoData(f[0]).then((logo) => set({ logo }), (e: Error) => setError(e.message))} />
+            <FileDrop
+              accept={['image/png', 'image/jpeg', 'image/webp']}
+              label={d.logo ? 'Change logo' : 'Add your logo'}
+              onFiles={(f) =>
+                logoData(f[0]).then(
+                  (logo) => set({ logo }),
+                  (e: Error) => setError(e.message)
+                )
+              }
+            />
           </div>
           <MarkPicker on={marked} setOn={setMarked} />
           <p className="desk-note">Save your logo, signature and stamp once in My company, and every paper has them.</p>

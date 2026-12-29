@@ -32,7 +32,7 @@ export const THEMES: Theme[] = [
   { id: 'dusk', name: 'Dusk', tier: 'pro', c: ['#4b2442', '#fff7fb', '#ecc9de', '#fbb584', '#3a1a33', '#341830'] }
 ];
 export const themeOf = (id: string) => THEMES.find((t) => t.id === id) ?? THEMES[0];
-export const SAMPLE_PHOTO = '/papers/photos/guide.jpg';
+export const SAMPLE_PHOTO = '/paper-kit/photos/guide.jpg';
 export const blankCard = (): CardDoc => ({ theme: 'paper', name: '', role: '', company: '', phone: '', whatsapp: '', hello: '', email: '', website: '', address: '', linkedin: '', instagram: '', facebook: '', address2: '', photo: '', logo: '' });
 export const sampleCard = (): CardDoc => ({ ...blankCard(), name: 'Your Name', role: 'Safari guide', company: 'Sample Safaris', phone: '+255 000 000 000', whatsapp: '+255 000 000 000', email: 'hello@example.com', website: 'example.com', address: 'Arusha, Tanzania', instagram: 'example', photo: SAMPLE_PHOTO });
 
@@ -92,7 +92,7 @@ let fonts: Promise<string> | null = null; // the letters travel inside the page,
 const letters = () =>
   (fonts ??= Promise.all(
     [['Card Serif', 400, 'dmserif-400'], ['Card Sans', 400, 'albert-400'], ['Card Sans', 700, 'albert-700']].map(async ([family, weight, file]) => {
-      const b = await (await fetch(`/papers/fonts/${file}.ttf`)).arrayBuffer();
+      const b = await (await fetch(`/paper-kit/fonts/${file}.ttf`)).arrayBuffer();
       let s = '';
       new Uint8Array(b).forEach((x) => (s += String.fromCharCode(x)));
       return `@font-face{font-family:"${family}";font-weight:${weight};font-display:swap;src:url(data:font/ttf;base64,${btoa(s)})}`;
