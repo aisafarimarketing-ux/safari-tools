@@ -4,6 +4,9 @@ import { PDFDocument, StandardFonts, rgb } from 'pdf-lib';
 import { Field, FileDrop, num, save } from '../ui';
 import { Line, totals } from '../service';
 import { company, contactLines } from '../../../../lib/company';
+import { logoData } from '../kit';
+import { safe } from '../pdfdoc';
+import { MarkPicker, Marked, drawCredit, drawMarks, noMarks } from '../marks';
 
 const KINDS = [
   'Invoice',
@@ -20,9 +23,6 @@ const TO: Record<string, string> = {
   Quotation: 'PREPARED FOR'
 };
 const today = () => new Date().toISOString().slice(0, 10);
-// The PDF's built-in font covers Western European letters only; anything else is drawn as "?".
-// ponytail: embed a full font (fontkit + a .ttf) if operators need Swahili diacritics, Cyrillic or CJK.
-const safe = (s: string) => s.replace(/[^\x20-\x7E\xA0-\xFF\n]/g, '?');
 
 export default function Invoice() {
   const [kind, setKind] = useState(KINDS[0]);
@@ -34,7 +34,8 @@ export default function Invoice() {
   const [lines, setLines] = useState<Line[]>([{ text: '', qty: 1, price: 0 }]);
   const [tax, setTax] = useState('0');
   const [notes, setNotes] = useState('');
-  const [logo, setLogo] = useState<File | null>(null);
+  const [logo, setLogo] = useState(() => company().logo);
+  const [marked, setMarked] = useState<Marked>(noMarks);
   const [error, setError] = useState('');
   const t = totals(lines, +tax);
   const setLine = (i: number, patch: Partial<Line>) =>
@@ -82,10 +83,7 @@ export default function Invoice() {
       };
 
       if (logo) {
-        const bytes = await logo.arrayBuffer();
-        const img = /png$/i.test(logo.type)
-          ? await pdf.embedPng(bytes)
-          : await pdf.embedJpg(bytes);
+        const img = await pdf.embedPng(logo); // logoData always gives a PNG
         const s = Math.min(150 / img.width, 60 / img.height);
         page.drawImage(img, {
           x: L,
@@ -154,12 +152,13 @@ export default function Invoice() {
         text(num(t.tax), R, y, { right: true });
       }
       y -= 22;
-      text(kind === 'Receipt' ? 'Paid' : 'Total', 460, y, {
+      const sum = `${currency} ${num(t.total)}`;
+      text(kind === 'Receipt' ? 'Paid' : 'Total', Math.min(460, R - bold.widthOfTextAtSize(sum, 13) - 14), y, {
         b: true,
         size: 13,
         right: true
       });
-      text(`${currency} ${num(t.total)}`, R, y, {
+      text(sum, R, y, {
         b: true,
         size: 13,
         right: true
@@ -172,6 +171,10 @@ export default function Invoice() {
           .slice(0, 8)
           .forEach((row, i) => text(row.slice(0, 95), L, y - 16 - i * 14));
       }
+      if ((marked.signature || marked.stamp) && y - (notes.trim() ? 16 + Math.min(safe(notes).split('\n').length, 8) * 14 : 0) < 142)
+        throw new Error('There is no room left for your signature. Use fewer lines or shorter notes.');
+      await drawMarks(pdf, page, marked, L, 44);
+      drawCredit(pdf, font);
       save(
         new Blob([(await pdf.save()) as BlobPart], { type: 'application/pdf' }),
         `${kind.toLowerCase().replace(/ /g, '-')}-${number || date}.pdf`
@@ -305,8 +308,9 @@ export default function Invoice() {
           <FileDrop
             accept={['image/png', 'image/jpeg']}
             label={logo ? 'Change logo' : 'Add your logo'}
-            onFiles={(f) => setLogo(f[0])}
+            onFiles={(f) => logoData(f[0]).then(setLogo, (e: Error) => setError(e.message))}
           />
+          <MarkPicker on={marked} setOn={setMarked} />
         </div>
         <div className="desk-out">
           <h2>{kind === 'Receipt' ? 'Paid' : 'Total'}</h2>

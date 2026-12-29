@@ -1,0 +1,938 @@
+{
+ "_note": "The one list of free tools. Names, sentences, doors, tabs, offers and old addresses all come from here. Made from the decisions of 2026-12-29.",
+ "groups": [
+  {
+   "id": "get-paid",
+   "name": "Get paid",
+   "colour": "var(--yellow)",
+   "icon": "tabler:cash"
+  },
+  {
+   "id": "guest",
+   "name": "Guest on the way",
+   "colour": "var(--coral)",
+   "icon": "tabler:plane-arrival"
+  },
+  {
+   "id": "be-found",
+   "name": "Be found",
+   "colour": "var(--lavender)",
+   "icon": "tabler:speakerphone"
+  },
+  {
+   "id": "fix-file",
+   "name": "Fix a file",
+   "colour": "var(--blue)",
+   "icon": "tabler:file-pencil"
+  },
+  {
+   "id": "fix-photo",
+   "name": "Fix a photo",
+   "colour": "var(--orange)",
+   "icon": "tabler:photo-edit"
+  }
+ ],
+ "tools": [
+  {
+   "path": "desk/invoice",
+   "group": "get-paid",
+   "name": "Invoice, quote and receipt",
+   "line": "Fill in the lines. Download an invoice, quote, receipt or purchase order with your logo on it.",
+   "get": "PDF",
+   "icon": "tabler:file-invoice",
+   "door": true,
+   "keep": "Saved clients, numbering that continues, a link the client can open",
+   "offer": {
+    "line": "Send the whole trip as a proposal, with photos, a map and the price. That is Safari Studio.",
+    "button": "See Safari Studio",
+    "to": "/products/safari-studio"
+   }
+  },
+  {
+   "path": "desk/signature-stamp",
+   "group": "get-paid",
+   "name": "Signature and stamp maker",
+   "line": "Draw or upload your signature, make your company stamp, and use both on every paper.",
+   "get": "PNG",
+   "icon": "tabler:signature",
+   "door": true,
+   "keep": "Saved once, used on every document",
+   "offer": {
+    "line": "Asking someone else to sign, with a record, is on our list. Would it help you?",
+    "button": "Tell us",
+    "to": "/enquiry"
+   }
+  },
+  {
+   "path": "desk/quote-margin",
+   "group": "get-paid",
+   "name": "Quote and margin",
+   "line": "Type your cost. See the price to quote, with your margin and the agent’s commission.",
+   "get": "Answer",
+   "icon": "tabler:percentage",
+   "door": false,
+   "offer": {
+    "line": "Price a safari day by day, with park fees and a source for every figure.",
+    "button": "See Safari Pricing Intelligence",
+    "to": "/products/safari-pricing-intelligence"
+   }
+  },
+  {
+   "path": "desk/pay-card",
+   "group": "get-paid",
+   "name": "How to pay us card",
+   "line": "Your bank and mobile money details on one clean page.",
+   "get": "PDF",
+   "icon": "tabler:building-bank",
+   "door": true,
+   "keep": "Attached to every invoice",
+   "offer": {
+    "line": "Send the whole trip as a proposal, with photos, a map and the price. That is Safari Studio.",
+    "button": "See Safari Studio",
+    "to": "/products/safari-studio"
+   }
+  },
+  {
+   "path": "desk/deposit-balance",
+   "group": "get-paid",
+   "name": "Deposit and balance",
+   "line": "See the deposit, what the guest has paid and what is still to pay.",
+   "get": "Answer",
+   "icon": "tabler:coins",
+   "door": false,
+   "keep": "Reminders before the balance is due",
+   "offer": {
+    "line": "Safari Studio puts the price, the deposit and the trip in one proposal the client can open.",
+    "button": "See Safari Studio",
+    "to": "/products/safari-studio"
+   }
+  },
+  {
+   "path": "desk/currency",
+   "group": "get-paid",
+   "name": "Dollars to shillings",
+   "line": "Change dollars, euros and pounds to East African shillings at today’s reference rate.",
+   "get": "Answer",
+   "icon": "tabler:currency-dollar",
+   "door": false
+  },
+  {
+   "path": "desk/rates-change",
+   "group": "get-paid",
+   "name": "Raise or lower rates",
+   "line": "Paste your rates, move every price by a percentage, round them, take them back.",
+   "get": "Excel",
+   "icon": "tabler:trending-up",
+   "door": true,
+   "keep": "Rate sheets kept by season",
+   "offer": {
+    "line": "Turn your rates into a clean document agents can trust, in their language.",
+    "button": "See SafariRate",
+    "to": "/products/safarirate"
+   }
+  },
+  {
+   "path": "desk/pdf-to-excel",
+   "group": "get-paid",
+   "name": "Rate sheet PDF to Excel",
+   "line": "Drop a PDF rate sheet. Get the tables in Excel, ready to check.",
+   "get": "Excel",
+   "icon": "tabler:table-export",
+   "door": true,
+   "keep": "Every supplier’s sheet kept in one place",
+   "offer": {
+    "line": "Turn your rates into a clean document agents can trust, in their language.",
+    "button": "See SafariRate",
+    "to": "/products/safarirate"
+   }
+  },
+  {
+   "path": "desk/guest-voucher",
+   "group": "guest",
+   "name": "Guest voucher",
+   "line": "Make the voucher a camp or supplier needs: guests, dates and what is booked.",
+   "get": "PDF",
+   "icon": "tabler:ticket",
+   "door": true,
+   "keep": "Voucher numbers, reuse a past trip",
+   "offer": {
+    "line": "Send the whole trip as a proposal, with photos, a map and the price. That is Safari Studio.",
+    "button": "See Safari Studio",
+    "to": "/products/safari-studio"
+   }
+  },
+  {
+   "path": "desk/itinerary",
+   "group": "guest",
+   "name": "Day by day itinerary",
+   "line": "Type the days. Get a clean itinerary with your logo.",
+   "get": "PDF",
+   "icon": "tabler:route",
+   "door": true,
+   "keep": "Photos, maps and prices: that is Safari Studio",
+   "offer": {
+    "line": "Add photos, a map and prices to these days, and send one link. That is Safari Studio.",
+    "button": "See Safari Studio",
+    "to": "/products/safari-studio"
+   }
+  },
+  {
+   "path": "desk/rooming-list",
+   "group": "guest",
+   "name": "Rooming list",
+   "line": "List rooms and guests. Send the camp a clean rooming list.",
+   "get": "PDF",
+   "icon": "tabler:bed",
+   "door": true,
+   "keep": "Reuse groups, share a live list",
+   "offer": {
+    "line": "This booking is also a trip. Send it as a proposal, with photos and a map, in Safari Studio.",
+    "button": "See Safari Studio",
+    "to": "/products/safari-studio"
+   }
+  },
+  {
+   "path": "desk/templates",
+   "group": "guest",
+   "name": "Forms and checklists",
+   "line": "Twenty office papers in your own look: waiver, registration, dietary form and more.",
+   "get": "PDF, Word",
+   "icon": "tabler:clipboard-check",
+   "door": true,
+   "keep": "Guests fill the form on a phone, answers saved",
+   "offer": {
+    "line": "Check guests in, in two minutes, with a house guide on their own phone.",
+    "button": "See KaribuLink",
+    "to": "/products/karibulink"
+   }
+  },
+  {
+   "path": "desk/room-card",
+   "group": "guest",
+   "name": "Room and tent cards",
+   "line": "The small cards a camp leaves in a room: towels, coffee, who to call.",
+   "get": "Print",
+   "icon": "tabler:tent",
+   "door": true,
+   "offer": {
+    "line": "Check guests in, in two minutes, with a house guide on their own phone.",
+    "button": "See KaribuLink",
+    "to": "/products/karibulink"
+   }
+  },
+  {
+   "path": "desk/pickup-sign",
+   "group": "guest",
+   "name": "Airport pickup sign",
+   "line": "The name sign your driver holds. Print it, or show it on a tablet.",
+   "get": "Print",
+   "icon": "tabler:plane-arrival",
+   "door": true,
+   "offer": {
+    "line": "Send the whole trip as a proposal, with photos, a map and the price. That is Safari Studio.",
+    "button": "See Safari Studio",
+    "to": "/products/safari-studio"
+   }
+  },
+  {
+   "path": "desk/world-clock",
+   "group": "guest",
+   "name": "Guest time",
+   "line": "Pick a time here. See what time it is for your guest.",
+   "get": "Answer",
+   "icon": "tabler:clock-hour-4",
+   "door": false
+  },
+  {
+   "path": "desk/nights-and-ages",
+   "group": "guest",
+   "name": "Nights and child ages",
+   "line": "Count the nights, and each child’s age on arrival day.",
+   "get": "Answer",
+   "icon": "tabler:moon",
+   "door": false,
+   "offer": {
+    "line": "Send the whole trip as a proposal, with photos, a map and the price. That is Safari Studio.",
+    "button": "See Safari Studio",
+    "to": "/products/safari-studio"
+   },
+   "tabs": [
+    [
+     "desk/nights-and-ages",
+     "Nights and ages"
+    ],
+    [
+     "time/time-between-dates",
+     "Between two dates"
+    ]
+   ]
+  },
+  {
+   "path": "desk/guest-units",
+   "group": "guest",
+   "name": "Miles, pounds and Fahrenheit",
+   "line": "Turn kilometres, kilos and Celsius into what your guest uses.",
+   "get": "Answer",
+   "icon": "tabler:ruler-2",
+   "door": false
+  },
+  {
+   "path": "desk/wifi-qr",
+   "group": "guest",
+   "name": "Guest Wi-Fi card",
+   "line": "Guests point a phone and they are online. No password to spell.",
+   "get": "Print",
+   "icon": "tabler:wifi",
+   "door": true,
+   "offer": {
+    "line": "Check guests in, in two minutes, with a house guide on their own phone.",
+    "button": "See KaribuLink",
+    "to": "/products/karibulink"
+   }
+  },
+  {
+   "path": "desk/business-kit",
+   "group": "be-found",
+   "name": "Safari business kit",
+   "line": "Type your details once. Get a card, QR, email signature and more that match.",
+   "get": "PDF, PNG",
+   "icon": "tabler:briefcase-2",
+   "door": true,
+   "keep": "Change your details once, everything updates",
+   "offer": {
+    "line": "One trip can become a week of posts. We are shaping that app now. Would it help you?",
+    "button": "Tell us",
+    "to": "/enquiry"
+   }
+  },
+  {
+   "path": "desk/poster",
+   "group": "be-found",
+   "name": "Post and poster maker",
+   "line": "Type your words, drop in a photo, download a poster or post.",
+   "get": "PNG, PDF",
+   "icon": "tabler:typography",
+   "door": true,
+   "keep": "Saved designs, a week of posts",
+   "offer": {
+    "line": "One trip can become a week of posts. We are shaping that app now. Would it help you?",
+    "button": "Tell us",
+    "to": "/enquiry"
+   }
+  },
+  {
+   "path": "desk/whatsapp-messages",
+   "group": "be-found",
+   "name": "WhatsApp messages ready to send",
+   "line": "Booking confirmed, payment reminder, how was your safari: copy and send.",
+   "get": "Copy",
+   "icon": "tabler:message-2-share",
+   "door": false,
+   "offer": {
+    "line": "WhatsApp, email and chat in one team inbox is one of our next apps. Would it help you?",
+    "button": "Tell us",
+    "to": "/enquiry"
+   }
+  },
+  {
+   "path": "desk/email-signature",
+   "group": "be-found",
+   "name": "Email signature",
+   "line": "A tidy signature with your logo, phone and WhatsApp. Copy and paste it.",
+   "get": "Copy",
+   "icon": "tabler:mail-star",
+   "door": true,
+   "keep": "One look for the whole team",
+   "offer": {
+    "line": "One trip can become a week of posts. We are shaping that app now. Would it help you?",
+    "button": "Tell us",
+    "to": "/enquiry"
+   }
+  },
+  {
+   "path": "desk/social-sizes",
+   "group": "be-found",
+   "name": "One photo, every social",
+   "line": "One photo framed for Instagram, Facebook, YouTube and WhatsApp status.",
+   "get": "PNG, zip",
+   "icon": "tabler:photo-share",
+   "door": false,
+   "offer": {
+    "line": "One trip can become a week of posts. We are shaping that app now. Would it help you?",
+    "button": "Tell us",
+    "to": "/enquiry"
+   },
+   "tabs": [
+    [
+     "desk/social-sizes",
+     "Every size"
+    ],
+    [
+     "desk/photo-circle-square",
+     "Circle or square"
+    ]
+   ]
+  },
+  {
+   "path": "desk/email-designer",
+   "group": "be-found",
+   "name": "Email designer",
+   "line": "Seven emails operators send each year. Fill in yours and send it.",
+   "get": "Copy, HTML",
+   "icon": "tabler:mail-cog",
+   "door": true,
+   "keep": "Contact list and sending",
+   "offer": {
+    "line": "We plan an app that sends news to your past guests, with permission built in. Would it help you?",
+    "button": "Tell us",
+    "to": "/enquiry"
+   }
+  },
+  {
+   "path": "desk/flip-book",
+   "group": "be-found",
+   "name": "Brochure as a flip book",
+   "line": "Turn a PDF brochure into a book with pages that turn.",
+   "get": "File",
+   "icon": "tabler:book-2",
+   "door": true,
+   "keep": "We host it: one link, always the newest version",
+   "offer": {
+    "line": "Send the whole trip as a proposal, with photos, a map and the price. That is Safari Studio.",
+    "button": "See Safari Studio",
+    "to": "/products/safari-studio"
+   }
+  },
+  {
+   "path": "desk/review-qr",
+   "group": "be-found",
+   "name": "Ask for a review",
+   "line": "A QR card for the vehicle or front desk. Guests scan and review.",
+   "get": "Print",
+   "icon": "tabler:star",
+   "door": true,
+   "keep": "See how many people scanned",
+   "offer": {
+    "line": "Check guests in, in two minutes, with a house guide on their own phone.",
+    "button": "See KaribuLink",
+    "to": "/products/karibulink"
+   }
+  },
+  {
+   "path": "desk/contact-qr",
+   "group": "be-found",
+   "name": "My card as a QR",
+   "line": "One code saves you to any phone.",
+   "get": "PNG",
+   "icon": "tabler:id-badge-2",
+   "door": true,
+   "keep": "Change your number without a new print",
+   "offer": {
+    "line": "Scanning a whole fair of cards is one of our next apps. Would it help you?",
+    "button": "Tell us",
+    "to": "/enquiry"
+   }
+  },
+  {
+   "path": "desk/factsheet-qr",
+   "group": "be-found",
+   "name": "QR for a fact sheet or menu",
+   "line": "One code opens your fact sheet, rates, menu or any link.",
+   "get": "Print",
+   "icon": "tabler:qrcode",
+   "door": true,
+   "keep": "We host the file, so the code never goes stale",
+   "offer": {
+    "line": "Check guests in, in two minutes, with a house guide on their own phone.",
+    "button": "See KaribuLink",
+    "to": "/products/karibulink"
+   },
+   "tabs": [
+    [
+     "desk/factsheet-qr",
+     "Card with a QR"
+    ],
+    [
+     "image-generic/qr-code",
+     "Any other QR"
+    ]
+   ]
+  },
+  {
+   "path": "desk/whatsapp-link",
+   "group": "be-found",
+   "name": "WhatsApp link and QR",
+   "line": "A link that opens a chat with you, first message already written.",
+   "get": "Link, PNG",
+   "icon": "tabler:brand-whatsapp",
+   "door": false,
+   "offer": {
+    "line": "WhatsApp, email and chat in one team inbox is one of our next apps. Would it help you?",
+    "button": "Tell us",
+    "to": "/enquiry"
+   }
+  },
+  {
+   "path": "desk/card-scanner",
+   "group": "be-found",
+   "name": "Business card scanner",
+   "line": "Photograph a card. Save the contact.",
+   "get": "Contact",
+   "icon": "tabler:scan",
+   "door": true,
+   "keep": "A whole fair of cards, kept and sorted",
+   "offer": {
+    "line": "Scanning a whole fair of cards is one of our next apps. Would it help you?",
+    "button": "Tell us",
+    "to": "/enquiry"
+   }
+  },
+  {
+   "path": "desk/sign-pdf",
+   "group": "fix-file",
+   "name": "Sign a PDF",
+   "line": "Open a contract, place your signature and stamp, send it back.",
+   "get": "PDF",
+   "icon": "tabler:writing-sign",
+   "door": true,
+   "keep": "Ask someone else to sign, with a record",
+   "offer": {
+    "line": "Asking someone else to sign, with a record, is on our list. Would it help you?",
+    "button": "Tell us",
+    "to": "/enquiry"
+   }
+  },
+  {
+   "path": "pdf/merge-pdf",
+   "group": "fix-file",
+   "name": "Join PDFs",
+   "line": "Put several PDFs into one, in the order you want.",
+   "get": "PDF",
+   "icon": "tabler:files",
+   "door": false,
+   "tabs": [
+    [
+     "pdf/merge-pdf",
+     "Join"
+    ],
+    [
+     "pdf/rotate-pdf",
+     "Turn the pages"
+    ]
+   ]
+  },
+  {
+   "path": "pdf/compress-pdf",
+   "group": "fix-file",
+   "name": "Make a PDF smaller",
+   "line": "Small enough for email or WhatsApp.",
+   "get": "PDF",
+   "icon": "tabler:arrows-minimize",
+   "door": false
+  },
+  {
+   "path": "pdf/editor",
+   "group": "fix-file",
+   "name": "Fill or edit a PDF",
+   "line": "Type on a PDF, fill its boxes, highlight.",
+   "get": "PDF",
+   "icon": "tabler:forms",
+   "door": false,
+   "keep": "Keep and reuse your filled forms",
+   "offer": {
+    "line": "Asking someone else to sign, with a record, is on our list. Would it help you?",
+    "button": "Tell us",
+    "to": "/enquiry"
+   },
+   "tabs": [
+    [
+     "pdf/editor",
+     "Fill or edit"
+    ],
+    [
+     "pdf/form-pdf",
+     "Make a form with boxes"
+    ]
+   ]
+  },
+  {
+   "path": "pdf/split-pdf",
+   "group": "fix-file",
+   "name": "Split a PDF",
+   "line": "Take out only the pages you need.",
+   "get": "PDF",
+   "icon": "tabler:cut",
+   "door": false,
+   "tabs": [
+    [
+     "pdf/split-pdf",
+     "Take pages out"
+    ],
+    [
+     "pdf/pdf-to-png",
+     "Pages as pictures"
+    ],
+    [
+     "pdf/extract-image-from-pdf",
+     "Pictures inside it"
+    ]
+   ]
+  },
+  {
+   "path": "desk/pdf-watermark",
+   "group": "fix-file",
+   "name": "Stamp and number a PDF",
+   "line": "Write CONFIDENTIAL or DRAFT on every page, and add page numbers.",
+   "get": "PDF",
+   "icon": "tabler:rubber-stamp",
+   "door": false,
+   "tabs": [
+    [
+     "desk/pdf-watermark",
+     "Stamp a word"
+    ],
+    [
+     "desk/pdf-page-numbers",
+     "Number the pages"
+    ]
+   ]
+  },
+  {
+   "path": "pdf/protect-pdf",
+   "group": "fix-file",
+   "name": "Lock a PDF",
+   "line": "Put a password on rates or passports before you send them.",
+   "get": "PDF",
+   "icon": "tabler:lock",
+   "door": false
+  },
+  {
+   "path": "pdf/convert-to-pdf",
+   "group": "fix-file",
+   "name": "Photos to PDF",
+   "line": "Turn passport or receipt photos into one PDF.",
+   "get": "PDF",
+   "icon": "tabler:camera",
+   "door": false
+  },
+  {
+   "path": "image-generic/image-to-text",
+   "group": "fix-file",
+   "name": "Photo to text",
+   "line": "Read the words out of a photo or scan.",
+   "get": "Copy",
+   "icon": "tabler:text-scan-2",
+   "door": false
+  },
+  {
+   "path": "desk/zip-files",
+   "group": "fix-file",
+   "name": "Zip and unzip",
+   "line": "Many files in one, or open a zip you were sent.",
+   "get": "Zip",
+   "icon": "tabler:file-zip",
+   "door": false,
+   "tabs": [
+    [
+     "desk/zip-files",
+     "Make a zip"
+    ],
+    [
+     "desk/unzip-file",
+     "Open a zip"
+    ]
+   ]
+  },
+  {
+   "path": "desk/clean-list",
+   "group": "fix-file",
+   "name": "Clean a contact list",
+   "line": "Paste a messy list. Remove doubles, sort it, pull out the emails.",
+   "get": "Copy, Excel",
+   "icon": "tabler:list-check",
+   "door": true,
+   "offer": {
+    "line": "We plan an app that sends news to your past guests, with permission built in. Would it help you?",
+    "button": "Tell us",
+    "to": "/enquiry"
+   }
+  },
+  {
+   "path": "image-generic/compress",
+   "group": "fix-photo",
+   "name": "Make photos smaller",
+   "line": "Shrink one photo or a hundred, and keep them sharp.",
+   "get": "JPG, PNG",
+   "icon": "tabler:photo-down",
+   "door": false,
+   "tabs": [
+    [
+     "image-generic/compress",
+     "Make it smaller"
+    ],
+    [
+     "image-generic/resize",
+     "Choose the exact size"
+    ]
+   ]
+  },
+  {
+   "path": "desk/cut-out",
+   "group": "fix-photo",
+   "name": "Remove a photo background",
+   "line": "Cut out a logo, a vehicle or a person.",
+   "get": "PNG",
+   "icon": "tabler:background",
+   "door": false,
+   "offer": {
+    "line": "One trip can become a week of posts. We are shaping that app now. Would it help you?",
+    "button": "Tell us",
+    "to": "/enquiry"
+   },
+   "tabs": [
+    [
+     "desk/cut-out",
+     "Any photo"
+    ],
+    [
+     "image-generic/create-transparent",
+     "Logo on a plain colour"
+    ]
+   ]
+  },
+  {
+   "path": "converters/convert-to-jpg",
+   "group": "fix-photo",
+   "name": "Change photo type",
+   "line": "iPhone photos to JPG, JPG to PNG, and back.",
+   "get": "JPG, PNG",
+   "icon": "tabler:photo-cog",
+   "door": false,
+   "tabs": [
+    [
+     "converters/convert-to-jpg",
+     "To JPG"
+    ],
+    [
+     "png/convert-jgp-to-png",
+     "To PNG"
+    ],
+    [
+     "converters/convert-to-webp",
+     "To WebP"
+    ]
+   ]
+  },
+  {
+   "path": "image-generic/editor",
+   "group": "fix-photo",
+   "name": "Photo editor",
+   "line": "Crop, turn, brighten and write on a photo.",
+   "get": "PNG",
+   "icon": "tabler:brush",
+   "door": false,
+   "offer": {
+    "line": "One trip can become a week of posts. We are shaping that app now. Would it help you?",
+    "button": "Tell us",
+    "to": "/enquiry"
+   },
+   "tabs": [
+    [
+     "image-generic/editor",
+     "Editor"
+    ],
+    [
+     "image-generic/crop",
+     "Crop"
+    ],
+    [
+     "image-generic/rotate",
+     "Turn"
+    ],
+    [
+     "image-generic/change-colors",
+     "Change a colour"
+    ],
+    [
+     "image-generic/change-opacity",
+     "See-through"
+    ]
+   ]
+  },
+  {
+   "path": "image-generic/watermark",
+   "group": "fix-photo",
+   "name": "Put your logo on photos",
+   "line": "Mark a whole folder of photos with your name or logo.",
+   "get": "PNG, zip",
+   "icon": "tabler:copyright",
+   "door": true,
+   "offer": {
+    "line": "One trip can become a week of posts. We are shaping that app now. Would it help you?",
+    "button": "Tell us",
+    "to": "/enquiry"
+   }
+  },
+  {
+   "path": "desk/photo-location",
+   "group": "fix-photo",
+   "name": "Remove location from photos",
+   "line": "Take out where a photo was taken before you post it.",
+   "get": "JPG",
+   "icon": "tabler:map-pin-off",
+   "door": false
+  },
+  {
+   "path": "video/compress",
+   "group": "fix-photo",
+   "name": "Video small enough for WhatsApp",
+   "line": "Cut a video and shrink it so it sends.",
+   "get": "MP4",
+   "icon": "tabler:video",
+   "door": false,
+   "offer": {
+    "line": "Turn an itinerary into a short film for every social network.",
+    "button": "See Safari Video Studio",
+    "to": "/products/safari-video-studio"
+   },
+   "tabs": [
+    [
+     "video/compress",
+     "Make it smaller"
+    ],
+    [
+     "video/trim",
+     "Cut a part"
+    ],
+    [
+     "video/resize",
+     "Change the size"
+    ]
+   ]
+  }
+ ],
+ "moved": {
+  "time/time-between-dates": "desk/nights-and-ages?do=time-between-dates",
+  "desk/photo-circle-square": "desk/social-sizes?do=photo-circle-square",
+  "image-generic/qr-code": "desk/factsheet-qr?do=qr-code",
+  "pdf/rotate-pdf": "pdf/merge-pdf?do=rotate-pdf",
+  "pdf/form-pdf": "pdf/editor?do=form-pdf",
+  "pdf/pdf-to-png": "pdf/split-pdf?do=pdf-to-png",
+  "pdf/extract-image-from-pdf": "pdf/split-pdf?do=extract-image-from-pdf",
+  "desk/pdf-page-numbers": "desk/pdf-watermark?do=pdf-page-numbers",
+  "desk/unzip-file": "desk/zip-files?do=unzip-file",
+  "image-generic/resize": "image-generic/compress?do=resize",
+  "image-generic/create-transparent": "desk/cut-out?do=create-transparent",
+  "png/convert-jgp-to-png": "converters/convert-to-jpg?do=convert-jgp-to-png",
+  "converters/convert-to-webp": "converters/convert-to-jpg?do=convert-to-webp",
+  "image-generic/crop": "image-generic/editor?do=crop",
+  "image-generic/rotate": "image-generic/editor?do=rotate",
+  "image-generic/change-colors": "image-generic/editor?do=change-colors",
+  "image-generic/change-opacity": "image-generic/editor?do=change-opacity",
+  "video/trim": "video/compress?do=trim",
+  "video/resize": "video/compress?do=resize",
+  "png/compress-png": "image-generic/compress",
+  "list/find-most-popular": "desk/clean-list",
+  "list/find-unique": "desk/clean-list",
+  "list/sort": "desk/clean-list",
+  "string/email-extractor": "desk/clean-list",
+  "string/join": "desk/clean-list",
+  "string/remove-duplicate-lines": "desk/clean-list",
+  "string/split": "desk/clean-list"
+ },
+ "gone": [
+  "audio/change-speed",
+  "audio/extract-audio",
+  "audio/merge-audio",
+  "audio/trim",
+  "converters/audio-converter",
+  "converters/video-to-gif",
+  "csv/change-csv-separator",
+  "csv/csv-rows-to-columns",
+  "csv/csv-to-json",
+  "csv/csv-to-tsv",
+  "csv/csv-to-xml",
+  "csv/csv-to-yaml",
+  "csv/find-incomplete-csv-records",
+  "csv/insert-csv-columns",
+  "csv/swap-csv-columns",
+  "csv/transpose-csv",
+  "csv/tsv-to-json",
+  "desk/notes",
+  "desk/voice-note",
+  "desk/whiteboard",
+  "gif/change-speed",
+  "gif/images-to-gif",
+  "image-generic/split-to-pages",
+  "json/escape-json",
+  "json/json-comparison",
+  "json/json-to-csv",
+  "json/json-to-xml",
+  "json/minify",
+  "json/prettify",
+  "json/sort",
+  "json/stringify",
+  "json/validateJson",
+  "list/chunk",
+  "list/duplicate",
+  "list/reverse",
+  "list/rotate",
+  "list/shuffle",
+  "list/truncate",
+  "list/unwrap",
+  "list/wrap",
+  "number/arithmetic-sequence",
+  "number/byte-converter",
+  "number/generate",
+  "number/number-to-words",
+  "number/random-number-generator",
+  "number/random-port-generator",
+  "number/sum",
+  "pdf/pdf-to-epub",
+  "string/base64",
+  "string/censor",
+  "string/create-palindrome",
+  "string/extract-substring",
+  "string/hidden-character-detector",
+  "string/palindrome",
+  "string/password-generator",
+  "string/quote",
+  "string/randomize-case",
+  "string/repeat",
+  "string/replacer",
+  "string/reverse",
+  "string/rot13",
+  "string/rotate",
+  "string/slug-generator",
+  "string/statistics",
+  "string/table-text-converter",
+  "string/text-compare",
+  "string/to-morse",
+  "string/truncate",
+  "string/unicode",
+  "string/uppercase",
+  "string/url-decode-string",
+  "string/url-editor",
+  "string/url-encode-string",
+  "time/check-leap-years",
+  "time/convert-days-to-hours",
+  "time/convert-hours-to-days",
+  "time/convert-seconds-to-time",
+  "time/convert-time-to-decimal",
+  "time/convert-time-to-seconds",
+  "time/convert-unix-to-date",
+  "time/crontab-guru",
+  "time/date-weekday-calculator",
+  "time/discord-timestamp",
+  "time/truncate-clock-time",
+  "video/add-audio",
+  "video/change-speed",
+  "video/crop-video",
+  "video/flip",
+  "video/loop",
+  "video/merge-video",
+  "video/rotate",
+  "xml/xml-beautifier",
+  "xml/xml-validator"
+ ]
+}

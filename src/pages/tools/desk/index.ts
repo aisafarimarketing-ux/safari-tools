@@ -33,6 +33,13 @@ import { tool as pickupSign } from './pickup-sign/meta';
 import { tool as depositBalance } from './deposit-balance/meta';
 import { tool as factsheetQr } from './factsheet-qr/meta';
 import { tool as roomCard } from './room-card/meta';
+import { tool as signatureStamp } from './signature-stamp/meta';
+import { tool as signPdf } from './sign-pdf/meta';
+import { tool as itinerary } from './itinerary/meta';
+import { tool as cutOut } from './cut-out/meta';
+import { tool as whatsappMessages } from './whatsapp-messages/meta';
+import { tool as payCard } from './pay-card/meta';
+import { tool as cleanList } from './clean-list/meta';
 
 // Order = the order an operator meets them on the Safari desk page.
 export const deskTools = [
@@ -70,5 +77,12 @@ export const deskTools = [
   pickupSign,
   depositBalance,
   factsheetQr,
-  roomCard
+  roomCard,
+  signatureStamp,
+  signPdf,
+  itinerary,
+  cutOut,
+  whatsappMessages,
+  payCard,
+  cleanList
 ];

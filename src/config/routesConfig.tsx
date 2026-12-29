@@ -1,31 +1,18 @@
 import { Navigate, RouteObject } from 'react-router-dom';
 import { lazy } from 'react';
+import useful from './useful.json';
 
-const Home = lazy(() => import('../pages/home'));
-const ToolsByCategory = lazy(() => import('../pages/tools-by-category'));
-const JobPage = lazy(() => import('../pages/job'));
+const FreeTools = lazy(() => import('../pages/free-tools'));
+const MyCompany = lazy(() => import('../pages/my-company'));
+
+// The real domain also sends these on before the page loads (edge/front.js). This covers links inside the app.
+const moved = Object.entries(useful.moved).map(([from, to]) => ({ path: '/' + from, element: <Navigate to={'/' + to} replace /> }));
 
 const routes: RouteObject[] = [
-  {
-    path: '/',
-    element: <Home />
-  },
-  {
-    path: '/tools',
-    element: <ToolsByCategory />
-  },
-  {
-    path: '/categories/:categoryName',
-    element: <ToolsByCategory />
-  },
-  {
-    path: '/jobs/:jobId',
-    element: <JobPage />
-  },
-  {
-    path: '*',
-    element: <Navigate to="404" />
-  }
+  { path: '/tools', element: <FreeTools /> },
+  { path: '/my-company', element: <MyCompany /> },
+  ...moved,
+  { path: '*', element: <Navigate to="/tools" replace /> }
 ];
 
 export default routes;

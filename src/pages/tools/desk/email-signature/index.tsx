@@ -3,6 +3,7 @@ import { Icon } from '@iconify/react';
 import { Field } from '../ui';
 import { Sig, signatureHtml } from '../people';
 import { markToolUsed } from '../../../../lib/safari';
+import { throughDoor } from '../../../../lib/folder';
 
 const empty: Sig = { name: '', title: '', company: '', phone: '', whatsapp: '', email: '', website: '', logo: '', colour: '#b53700' };
 const KEY = 'desk.signature';
@@ -71,10 +72,10 @@ export default function EmailSignature() {
           <>
             <iframe className="desk-sig" title="Preview of the signature" sandbox="" srcDoc={`<body style="margin:16px;background:#ffffff">${html}</body>`} />
             <div className="desk-actions">
-              <button className="press btn btn-ink" onClick={() => copy(true)}>
+              <button className="press btn btn-ink" onClick={() => throughDoor(() => void copy(true))}>
                 <Icon icon={copied === 'rich' ? 'tabler:check' : 'tabler:copy'} width={20} /> {copied === 'rich' ? 'Copied' : 'Copy signature'}
               </button>
-              <button className="tactile desk-mini" onClick={() => copy(false)}>
+              <button className="tactile desk-mini" onClick={() => throughDoor(() => void copy(false))}>
                 {copied === 'html' ? 'Copied' : 'Copy the HTML'}
               </button>
             </div>

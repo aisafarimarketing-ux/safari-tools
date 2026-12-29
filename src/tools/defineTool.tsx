@@ -48,6 +48,8 @@ export interface DefinedTool {
   icon: IconifyIcon | string;
   keywords: string[];
   component: () => JSX.Element;
+  /** The tool without its page, so another tool can show it as a tab. */
+  raw: LazyExoticComponent<JSXElementConstructor<ToolComponentProps>>;
   userTypes?: UserType[];
 }
 
@@ -73,6 +75,7 @@ export const defineTool = (
     shortDescription: i18n.shortDescription,
     keywords,
     userTypes: i18n.userTypes,
+    raw: component,
     component: function ToolComponent() {
       const { t } = useTranslation(validNamespaces);
       return (

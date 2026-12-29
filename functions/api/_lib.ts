@@ -1,10 +1,7 @@
-// Shared bits for the Pages Functions. Every binding is optional so staging runs before
-// the founder creates D1 / Turnstile. Nothing here stores file data, IPs or cookies.
+// Shared bits for the Pages Functions. The database is optional, so a copy without it still runs.
+// The tools never send files here, and no IPs or cookies are stored.
 export interface Env {
-  DB?: D1Like; // D1 "safari-tools" (optional): daily counters + lead events (no PII)
-  TURNSTILE_SECRET?: string; // secret, set with `wrangler pages secret put`
-  LEAD_FORWARD?: string; // "on" = forward leads to Card Desk (production only)
-  HQ_SIGNUP_URL?: string; // default https://safaritechlab.com/api/apps-signup
+  DB?: D1Like; // D1 "safari-tools" (optional): daily counters, votes, requests, and the companies that said who they are
 }
 interface D1Like {
   prepare(q: string): { bind(...v: unknown[]): { run(): Promise<unknown>; all(): Promise<{ results: Record<string, unknown>[] }> } };

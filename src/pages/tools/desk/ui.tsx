@@ -1,6 +1,7 @@
-import { ReactNode, useEffect, useRef, useState } from 'react';
+import { ReactNode, useRef, useState } from 'react';
 import { Icon } from '@iconify/react';
-import { markToolUsed, takePendingFile } from '../../../lib/safari';
+import { markToolUsed } from '../../../lib/safari';
+import { throughDoor } from '../../../lib/folder';
 import './desk.css';
 
 export function Field({
@@ -20,8 +21,11 @@ export function Field({
   );
 }
 
-// Hand a finished file to the browser. Counts one tool use (opens the optional lead panel).
+// Hand a finished file to the browser. A paper that carries a company's name first asks, once, who they are.
 export function save(blob: Blob, name: string) {
+  throughDoor(() => hand(blob, name));
+}
+function hand(blob: Blob, name: string) {
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   a.download = name;
@@ -43,7 +47,7 @@ export const num = (n: number, digits = 2) =>
       })
     : '-';
 
-// File picker and drop target. Also picks up a file chosen on the home page.
+// File picker and drop target.
 export function FileDrop({
   accept,
   multiple,
@@ -57,11 +61,6 @@ export function FileDrop({
 }) {
   const picker = useRef<HTMLInputElement>(null);
   const [over, setOver] = useState(false);
-  useEffect(() => {
-    const f = takePendingFile(accept);
-    if (f) onFiles([f]);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
   const take = (list: FileList | null) =>
     list && list.length > 0 && onFiles(Array.from(list));
   return (

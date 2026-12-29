@@ -9,6 +9,12 @@ const FILES = [
     out: 'public/vendor/gs-worker.wasm',
     url: 'https://cdn-wasm.b-cdn.net/gs-worker.wasm',
     sha256: '2d093d358b088dfa678ad3edc1ccaddfbd5d42addecb452b4d16e5bd13db0232'
+  },
+  // U-2-Net small (Apache-2.0, github.com/xuebinqin/U-2-Net), as published by rembg (MIT): finds the subject of a photo.
+  {
+    out: 'public/vendor/u2netp.onnx',
+    url: 'https://github.com/danielgatis/rembg/releases/download/v0.0.0/u2netp.onnx',
+    sha256: '309c8469258dda742793dce0ebea8e6dd393174f89934733ecc8b14c76f4ddd8'
   }
 ];
 fs.mkdirSync('public/vendor', { recursive: true });
@@ -27,3 +33,7 @@ if (fs.existsSync(exFonts) && !fs.existsSync('public/vendor/excalidraw/fonts')) 
   fs.cpSync(exFonts, 'public/vendor/excalidraw/fonts', { recursive: true });
   console.log('vendor: excalidraw fonts copied');
 }
+
+// onnxruntime (MIT) runs that model in the browser.
+fs.mkdirSync('public/vendor/ort', { recursive: true });
+for (const f of ['ort-wasm-simd-threaded.wasm', 'ort-wasm-simd-threaded.mjs']) fs.copyFileSync(`node_modules/onnxruntime-web/dist/${f}`, `public/vendor/ort/${f}`);

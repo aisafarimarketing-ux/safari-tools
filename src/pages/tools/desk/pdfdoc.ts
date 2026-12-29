@@ -1,11 +1,14 @@
 import { PDFDocument, PDFFont, PDFPage, StandardFonts, rgb } from 'pdf-lib';
 import { Style, company, styleOf } from '../../../lib/company';
+import { Marked, drawCredit, drawMarks } from './marks';
 
 // A plain A4 sheet for office documents (rooming list, voucher, forms, letterhead). Margins 48pt.
 // The look (band colour, paper tint, serif or sans headings) comes from the operator's chosen style.
 // The built-in fonts cover Western European letters only; anything else is drawn as "?".
 // ponytail: embed a full font (fontkit + a .ttf) when operators need other scripts.
-export const safe = (s: string) => s.replace(/[^\x20-\x7E\xA0-\xFF\n]/g, '?');
+// Curly quotes, long dashes and bullets come with every paste from WhatsApp or Word: draw their plain twins.
+const TWINS: Record<string, string> = { '\u2018': "'", '\u2019': "'", '\u201c': '"', '\u201d': '"', '\u2013': '-', '\u2014': '-', '\u2022': '-', '\u2026': '...', '\t': ' ', '\r': '' };
+export const safe = (s: string) => s.replace(/[\u2018\u2019\u201c\u201d\u2013\u2014\u2022\u2026\t\r]/g, (c) => TWINS[c]).replace(/[^\x20-\x7E\xA0-\xFF\n]/g, '?');
 export const INK = rgb(0.17, 0.165, 0.153);
 export const SOFT = rgb(0.39, 0.37, 0.33);
 type Opt = { b?: boolean; size?: number; right?: boolean; centre?: boolean; soft?: boolean; accent?: boolean; head?: boolean };
@@ -87,7 +90,10 @@ export async function sheet(style: Style = styleOf(company().style), tinted = fa
         return 0; // a logo the PDF writer cannot read must not stop the document
       }
     },
+    // The saved signature and stamp, standing on the line at `y`.
+    marks: (on: Marked, x: number, y: number) => drawMarks(pdf, page, on, x, y),
     async blob() {
+      drawCredit(pdf, font);
       return new Blob([(await pdf.save()) as BlobPart], { type: 'application/pdf' });
     }
   };

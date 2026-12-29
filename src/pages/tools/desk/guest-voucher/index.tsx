@@ -3,6 +3,7 @@ import { Icon } from '@iconify/react';
 import { Field, FileDrop, save } from '../ui';
 import { nights } from '../service';
 import { sheet } from '../pdfdoc';
+import { MarkPicker, Marked, noMarks } from '../marks';
 import { company, contactLines } from '../../../../lib/company';
 
 const today = () => new Date().toISOString().slice(0, 10);
@@ -10,6 +11,7 @@ const today = () => new Date().toISOString().slice(0, 10);
 export default function GuestVoucher() {
   const [v, setV] = useState({ number: '', date: today(), to: '', guests: '', pax: '', arrive: '', depart: '', services: '', ref: '', from: [company().name, ...contactLines(company())].filter(Boolean).join('\n'), notes: '' });
   const [logo, setLogo] = useState<File | null>(null);
+  const [marked, setMarked] = useState<Marked>(noMarks);
   const [error, setError] = useState('');
   const set = (k: keyof typeof v) => (e: { target: { value: string } }) => setV({ ...v, [k]: e.target.value });
   const stay = v.arrive && v.depart ? nights(v.arrive, v.depart) : null;
@@ -56,6 +58,7 @@ export default function GuestVoucher() {
           d.y -= 15;
         }
       }
+      await d.marks(marked, d.L, 100);
       d.rule(96);
       d.text('Signed for the issuer', d.L, 80, { size: 9, soft: true });
       d.text('Received by the supplier', 310, 80, { size: 9, soft: true });
@@ -104,6 +107,7 @@ export default function GuestVoucher() {
           </Field>
         </div>
         <FileDrop accept={['image/png', 'image/jpeg']} label={logo ? 'Change logo' : 'Add your logo'} onFiles={(f) => setLogo(f[0])} />
+        <MarkPicker on={marked} setOn={setMarked} />
       </div>
       <div className="desk-out">
         <h2>Voucher</h2>

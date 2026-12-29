@@ -1,4 +1,3 @@
-import { takePendingFile } from '../../lib/safari';
 import React, { ReactNode, useContext, useEffect, useState } from 'react';
 import { Box, useTheme } from '@mui/material';
 import Typography from '@mui/material/Typography';
@@ -34,13 +33,6 @@ export default function BaseFileInput({
   const theme = useTheme();
   const fileInputRef = React.useRef<HTMLInputElement>(null);
   const { showSnackBar } = useContext(CustomSnackBarContext);
-
-  // File handed over from the home page drop card.
-  useEffect(() => {
-    const f = takePendingFile(accept);
-    if (f) onChange(f);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
 
   useEffect(() => {
     if (value) {

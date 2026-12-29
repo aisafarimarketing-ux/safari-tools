@@ -3,10 +3,7 @@ name = "safari-tools"
 pages_build_output_dir = "dist"
 compatibility_date = "2026-11-01"
 
-[vars]
-LEAD_FORWARD = "off"
-
-# D1 "safari-tools" (created 2026-12-06): page/use counters, lead events without contacts, tool votes and requests.
+# D1 "safari-tools" (created 2026-12-06): page/use counters, tool votes and requests, and the companies list (scripts/companies.sql).
 [[d1_databases]]
 binding = "DB"
 database_name = "safari-tools"

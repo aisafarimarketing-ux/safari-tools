@@ -1,4 +1,5 @@
 import { markToolUsed } from '../../lib/safari';
+import { throughDoor } from '../../lib/folder';
 import {
   Box,
   CircularProgress,
@@ -41,7 +42,8 @@ export default function ToolMultiFileResult({
     return 'unknown';
   };
 
-  const handleDownload = (file: File) => {
+  const handleDownload = (file: File) => throughDoor(() => hand(file));
+  const hand = (file: File) => {
     const url = URL.createObjectURL(file);
     const a = document.createElement('a');
     a.href = url;

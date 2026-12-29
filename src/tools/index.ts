@@ -15,6 +15,7 @@ import { pdfTools } from '../pages/tools/pdf';
 import { xmlTools } from '../pages/tools/xml';
 import { convertersTools } from '../pages/tools/converters';
 import { deskTools } from '../pages/tools/desk';
+import useful from '../config/useful.json';
 import { TFunction } from 'i18next';
 import { FullI18nKey, I18nNamespaces } from '../i18n';
 
@@ -35,7 +36,8 @@ const toolCategoriesOrder: ToolCategory[] = [
   'gif',
   'converters'
 ];
-export const tools: DefinedTool[] = [
+// Every tool in the code. Only the useful ones (src/config/useful.json) are offered; merged ones run as tabs inside them.
+export const everyTool: DefinedTool[] = [
   ...deskTools,
   ...imageTools,
   ...stringTools,
@@ -50,6 +52,8 @@ export const tools: DefinedTool[] = [
   ...xmlTools,
   ...convertersTools
 ];
+const OFFERED = new Set(useful.tools.map((t) => t.path));
+export const tools: DefinedTool[] = everyTool.filter((t) => OFFERED.has(t.path));
 const categoriesConfig: {
   type: ToolCategory;
   title: FullI18nKey;

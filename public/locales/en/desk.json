@@ -173,5 +173,40 @@
     "title": "Room and tent cards",
     "description": "The small cards a camp leaves in a room: towels, morning coffee, after dark, who to call. Pick a look, change the words, print.",
     "shortDescription": "In-room cards for camps and lodges"
+  },
+  "signatureStamp": {
+    "title": "Signature and stamp maker",
+    "description": "Draw or upload your signature, make your company stamp, and use both on every paper.",
+    "shortDescription": "Draw or upload your signature, make your company stamp, and use both on every paper."
+  },
+  "signPdf": {
+    "title": "Sign a PDF",
+    "description": "Open a contract, place your signature and stamp, send it back.",
+    "shortDescription": "Open a contract, place your signature and stamp, send it back."
+  },
+  "itinerary": {
+    "title": "Day by day itinerary",
+    "description": "Type the days. Get a clean itinerary with your logo.",
+    "shortDescription": "Type the days. Get a clean itinerary with your logo."
+  },
+  "cutOut": {
+    "title": "Remove a photo background",
+    "description": "Cut out a logo, a vehicle or a person.",
+    "shortDescription": "Cut out a logo, a vehicle or a person."
+  },
+  "whatsappMessages": {
+    "title": "WhatsApp messages ready to send",
+    "description": "Booking confirmed, payment reminder, how was your safari: copy and send.",
+    "shortDescription": "Booking confirmed, payment reminder, how was your safari: copy and send."
+  },
+  "payCard": {
+    "title": "How to pay us card",
+    "description": "Your bank and mobile money details on one clean page.",
+    "shortDescription": "Your bank and mobile money details on one clean page."
+  },
+  "cleanList": {
+    "title": "Clean a contact list",
+    "description": "Paste a messy list. Remove doubles, sort it, pull out the emails.",
+    "shortDescription": "Paste a messy list. Remove doubles, sort it, pull out the emails."
   }
 }

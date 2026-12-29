@@ -5,9 +5,6 @@ export type Idea = { id: string; kind: string; status: string; title: string; li
 type Board = { open: boolean; votes: Record<string, number>; extra: Idea[] };
 
 export const IDEAS = seed.ideas as Idea[];
-// The jobs operators do most, written as actions: the left menu on a computer, tiles on a phone.
-export const ACTIONS = IDEAS.filter((i) => i.status === 'ready' && i.to);
-export const ACTION_COLOURS = ['var(--yellow)', 'var(--coral)', 'var(--blue)', 'var(--lavender)', 'var(--rose)', 'var(--orange)'];
 const VOTED = 'votedIdeas';
 const voted = (): string[] => {
   try {
@@ -17,7 +14,7 @@ const voted = (): string[] => {
   }
 };
 
-// One request per page load, shared by every part of the home page that shows votes.
+// One request per page load, shared by every part of the page that shows votes.
 let once: Promise<Board | null> | null = null;
 const load = () =>
   (once ??= fetch('/api/ideas')
