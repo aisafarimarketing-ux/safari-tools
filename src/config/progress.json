@@ -1,10 +1,10 @@
 {
-  "step": 4,
-  "now": "The editor now fits one screen, with Preview, Print, Share, Download and a place to keep your papers. Eight looks, each on four matching papers.",
+  "step": 5,
+  "now": "New: the rooming list and 20 office forms, in all eight looks. Fill the boxes on the page, or print them empty. Each look now covers six papers.",
   "next": [
+    "room cards, pickup sign, Wi-Fi and review cards",
+    "posts and posters",
     "your corrections",
-    "your decision on how paid sets are sold",
-    "the rooming list and forms",
-    "post and poster templates"
+    "your decision on how paid sets are sold"
   ]
 }

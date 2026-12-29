@@ -7,6 +7,7 @@ import { myAddress } from '../../papers/Editor';
 import { DESIGNS, Design } from '../../papers/skin';
 import { InvoicePaper, sampleInvoice } from '../../papers/invoice';
 import { PayPaper, TripPaper, VoucherPaper, samplePay, sampleTrip, sampleVoucher } from '../../papers/guest';
+import { FormPaper, RoomingPaper, sampleForm, sampleRooming } from '../../papers/office';
 import progress from '../../config/progress.json';
 
 const LIVE = location.hostname === 'safaritechlab.com';
@@ -15,6 +16,8 @@ const KINDS: { name: string; to: string; show: (m: Mine, pro: boolean) => ReactN
   { name: 'Invoices', to: '/desk/invoice', show: (m, pro) => <InvoicePaper d={{ ...sampleInvoice(), ...m }} pro={pro} /> },
   { name: 'Vouchers', to: '/desk/guest-voucher', show: (m) => <VoucherPaper d={{ ...sampleVoucher(), ...m }} /> },
   { name: 'Itineraries', to: '/desk/itinerary', show: (m) => <TripPaper d={{ ...sampleTrip(), ...m }} /> },
+  { name: 'Rooming lists', to: '/desk/rooming-list', show: (m) => <RoomingPaper d={{ ...sampleRooming(), ...m }} /> },
+  { name: 'Forms', to: '/desk/templates', show: (m) => <FormPaper d={{ ...sampleForm(), ...m }} company={company().name} /> },
   { name: 'Pay cards', to: '/desk/pay-card', show: (m, pro) => <PayPaper d={{ ...samplePay(), ...m }} pro={pro} /> }
 ];
 const mineOf = (d: Design): Mine => ({ design: d.id, accent: d.accents[0], logo: company().logo, from: myAddress() || 'Sample Safaris\nArusha, Tanzania\nhello@example.com' });

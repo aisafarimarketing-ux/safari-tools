@@ -193,7 +193,8 @@
     "line": "This booking is also a trip. Send it as a proposal, with photos and a map, in Safari Studio.",
     "button": "See Safari Studio",
     "to": "/products/safari-studio"
-   }
+   },
+   "full": true
   },
   {
    "path": "desk/templates",
@@ -208,7 +209,8 @@
     "line": "Check guests in, in two minutes, with a house guide on their own phone.",
     "button": "See KaribuLink",
     "to": "/products/karibulink"
-   }
+   },
+   "full": true
   },
   {
    "path": "desk/room-card",

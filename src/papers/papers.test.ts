@@ -1,6 +1,7 @@
 import { expect, it } from 'vitest';
 import { apply, blankInvoice, planOf, toNumber } from './invoice';
 import { applyTrip, blankTrip, dayDate, stayOf } from './guest';
+import { FORMS, applyRooming, blankRooming, openBlanks, originalText, parseForm, plainForm, rowsOf, typeForm } from './office';
 import { DESIGNS } from './skin';
 
 const PAPER: Record<string, string> = { plain: '#f6f2e6', note: '#f1e9da', ticket: '#efeae0', headline: '#f4f1ea', lodge: '#faf5ea' };
@@ -28,4 +29,35 @@ it('counts nights and dates the days', () => {
   expect(dayDate('2027-02-27', 2)).toBe('1 Mar 2027');
   const d = applyTrip(blankTrip(), 'day.1.place', 'Tarangire');
   expect([d.days[1].place, d.days[0].place]).toEqual(['Tarangire', '']);
+});
+it('turns every form into a paper without losing a line', () => {
+  for (const f of FORMS) {
+    const text = originalText(f.id, 'Sample Safaris');
+    const lines = text.split('\n').filter((l) => l.trim());
+    const bits = parseForm(text);
+    expect(bits.length, f.id).toBe(lines.length);
+    expect(rowsOf(bits).reduce((n, p) => n + (p.head ? 1 : 0) + p.rows.flat().length, 1), f.id).toBe(lines.length);
+    // every "____" in the source is a box, never printed as underscores
+    expect(bits.filter((b) => b.kind !== 'words' && /_{2,}/.test(b.text)).map((b) => b.text), f.id).toEqual([]);
+  }
+});
+it('fills a box on the paper, and Word gets only the words', () => {
+  const text = 'Form\n\nBOOKING\nGuest name: ________\nHelp needed? ________\n[ ] Passport';
+  const a = typeForm(text, 'value.3', 'Anna');
+  expect(a.split('\n')[3]).toBe('Guest name: __Anna__');
+  expect(parseForm(a)[2]).toMatchObject({ kind: 'field', text: 'Guest name', value: 'Anna' });
+  expect(plainForm(a)).toContain('Guest name: Anna\nHelp needed? ________\n[ ] Passport');
+  expect(typeForm(a, 'value.3', '').split('\n')[3]).toBe('Guest name: ________');
+  expect(typeForm(a, 'label.3', 'Full name').split('\n')[3]).toBe('Full name: __Anna__');
+  expect(typeForm(a, 'value.99', 'x')).toBe(a);
+});
+it('counts blanks but not tick boxes', () => expect(openBlanks('[ ] Bring a hat\nPay [30] days before, to [bank]')).toBe(2));
+it('changes one room only', () => {
+  const d = applyRooming({ ...blankRooming(), rooms: [blankRooming().rooms[0], blankRooming().rooms[0]] }, 'room.1.pax', '3');
+  expect(d.rooms.map((r) => r.pax)).toEqual([2, 3]);
+});
+it('keeps the tick of a checklist line that also has a box', () => {
+  const text = 'Check\n[ ] Driver name: ________';
+  expect(parseForm(text)[1]).toMatchObject({ kind: 'field', text: 'Driver name' });
+  expect(typeForm(typeForm(text, 'value.1', 'Juma'), 'label.1', 'Driver')).toBe('Check\n[ ] Driver: __Juma__');
 });

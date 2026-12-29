@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import JSZip from 'jszip';
 import all from '../../../config/templates.json';
 import { docx, docxBody, isHeading } from './docx';
-import { asText } from './templates';
+import { originalText } from '../../../papers/office';
 
 describe('document templates', () => {
   it('every template has what the page promises', () => {
@@ -16,11 +16,11 @@ describe('document templates', () => {
     for (const id of ['guest-waiver', 'booking-terms']) expect(all.find((t) => t.id === id)!.caution).toMatch(/lawyer/i);
   });
   it('turns a template into editable text with the company filled in', () => {
-    const text = asText(all.find((t) => t.id === 'guest-waiver')!, 'Twiga Safaris');
+    const text = originalText('guest-waiver', 'Twiga Safaris');
     expect(text.split('\n')[0]).toBe('Guest waiver and risk form');
     expect(text).toContain('Company name: Twiga Safaris');
     expect(text).not.toMatch(/\[company name\]/i);
-    expect(asText(all.find((t) => t.id === 'vehicle-check')!, '')).toContain('[ ] ');
+    expect(originalText('vehicle-check', '')).toContain('[ ] ');
   });
   it('writes a Word file with headings, tick boxes and safe text', async () => {
     expect(isHeading('WILD ANIMALS AND NATURE')).toBe(true);

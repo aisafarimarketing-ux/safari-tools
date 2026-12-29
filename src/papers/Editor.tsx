@@ -91,13 +91,13 @@ function Stage({ children, onPages, page, close }: { children: ReactNode; onPage
   );
 }
 
-type Props<D> = { d: D; put: (p: Partial<D>) => void; onType: Change; render: Render<D>; sample: () => D; name: string; who: string; ready: boolean; missing: string; tabs: Tab[]; fresh: () => D };
+type Props<D> = { d: D; put: (p: Partial<D>) => void; onType: Change; render: Render<D>; sample: () => D; name: string; who: string; ready: boolean; missing: string; tabs: Tab[]; fresh: () => D; note?: string; extras?: { name: string; run: () => void | Promise<void> }[]; first?: string };
 
-export function Editor<D extends Look>({ d, put, onType, render, sample, name, who, ready, missing, tabs, fresh }: Props<D>) {
+export function Editor<D extends Look>({ d, put, onType, render, sample, name, who, ready, missing, tabs, fresh, note, extras, first }: Props<D>) {
   const { pathname } = useLocation();
   const tool = usefulAt(pathname);
   const [query, setQuery] = useSearchParams();
-  const [tab, setTab] = useState(query.get('design') || query.get('open') ? tabs[0].name : 'Design');
+  const [tab, setTab] = useState(query.get('design') || query.get('open') ? tabs[0].name : (first ?? 'Design'));
   const [sheet, setSheet] = useState(false); // phones: the panel slides over the paper
   const [page, setPage] = useState(0);
   const [pages, setPages] = useState(1);
@@ -276,7 +276,7 @@ export function Editor<D extends Look>({ d, put, onType, render, sample, name, w
         </Link>
         <h1>{tool?.name}</h1>
         <p className="ws-state" role="status">
-          {busy ? 'Working' : saved === now ? 'Kept on this device' : ready ? '' : missing}
+          {busy ? 'Working' : saved === now ? 'Kept on this device' : ready ? note : missing}
         </p>
         <button className="ws-act ws-wide" type="button" onClick={() => look.current?.showModal()}>
           <Icon icon="tabler:eye" width={21} /> Preview
@@ -324,6 +324,13 @@ export function Editor<D extends Look>({ d, put, onType, render, sample, name, w
                   </li>
                 </>
               )}
+              {extras?.map((x) => (
+                <li key={x.name}>
+                  <button type="button" disabled={!ready} onClick={() => void x.run()}>
+                    {x.name}
+                  </button>
+                </li>
+              ))}
               <li>
                 <button type="button" disabled={!ready || saved === now} onClick={() => store(false)}>
                   {openId ? 'Save the changes' : 'Keep a copy'}
