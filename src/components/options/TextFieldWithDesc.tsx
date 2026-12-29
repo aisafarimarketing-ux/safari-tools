@@ -25,7 +25,7 @@ const TextFieldWithDesc = ({
         {...props}
       />
       {description && (
-        <Typography fontSize={12} mt={1}>
+        <Typography fontSize={15} mt={1}>
           {description}
         </Typography>
       )}

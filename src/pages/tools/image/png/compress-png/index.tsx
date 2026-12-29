@@ -142,7 +142,7 @@ export default function CompressPng({ title }: ToolComponentProps) {
               {result && result.results.length > 0 ? (
                 <FileStats results={result.results} />
               ) : (
-                <Typography fontSize={12}>
+                <Typography fontSize={15}>
                   {t('compressPng.noStatsYet')}
                 </Typography>
               )}
@@ -207,7 +207,7 @@ function FileStats({ results }: { results: CompressPngResult[] }) {
       </Typography>
       <Box mt={1}>
         {results.map((result, index) => (
-          <Typography key={index} fontSize={12}>
+          <Typography key={index} fontSize={15}>
             {result.file.name}: {formatSize(result.originalSize)} →{' '}
             {formatSize(result.compressedSize)} (
             {savings(result.originalSize, result.compressedSize)})

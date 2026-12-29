@@ -35,6 +35,7 @@ export const lightTheme = createTheme({
   typography: {
     fontFamily: FONT_BODY,
     fontSize: 15,
+    caption: { fontSize: 14 },
     button: { textTransform: 'none', fontWeight: 700 },
     h1: { fontFamily: FONT_DISPLAY, fontWeight: 900 },
     h2: { fontFamily: FONT_DISPLAY, fontWeight: 800 },

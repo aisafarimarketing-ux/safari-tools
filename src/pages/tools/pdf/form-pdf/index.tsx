@@ -502,7 +502,7 @@ export default function DragDropPdfEditor() {
                                 border: 'none',
                                 background: '#2e36bf',
                                 color: '#fff',
-                                fontSize: 12,
+                                fontSize: 14,
                                 lineHeight: '20px',
                                 padding: 0,
                                 cursor: 'pointer',

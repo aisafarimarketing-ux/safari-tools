@@ -15,7 +15,7 @@
     "copyFailed": "Failed to copy: {{error}}",
     "dropFileHere": "Drop your {{type}} here",
     "fileCopied": "File copied",
-    "selectFileDescription": "Click here to select a {{type}} from your device, press Ctrl+V to use a {{type}} from your clipboard, or drag and drop a file from desktop"
+    "selectFileDescription": "Tap to choose your {{type}}. On a computer you can also drop or paste it here."
   },
   "categories": {
     "audio": {
@@ -256,7 +256,7 @@
     "inputTitle": "Input {{type}}",
     "invalidFileType": "Invalid file type. Please select files of a supported type.",
     "noFilesSelected": "No files selected",
-    "selectFilesDescription": "Click here to select files from your device, or drag and drop files here"
+    "selectFilesDescription": "Tap to choose your files. On a computer you can also drop them here."
   },
   "toolOptions": {
     "title": "Tool options"

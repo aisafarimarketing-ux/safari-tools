@@ -171,3 +171,7 @@
 .mark-link { display: inline-flex; align-items: center; min-height: 44px; font: 600 16px var(--f-body); }
 .wm-fill { margin-top: 14px; }
 .us a.desk-mini { text-decoration: none; }
+.us .poster-fonts .chip { min-height: 44px; padding: 0 14px; font-size: 16px; }
+.us .MuiSlider-root { padding-block: 20px; }
+.us .MuiSlider-mark + .MuiSlider-markLabel, .us .MuiSlider-markLabel { font-size: 14px; top: 44px; }
+.us .rc-slider-mark-text { font-size: 14px; white-space: nowrap; }

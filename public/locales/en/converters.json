@@ -12,7 +12,7 @@
   "convertToJPG": {
     "description": "Convert various image formats to JPG with customizable quality and background color settings.",
     "failedToConvert": "Conversion of image(s) to JPG failed. Please try again.",
-    "inputTitle": "Input Images",
+    "inputTitle": "Your photos",
     "options": {
       "colorDescription": "Background color (for transparent images)",
       "quality": "Conversion Quality:",
@@ -26,7 +26,7 @@
   "convertToWebp": {
     "description": "Convert various image formats to WebP format with customizable quality and background color settings.",
     "failedToConvert": "Conversion of image(s) to WebP failed. Please try again.",
-    "inputTitle": "Input Images",
+    "inputTitle": "Your photos",
     "options": {
       "colorDescription": "Background color (for transparent images)",
       "quality": "Conversion Quality:",
@@ -39,7 +39,7 @@
   },
   "videoToGif": {
     "description": "Convert video files to animated GIF format. Extract specific time ranges and create shareable animated images.",
-    "inputTitle": "Input Video",
+    "inputTitle": "Your video",
     "options": {
       "endTime": "End Time",
       "high": "High",

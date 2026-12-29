@@ -40,7 +40,7 @@ const SelectWithDesc = <T extends string | boolean>({
           </MenuItem>
         ))}
       </Select>
-      <Typography fontSize={12} mt={1}>
+      <Typography fontSize={15} mt={1}>
         {description}
       </Typography>
     </Box>

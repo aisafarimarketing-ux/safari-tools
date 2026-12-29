@@ -8,7 +8,7 @@
       "title": "From color",
       "transparentOption": "Replace transparent pixels"
     },
-    "inputTitle": "Input image",
+    "inputTitle": "Your photo",
     "resultTitle": "Result image",
     "shortDescription": "Quickly swap colors in a image",
     "title": "Change colors in image",
@@ -23,7 +23,7 @@
     "description": "Easily adjust the transparency of your images. Simply upload your image, use the slider to set the desired opacity level between 0 (fully transparent) and 1 (fully opaque), and download the modified image.",
     "shortDescription": "Adjust transparency of images",
     "title": "Change image Opacity",
-    "inputTitle": "Input image",
+    "inputTitle": "Your photo",
     "resultTitle": "Processed Image",
     "options": {
       "opacitySettings": "Opacity Settings",
@@ -58,7 +58,7 @@
     "description": "Reduce the file size of one or multiple images while preserving visual quality. Upload a batch of images and download them all at once as a ZIP archive.",
     "failedToCompress": "Image(s) compression failed. Please try again.",
     "fileSizes": "File sizes",
-    "inputTitle": "Images Input",
+    "inputTitle": "Your photos",
     "maxFileSizeDescription": "Maximum output file size per image in megabytes",
     "originalSize": "Total original size",
     "qualityDescription": "Image quality percentage — lower value means smaller file size",
@@ -105,7 +105,7 @@
   },
   "crop": {
     "description": "Crop images to remove unwanted areas.",
-    "inputTitle": "Input image",
+    "inputTitle": "Your photo",
     "resultTitle": "Cropped image",
     "shortDescription": "Crop images quickly.",
     "title": "Crop Image"
@@ -279,7 +279,7 @@
     "description": "Resize images using pixel dimensions or percentage scaling. Maintain aspect ratio and set width or height with automatic adjustment. Download results individually or as a ZIP archive.",
     "dimensionType": "Dimension Type",
     "heightDescription": "Height (in pixels)",
-    "inputTitle": "Input Images",
+    "inputTitle": "Your photos",
     "maintainAspectRatio": "Maintain Aspect Ratio",
     "maintainAspectRatioDescription": "Maintain the original aspect ratio of the image.",
     "percentage": "Percentage",
@@ -304,7 +304,7 @@
   },
   "rotate": {
     "description": "Rotate an image by a specified angle.",
-    "inputTitle": "Input Images",
+    "inputTitle": "Your photos",
     "options": {
       "angle": "Angle",
       "customDesc": "Rotate by a custom angle in degrees.",
@@ -319,7 +319,7 @@
   },
   "split": {
     "description": "Split a map or large image into pages matching the selected paper format and padding. Specify pixels per printing square and square count to scale the image correctly.",
-    "inputTitle": "Input image",
+    "inputTitle": "Your photo",
     "loadingText": "Loading... This may take a moment.",
     "pageParameters": {
       "padding": {
@@ -360,7 +360,7 @@
   "watermark": {
     "description": "Add text watermarks to one or more images using each filename or custom text.",
     "failedToProcess": "Failed to watermark one or more images. Please try again.",
-    "inputTitle": "Input Images",
+    "inputTitle": "Your photos",
     "options": {
       "color": "Watermark color.",
       "customStringWatermarkDesc": "Apply the same custom text to every image.",
