@@ -12,7 +12,7 @@ const APEX = 'https://safaritechlab.com';
 
 // Source: safari-hq src/proxy.ts (PUBLIC_PREFIXES, publicApiAllowed) and its public/ folder, read 2026-12-06.
 const HQ_PAGES = ['/claim', '/book'];
-const SITE_EXACT = new Set(['/', '/about', '/solutions', '/research', '/film', '/enquiry', '/privacy', '/products', '/sitemap.xml', '/sitemap-site.xml',
+const SITE_EXACT = new Set(['/', '/about', '/solutions', '/research', '/film', '/enquiry', '/privacy', '/credits', '/products', '/sitemap.xml', '/sitemap-site.xml',
   '/robots.txt', '/llms.txt', '/favicon.ico', '/256f33d56f3e691d48af40ba3f44a3b7.txt']);
 // The old looks, retired: every old address leads to the page that replaced it.
 const MOVED = { '/site': '/', '/home': '/', '/apps': '/products', '/contact': '/enquiry', '/sign-up': '/enquiry', '/booking': '/enquiry', '/desk': '/tools', '/index.html': '/' };
@@ -37,6 +37,9 @@ export const moved = (p) => {
 
 // The tools are one app: its "Home" links would open the old home inside the page, so they load the real one instead.
 const HOME_LINKS = `<script>addEventListener('click',(e)=>{const a=e.target.closest&&e.target.closest('a[href="/"]');if(a&&!e.metaKey&&!e.ctrlKey){e.preventDefault();e.stopImmediatePropagation();location.assign('/')}},true)</script>`;
+// Each tool page carries its words in plain HTML for search engines. A visitor sees our bird instead, until the app has
+// drawn the real page; if the app has not come after 12 seconds, the plain words show so the page is never empty.
+const OPENING = `<style>.opening #root>main[data-plain]{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.opening body::before{content:"";position:fixed;left:50%;top:44%;width:92px;height:92px;margin:-46px;background:url(/favicon.svg) center/contain no-repeat;animation:opening 1.1s ease-in-out infinite alternate}@keyframes opening{from{transform:translateY(5px);opacity:.55}to{transform:translateY(-5px)}}@media(prefers-reduced-motion:reduce){.opening body::before{animation:none}}</style><script>{const h=document.documentElement,done=()=>h.classList.remove('opening');h.classList.add('opening');addEventListener('DOMContentLoaded',()=>{const m=document.querySelector('#root>main');if(!m)return done();const see=()=>{if(!m.isConnected&&document.querySelector('#root .brand')){done();o.disconnect()}},o=new MutationObserver(see);o.observe(document.querySelector('#root'),{childList:true,subtree:true})});setTimeout(done,12000)}</script>`;
 const OLD_HOME = '<link rel="canonical" href="https://safaritechlab.com/" />';
 
 // On the real route, a fetch to our own zone goes straight to the origin (Railway). On a test address
@@ -96,7 +99,7 @@ export default {
       }
       out.headers.delete('content-length');
       out.headers.delete('etag');
-      return new Response(page.replace('</head>', HOME_LINKS + '</head>').replace('<a href="/">All free tools</a>', '<a href="/tools">All free tools</a>'), out);
+      return new Response(page.replace('</head>', OPENING + HOME_LINKS + '</head>').replace('<div id="root"><main>', '<div id="root"><main data-plain>').replace('<a href="/">All free tools</a>', '<a href="/tools">All free tools</a>'), out);
     }
     return out;
   }
