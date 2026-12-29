@@ -22,8 +22,9 @@ export default function Shell({ children }: { children: ReactNode }) {
         <Door />
       </div>
     );
+  const wall = pathname === '/tools'; // one screen: no footer below, its links stand in the page itself
   return (
-    <div className="us">
+    <div className={wall ? 'us us-full us-wall' : 'us'}>
       <a className="us-skip" href="#page">
         Skip to the page
       </a>
@@ -43,6 +44,7 @@ export default function Shell({ children }: { children: ReactNode }) {
       <main id="page" className="us-page">
         {children}
       </main>
+      {!wall && (
       <footer className="us-foot">
         <p>
           <strong>Your files stay on your device.</strong> The tools work inside your browser. We count how often a tool is used, never who used it on which file.
@@ -56,6 +58,7 @@ export default function Shell({ children }: { children: ReactNode }) {
           <a href="/licenses">Licences</a>
         </nav>
       </footer>
+      )}
       <Door />
     </div>
   );

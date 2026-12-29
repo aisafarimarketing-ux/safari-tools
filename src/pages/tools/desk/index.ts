@@ -40,6 +40,7 @@ import { tool as cutOut } from './cut-out/meta';
 import { tool as whatsappMessages } from './whatsapp-messages/meta';
 import { tool as payCard } from './pay-card/meta';
 import { tool as cleanList } from './clean-list/meta';
+import { tool as digitalCard } from './digital-card/meta';
 
 // Order = the order an operator meets them on the Safari desk page.
 export const deskTools = [
@@ -84,5 +85,6 @@ export const deskTools = [
   cutOut,
   whatsappMessages,
   payCard,
-  cleanList
+  cleanList,
+  digitalCard
 ];

@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { Field, save } from '../ui';
 import { docx } from '../docx';
 import { company } from '../../../../lib/company';
@@ -11,6 +12,15 @@ const SHORT: Record<string, string> = { 'Guests and reservations': 'Guests', 'Ca
 export default function Templates() {
   const name = company().name;
   const { d, setD, put } = useDraft('desk.form', () => ({ ...blankForm(), from: myAddress() }));
+  // /desk/templates?form=guest-waiver opens that form.
+  const asked = useSearchParams()[0].get('form');
+  useEffect(() => {
+    const f = FORMS.find((x) => x.id === asked);
+    if (f) {
+      put({ form: f.id });
+      setGroup(f.group);
+    }
+  }, [asked, put]);
   const t = formOf(d.form);
   const text = textOf(d, name);
   const [group, setGroup] = useState(t.group);

@@ -271,7 +271,7 @@ export function Editor<D extends Look>({ d, put, onType, render, sample, name, w
   return (
     <div className="ws" data-sheet={sheet || undefined}>
       <header className="ws-top">
-        <Link to="/papers" className="ws-back" aria-label="All papers">
+        <Link to={`/tools?show=${pathname.split('/').pop()}`} className="ws-back" aria-label="Back to the tools">
           <Icon icon="tabler:arrow-left" width={24} />
         </Link>
         <h1>{tool?.name}</h1>

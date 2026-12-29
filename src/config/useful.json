@@ -297,6 +297,17 @@
    }
   },
   {
+   "path": "desk/digital-card",
+   "group": "be-found",
+   "name": "Digital card",
+   "line": "Your photo, your numbers, one swipe to save them. A business card that lives on a link.",
+   "get": "Web page",
+   "icon": "tabler:device-mobile",
+   "door": true,
+   "keep": "We host it: one link you can edit yourself",
+   "full": true
+  },
+  {
    "path": "desk/business-kit",
    "group": "be-found",
    "name": "Safari business kit",

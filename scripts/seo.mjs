@@ -52,12 +52,6 @@ write('tools.html', page({
   description: toolsLine,
   body: `<main><h1>Free tools for your safari office</h1><p>${esc(toolsLine)}</p>${groups.map((g) => `<h2>${esc(g.name)}</h2><ul>${tools.filter((t) => t.group === g.id).map(item).join('')}</ul>`).join('')}<h2>Vote for the next one</h2><ul>${ideas.map((i) => `<li>${esc(i.title)}: ${esc(i.line)}</li>`).join('')}</ul></main>`
 }));
-write('papers.html', page({
-  url: '/papers',
-  title: 'Invoice, quote and receipt designs for safari offices | Safari Tech Lab',
-  description: 'Pick a paper, type on it, download the PDF. Designs for safari operators, camps and agents, with your own logo, signature and stamp.',
-  body: '<main><h1>Pick a paper, make it yours</h1><p>Pick a design, type on it, download the PDF.</p><p><a href="/desk/invoice">Invoice, quote and receipt</a></p><p><a href="/tools">All free tools</a></p></main>'
-}));
 fs.copyFileSync('src/config/progress.json', path.join(dist, 'progress.json'));
 write('my-papers.html', page({ url: '/my-papers', index: false, title: 'My papers | Safari Tech Lab free tools', description: 'The papers you kept, on this device only.', body: '<main><h1>My papers</h1><p>The papers you kept, on this device only.</p><p><a href="/papers">Make a paper</a></p></main>' }));
 write('my-company.html', page({
@@ -69,7 +63,7 @@ write('my-company.html', page({
 // The app's own front page is /tools. On the real domain "/" is the company site; edge/front.js knows this canonical as "no such page".
 fs.writeFileSync(path.join(dist, 'index.html'), page({ url: '/', title: 'Free tools | Safari Tech Lab', description: toolsLine, body: '<main><h1>Free tools</h1><p><a href="/tools">All free tools</a></p></main>' }));
 
-const urls = ['/tools', '/papers', ...tools.map((t) => `/${t.path}`)];
+const urls = ['/tools', ...tools.map((t) => `/${t.path}`)];
 const today = new Date().toISOString().slice(0, 10);
 fs.writeFileSync(path.join(dist, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +

@@ -69,7 +69,7 @@ export default function MyPapers() {
         <div className="ft-thanks">
           <h3>Nothing kept yet</h3>
           <p>When you download, print or share a paper, say yes to keeping a copy. It waits for you here.</p>
-          <Link className="press btn" to="/papers">
+          <Link className="press btn" to="/tools">
             Make a paper
           </Link>
         </div>

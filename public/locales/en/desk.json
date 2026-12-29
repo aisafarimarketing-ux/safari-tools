@@ -208,5 +208,10 @@
     "title": "Clean a contact list",
     "description": "Paste a messy list. Remove doubles, sort it, pull out the emails.",
     "shortDescription": "Paste a messy list. Remove doubles, sort it, pull out the emails."
+  },
+  "digitalCard": {
+    "title": "Digital card",
+    "description": "Your photo, your numbers, one swipe to save them. A business card that lives on a link.",
+    "shortDescription": "Your photo, your numbers, one swipe to save them. A business card that lives on a link."
   }
 }

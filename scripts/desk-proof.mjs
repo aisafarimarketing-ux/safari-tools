@@ -14,9 +14,11 @@ const label = (page, text) => page.locator('label.f', { hasText: text }).locator
 // The four papers (invoice, voucher, itinerary, pay card) are proven by papers-proof.mjs.
 // Each case: open, act, then `see` must be on screen. `download` = a button whose click must hand over a file.
 const CASES = [
-  { name: 'tools', url: '/tools', see: /Free tools for your safari[\s\S]*Invoice[\s\S]*Vote for the next one[\s\S]*Ask for a tool/i, full: true },
-  { name: 'tools-search', url: '/tools', act: async (p) => p.locator('input[type=search]').fill('smaller pdf'), see: /smaller/i },
-  { name: 'tools-ask', url: '/tools', act: async (p) => { await label(p, 'I need a tool that').fill('makes a proof run request'); await p.getByRole('button', { name: 'Ask for this tool' }).click(); }, see: /Thank you\./ },
+  { name: 'tools', url: '/tools', see: /Free tools[\s\S]*All 103[\s\S]*Forms 20[\s\S]*1 of \d+/, wait: 2500 },
+  { name: 'tools-pages', url: '/tools', act: async (p) => { const first = await p.locator('.tw-stage b').first().innerText(); await p.getByRole('button', { name: 'Next page' }).click(); await p.waitForTimeout(300); if (!/page=2/.test(p.url()) || !(await p.locator('.tw-stage li').count())) throw new Error('page 2 is empty after ' + first); }, see: /2 of \d+/ },
+  { name: 'tools-search', url: '/tools', act: async (p) => p.locator('input[type=search]').fill('lodge voucher'), see: /Lodge\s+Voucher/ },
+  { name: 'tools-ask', url: '/tools?show=ask', act: async (p) => { await label(p, 'I need a tool that').fill('makes a proof run request'); await p.getByRole('button', { name: 'Ask for this tool' }).click(); }, see: /Ask for one/ },
+  { name: 'digital-card', url: '/desk/digital-card', act: async (p) => { await p.locator('.ws-rail button', { hasText: 'You' }).click(); await label(p, 'Your name').fill('Amina Mollel'); await label(p, 'Phone').fill('+255 712 000 111'); await p.locator('.ws-rail button', { hasText: 'Look' }).click(); if (!(await p.locator('.ws-panel').isVisible())) await p.locator('.ws-rail button', { hasText: 'Look' }).click(); await p.locator('.ws-panel input[type=file]').setInputFiles('public/papers/photos/guide.jpg'); }, see: /Digital card/, wait: 1500, download: 'Download', min: 100000 },
   // The one question: wrong answers are named, the right ones hand the file over, and it is not asked twice.
   { name: 'door', url: '/desk/signature-stamp?make=stamp', stranger: true, act: async (p) => {
       await label(p, 'Company name').fill('Sample Safaris'); await p.getByText('This is my own company').click(); await p.getByRole('button', { name: 'Save to My company' }).click();

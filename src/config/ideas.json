@@ -9,6 +9,13 @@
       "line": "Better looking invoices, with a payment plan and a QR code to pay."
     },
     {
+      "id": "hosted-card",
+      "kind": "tool",
+      "status": "next",
+      "title": "We host my digital card",
+      "line": "One link that never changes. You edit it from your phone."
+    },
+    {
       "id": "folder-sync",
       "kind": "tool",
       "status": "next",

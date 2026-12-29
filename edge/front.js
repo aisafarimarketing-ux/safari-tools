@@ -33,7 +33,7 @@ export const gone = (p) => GONE.has(p.replace(/\/+$/, ''));
 export const toolMoved = (p) => {
   const q = p.replace(/\/+$/, '');
   if (useful.moved[q.slice(1)]) return '/' + useful.moved[q.slice(1)];
-  return /^\/(jobs|categories)(\/|$)/.test(q) ? '/tools' : null;
+  return /^\/(jobs|categories|papers)$|^\/(jobs|categories)\//.test(q) ? '/tools' : null;
 };
 
 export const toHq = (p) => HQ_EXACT.has(p) || HQ_PREFIXES.some((x) => p.startsWith(x)) || HQ_PAGES.some((x) => p === x || p.startsWith(x + '/'));

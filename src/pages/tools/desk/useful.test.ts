@@ -8,8 +8,8 @@ import { MESSAGES, blanks, fill } from './whatsapp-messages/messages';
 
 const paths = new Set(everyTool.map((t) => t.path));
 describe('the free tools list', () => {
-  it('offers 48 tools that all exist, tabs included', () => {
-    expect(tools.length).toBe(48);
+  it('offers 49 tools that all exist, tabs included', () => {
+    expect(tools.length).toBe(49);
     for (const t of useful.tools) for (const p of [t.path, ...((t as { tabs?: string[][] }).tabs ?? []).map((x) => x[0])]) expect(paths.has(p), p).toBe(true);
   });
   it('leads every old address to a tool, or says it is gone, never both', () => {
